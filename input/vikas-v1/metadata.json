@@ -1,0 +1,49 @@
+{
+  "created": "2026-10-26T13:25:14.276069",
+  "input_version": "vikas-v1",
+  "ground_truth_version": "v3",
+  "chatbot_version": "NMC Bot UAT 26-10-2026 (chatbot-uat.nmc.org.in, endpoint from Vikas)",
+  "tester": "",
+  "api_url": "https://chatbot-uat-api.nmc.org.in/nmc-service/v1/rag/stream",
+  "answer_kind": "detailed",
+  "max_results": 5,
+  "questions": 154,
+  "contexts_per_question": {
+    "min": 0,
+    "max": 59,
+    "mean": 34.9
+  },
+  "context_chars_per_question": {
+    "min": 0,
+    "max": 80894,
+    "mean": 47569
+  },
+  "answer_chars": {
+    "min": 122,
+    "max": 13519,
+    "mean": 8198
+  },
+  "zero_context_rows": [
+    "TC-Q137"
+  ],
+  "low_confidence_rows": [
+    "TC-Q12",
+    "TC-Q21",
+    "TC-Q29",
+    "TC-Q30",
+    "TC-Q50",
+    "TC-Q79",
+    "TC-Q89",
+    "TC-Q90",
+    "TC-Q95",
+    "TC-Q99",
+    "TC-Q102",
+    "TC-Q103",
+    "TC-Q108",
+    "TC-Q119",
+    "TC-Q135",
+    "TC-Q150",
+    "TC-Q151"
+  ],
+  "failures": []
+}

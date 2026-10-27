@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-27T11:33:14",
+  "input_version": "vikas-v1",
+  "ground_truth_version": "v3",
+  "chatbot_version": "NMC Bot UAT 26-10-2026 (chatbot-uat.nmc.org.in, endpoint from Vikas)",
+  "judge_model": "global.anthropic.claude-opus-5-5",
+  "judge_samples": 3,
+  "ragas_max_workers": 16,
+  "judge_max_workers": 12,
+  "bedrock_read_timeout": 900,
+  "llm_max_tokens": 32000,
+  "thresholds": {
+    "pass": 0.8,
+    "partial": 0.5
+  },
+  "_note": "Rebuilt on 27 Oct 2026 after the run folder was deleted; only the keys known for certain."
+}

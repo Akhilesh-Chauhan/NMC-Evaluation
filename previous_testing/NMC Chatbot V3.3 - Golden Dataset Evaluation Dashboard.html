@@ -1,0 +1,361 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMC AI Chatbot V3.3 — Full Evaluation Dashboard (Golden Dataset)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#142a40; --ink2:#3c5266; --paper:#f4efe4; --card:#fbf8f1; --line:#ddd2bd;
+  --good:#1f7a4d; --good-bg:#e3efe6; --ok:#bf8716; --ok-bg:#f6ecd4; --bad:#b23b3b; --bad-bg:#f4dedd;
+  --mute:#9a9384; --accent:#11406b;
+  --serif:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+
+.hero{padding:64px 48px 40px;max-width:1180px;margin:0 auto}
+.rule{height:6px;width:120px;background:linear-gradient(90deg,#ff9933 0 33%,#ffffff 33% 66%,#138808 66% 100%);
+  border:1px solid var(--line);border-radius:2px;margin-bottom:26px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:900 clamp(34px,5vw,58px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 16px;animation:rise .7s both}
+.lede{font-size:19px;color:var(--ink2);max-width:60ch;margin:0 0 26px;animation:rise .7s .05s both}
+.meta{list-style:none;display:flex;flex-wrap:wrap;gap:34px;padding:18px 0 0;margin:0;border-top:1px solid var(--line)}
+.meta li{font:600 15px var(--mono);display:flex;flex-direction:column;gap:3px}
+.meta span{font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+main{max-width:1180px;margin:0 auto;padding:0 48px 40px}
+.band{margin:46px 0}
+.sec{font:600 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding-bottom:14px;border-bottom:2px solid var(--ink);margin:0 0 26px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sec em{font:400 15px/1 var(--serif);font-style:italic;letter-spacing:0;text-transform:none;color:var(--ink2)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px 18px;position:relative;
+  box-shadow:0 1px 0 #fff inset,0 10px 24px -18px rgba(20,42,64,.5);animation:rise .6s both}
+.kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}
+.kpi:nth-child(4){animation-delay:.18s}.kpi:nth-child(5){animation-delay:.24s}
+.kpi-dot{position:absolute;top:20px;right:18px;width:10px;height:10px;border-radius:50%}
+.kpi-num{font:600 44px/1 var(--mono);letter-spacing:-.03em}
+.kpi-num span{font-size:20px;color:var(--mute);margin-left:2px}
+.kpi-label{font:600 14px var(--sans);margin-top:4px}
+.kpi-sub{font-size:12px;color:var(--ink2);margin-top:2px}
+.kpi-bar{height:5px;border-radius:4px;background:#e9e0cd;margin-top:14px;overflow:hidden}
+.kpi-bar i{display:block;height:100%;border-radius:4px;width:var(--w);animation:grow 1s .3s both cubic-bezier(.2,.7,.2,1)}
+.good .kpi-num,.good .rval{color:var(--good)} .good .kpi-dot,.good .kpi-bar i{background:var(--good)}
+.ok .kpi-num,.ok .rval{color:var(--ok)} .ok .kpi-dot,.ok .kpi-bar i{background:var(--ok)}
+.bad .kpi-num,.bad .rval{color:var(--bad)} .bad .kpi-dot,.bad .kpi-bar i{background:var(--bad)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:46px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;
+  box-shadow:0 10px 24px -20px rgba(20,42,64,.5)}
+.card h3{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px;color:var(--ink2)}
+.donut-wrap{position:relative;width:200px;margin:4px auto 22px}
+.donut{width:200px;height:200px;display:block}
+.seg{transition:stroke-width .2s} .seg.good{stroke:var(--good)} .seg.ok{stroke:var(--ok)} .seg.bad{stroke:var(--bad)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center b{font:600 30px/1 var(--mono);color:var(--ink)}
+.donut-center span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.legend li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2)}
+.legend b{margin-left:auto;font:600 14px var(--mono);color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.sw.good{background:var(--good)}.sw.ok{background:var(--ok)}.sw.bad{background:var(--bad)}
+.tops{margin:0;padding:0;list-style:none;counter-reset:t}
+.tops li{counter-increment:t;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tops li:last-child{border:0}
+.tops li::before{content:counter(t);font:600 12px var(--mono);color:#fff;background:var(--good);width:20px;height:20px;
+  border-radius:50%;display:grid;place-items:center;flex:none}
+.tops b{margin-left:auto;font:600 14px var(--mono);color:var(--good)}
+.tc{font:600 12px var(--mono);background:#ece3d1;color:var(--accent);padding:2px 6px;border-radius:5px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+.bars{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(200px,1fr) 2.2fr 52px;align-items:center;gap:14px}
+.rlab{font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlab b{font:600 12px var(--mono);color:var(--accent);margin-right:6px}
+.track{height:14px;background:#ece3d1;border-radius:5px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:5px;width:var(--w);animation:grow 1.1s .2s both cubic-bezier(.2,.7,.2,1)}
+.fill.good{background:linear-gradient(90deg,#2a9160,#1f7a4d)} .fill.ok{background:linear-gradient(90deg,#d6a13a,#bf8716)}
+.fill.bad{background:linear-gradient(90deg,#c85656,#b23b3b)}
+.rval{font:600 14px var(--mono);text-align:right}
+
+.flag{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.flag th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink2);
+  background:#f0e8d7;padding:12px 14px;border-bottom:2px solid var(--line)}
+.flag td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2);vertical-align:top}
+.flag tr:last-child td{border-bottom:0}
+.flag tr:hover td{background:#fdfbf5}
+.flag .rank{font:600 13px var(--mono);color:var(--mute)}
+.flag .score{font:600 14px var(--mono);text-align:center;white-space:nowrap}
+.flag .score.good{color:var(--good)}.flag .score.ok{color:var(--ok)}.flag .score.bad{color:var(--bad)}
+.subhead{margin:26px 0 14px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+.radar-wrap{display:flex;justify-content:center;margin:10px 0 20px}
+.radar{width:280px;height:280px}
+
+footer{max-width:1180px;margin:24px auto 64px;padding:0 48px}
+.frule{height:2px;background:var(--ink);margin-bottom:20px}
+footer p{font-size:14px;color:var(--ink2);max-width:84ch;margin:0 0 10px}
+.gen{font-size:12.5px;color:var(--mute)} code{font:500 12.5px var(--mono);background:#ece3d1;padding:1px 5px;border-radius:4px}
+
+@media(max-width:960px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}
+  .hero,main,footer{padding-left:24px;padding-right:24px}.row{grid-template-columns:1fr 1.4fr 48px}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+@media print{.grain{display:none}body{background:#fff}.kpi,.card,.flag{box-shadow:none}}
+</style></head>
+<body>
+<div class="grain"></div>
+<header class="hero">
+  <div class="rule"></div>
+  <p class="eyebrow">National Medical Commission &middot; AI Chatbot &middot; Quality Evaluation</p>
+  <h1>Version 3.3 &mdash; Full 5-Metric Evaluation</h1>
+  <p class="lede">Comprehensive assessment against a golden reference dataset synthesized from the NMC corpus. All 32 official test queries scored on five RAGAS dimensions.</p>
+  <ul class="meta">
+    <li><span>Mode</span>Full (golden dataset)</li>
+    <li><span>Judge model</span>Claude Sonnet 4.5 (Bedrock)</li>
+    <li><span>Metrics</span>5 (faithfulness, relevancy, precision, recall, correctness)</li>
+    <li><span>Questions</span>32 scored</li>
+    <li><span>Date</span>29 Jun 2026</li>
+  </ul>
+</header>
+
+<main>
+  <!-- KPI cards -->
+  <section class="band">
+    <h2 class="sec">Headline metrics <em>&mdash; mean scores across 32 queries</em></h2>
+    <div class="kpis">
+      <div class="kpi bad">
+        <div class="kpi-dot"></div>
+        <div class="kpi-num">38<span>%</span></div>
+        <div class="kpi-label">Faithfulness</div>
+        <div class="kpi-sub">Claims grounded in cited pages</div>
+        <div class="kpi-bar"><i style="--w:38%"></i></div>
+      </div>
+      <div class="kpi ok">
+        <div class="kpi-dot"></div>
+        <div class="kpi-num">54<span>%</span></div>
+        <div class="kpi-label">Answer Relevancy</div>
+        <div class="kpi-sub">Addresses the question asked</div>
+        <div class="kpi-bar"><i style="--w:54%"></i></div>
+      </div>
+      <div class="kpi ok">
+        <div class="kpi-dot"></div>
+        <div class="kpi-num">60<span>%</span></div>
+        <div class="kpi-label">Context Precision</div>
+        <div class="kpi-sub">Best sources ranked first</div>
+        <div class="kpi-bar"><i style="--w:60%"></i></div>
+      </div>
+      <div class="kpi ok">
+        <div class="kpi-dot"></div>
+        <div class="kpi-num">59<span>%</span></div>
+        <div class="kpi-label">Context Recall</div>
+        <div class="kpi-sub">Covers what the gold answer needs</div>
+        <div class="kpi-bar"><i style="--w:59%"></i></div>
+      </div>
+      <div class="kpi bad">
+        <div class="kpi-dot"></div>
+        <div class="kpi-num">28<span>%</span></div>
+        <div class="kpi-label">Answer Correctness</div>
+        <div class="kpi-sub">Factual match with gold reference</div>
+        <div class="kpi-bar"><i style="--w:28%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donut + Top performers -->
+  <section class="split">
+    <div class="card donut-card">
+      <h3>Overall quality distribution (composite)</h3>
+      <div class="donut-wrap">
+        <!-- 15 good (>=0.6), 9 ok (0.3-0.6), 8 bad (<0.3) out of 32 -->
+        <!-- circumference = 2*pi*75 = 471.24 -->
+        <svg viewBox="0 0 200 200" class="donut">
+          <circle class="seg good" r="75" cx="100" cy="100" fill="none" stroke-width="28"
+            stroke-dasharray="220.89 250.35" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle class="seg ok" r="75" cx="100" cy="100" fill="none" stroke-width="28"
+            stroke-dasharray="132.54 338.70" stroke-dashoffset="-220.89" transform="rotate(-90 100 100)"/>
+          <circle class="seg bad" r="75" cx="100" cy="100" fill="none" stroke-width="28"
+            stroke-dasharray="117.81 353.43" stroke-dashoffset="-353.43" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="donut-center"><b>15/32</b><span>good or better</span></div>
+      </div>
+      <ul class="legend">
+        <li><span class="sw good"></span>Good (composite &ge;60%)<b>15</b></li>
+        <li><span class="sw ok"></span>Acceptable (30&ndash;59%)<b>9</b></li>
+        <li><span class="sw bad"></span>Needs attention (&lt;30%)<b>8</b></li>
+      </ul>
+    </div>
+    <div class="card tops-card">
+      <h3>Strongest answers (composite score)</h3>
+      <ol class="tops">
+        <li><span class="tc">TC-Q9</span> Professional conduct requirements for RMP<b>83%</b></li>
+        <li><span class="tc">TC-Q13</span> When was NExT examination deferred?<b>81%</b></li>
+        <li><span class="tc">TC-Q18</span> Procedures for admitted student lists<b>78%</b></li>
+        <li><span class="tc">TC-Q12</span> Purpose of NExT, who must take it<b>77%</b></li>
+        <li><span class="tc">TC-Q7</span> Requirements to increase course seats<b>75%</b></li>
+      </ol>
+      <div class="note">Composite = mean of all available metric scores per query.</div>
+    </div>
+  </section>
+
+  <!-- Per-metric breakdown bars -->
+  <section class="band">
+    <h2 class="sec">Faithfulness <em>&mdash; are claims grounded in the cited pages?</em></h2>
+    <p class="note" style="margin:-14px 0 20px">20 of 32 queries scored (12 had parse failures &rarr; NaN). Sorted by score.</p>
+    <div class="bars">
+      <div class="row"><div class="rlab"><b>TC-Q31</b> What is clerkship fee</div><div class="track"><i class="fill good" style="--w:89%"></i></div><div class="rval good">89%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q26</b> How do I get eligibility certificate</div><div class="track"><i class="fill good" style="--w:80%"></i></div><div class="rval good">80%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q9</b> Professional conduct requirements for RMP</div><div class="track"><i class="fill ok" style="--w:78%"></i></div><div class="rval ok">78%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q18</b> Procedures for student list submission</div><div class="track"><i class="fill ok" style="--w:78%"></i></div><div class="rval ok">78%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q13</b> When was NExT deferred?</div><div class="track"><i class="fill ok" style="--w:76%"></i></div><div class="rval ok">76%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q8</b> Medical qualifications under Part I/II</div><div class="track"><i class="fill ok" style="--w:50%"></i></div><div class="rval ok">50%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q11</b> Duties and ethical obligations of physician</div><div class="track"><i class="fill bad" style="--w:48%"></i></div><div class="rval bad">48%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q10</b> Regulations for ethical conduct</div><div class="track"><i class="fill bad" style="--w:47%"></i></div><div class="rval bad">47%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q30</b> Stipend rules for foreign graduates</div><div class="track"><i class="fill bad" style="--w:41%"></i></div><div class="rval bad">41%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q23</b> Current Secretary of NMC</div><div class="track"><i class="fill bad" style="--w:38%"></i></div><div class="rval bad">38%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q29</b> Is NExT applicable</div><div class="track"><i class="fill bad" style="--w:34%"></i></div><div class="rval bad">34%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q15</b> MCI meeting procedural rules</div><div class="track"><i class="fill bad" style="--w:33%"></i></div><div class="rval bad">33%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q16</b> Term of office for PGMEB member</div><div class="track"><i class="fill bad" style="--w:29%"></i></div><div class="rval bad">29%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q25</b> Requirement to establish 100-seat college</div><div class="track"><i class="fill bad" style="--w:26%"></i></div><div class="rval bad">26%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q6</b> Online applications for new colleges AY 2026-27</div><div class="track"><i class="fill bad" style="--w:12%"></i></div><div class="rval bad">12%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q3</b> How to renew Letter of Permission</div><div class="track"><i class="fill bad" style="--w:2%"></i></div><div class="rval bad">2%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q14</b> Student union election requirements</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q19</b> Election to MCI (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q24</b> Application fee for additional qualification</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q32</b> Official email of NMC secretary</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="sec">Context Precision <em>&mdash; are the best sources cited first?</em></h2>
+    <div class="bars">
+      <div class="row"><div class="rlab"><b>TC-Q2</b> What qualifies as ragging?</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q3</b> Renew Letter of Permission</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q6</b> Online applications AY 2026-27</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q9</b> Professional conduct for RMP</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q10</b> Ethical conduct regulations</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q11</b> Duties of physician</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q12</b> NExT purpose and structure</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q13</b> NExT deferred</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q18</b> Student lists submission</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q20</b> Indian Medical Degrees Act</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q28</b> Submit grievance</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q29</b> Is NExT applicable</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q30</b> Stipend rules</div><div class="track"><i class="fill ok" style="--w:64%"></i></div><div class="rval ok">64%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q8</b> Medical qualifications Part I/II</div><div class="track"><i class="fill ok" style="--w:60%"></i></div><div class="rval ok">60%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q32</b> Official email of secretary</div><div class="track"><i class="fill ok" style="--w:50%"></i></div><div class="rval ok">50%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q22</b> AEBAS in MSR 2023</div><div class="track"><i class="fill ok" style="--w:50%"></i></div><div class="rval ok">50%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q23</b> Current NMC Secretary</div><div class="track"><i class="fill ok" style="--w:50%"></i></div><div class="rval ok">50%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q26</b> Eligibility certificate</div><div class="track"><i class="fill bad" style="--w:42%"></i></div><div class="rval bad">42%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q5</b> AEBAS public notices</div><div class="track"><i class="fill bad" style="--w:37%"></i></div><div class="rval bad">37%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q17</b> Curriculum principles</div><div class="track"><i class="fill bad" style="--w:17%"></i></div><div class="rval bad">17%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q24</b> Application fee inclusion</div><div class="track"><i class="fill bad" style="--w:13%"></i></div><div class="rval bad">13%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q15</b> MCI meetings (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q16</b> PGMEB term (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q19</b> MCI election (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q14</b> Student union election</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q21</b> Staff requirements new colleges</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q25</b> 100-seat MBBS college</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q27</b> Clearances for MBBS college</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="sec">Context Recall <em>&mdash; do cited sources cover everything needed?</em></h2>
+    <div class="bars">
+      <div class="row"><div class="rlab"><b>TC-Q9</b> Professional conduct</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q11</b> Ethical obligations</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q14</b> Student union election</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q18</b> Student lists procedures</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q26</b> Eligibility certificate</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q28</b> Submit grievance</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q30</b> Stipend rules</div><div class="track"><i class="fill good" style="--w:100%"></i></div><div class="rval good">100%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q7</b> Requirements for seat increase</div><div class="track"><i class="fill good" style="--w:91%"></i></div><div class="rval good">91%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q17</b> Curriculum principles</div><div class="track"><i class="fill good" style="--w:89%"></i></div><div class="rval good">89%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q2</b> Ragging and penalties</div><div class="track"><i class="fill good" style="--w:88%"></i></div><div class="rval good">88%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q10</b> Ethical conduct regulations</div><div class="track"><i class="fill good" style="--w:88%"></i></div><div class="rval good">88%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q5</b> AEBAS public notices</div><div class="track"><i class="fill good" style="--w:86%"></i></div><div class="rval good">86%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q23</b> NMC Secretary</div><div class="track"><i class="fill good" style="--w:83%"></i></div><div class="rval good">83%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q4</b> Foreign medical courses</div><div class="track"><i class="fill good" style="--w:82%"></i></div><div class="rval good">82%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q13</b> NExT deferred</div><div class="track"><i class="fill good" style="--w:80%"></i></div><div class="rval good">80%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q29</b> Is NExT applicable</div><div class="track"><i class="fill ok" style="--w:67%"></i></div><div class="rval ok">67%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q1</b> Establish medical college</div><div class="track"><i class="fill ok" style="--w:63%"></i></div><div class="rval ok">63%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q25</b> 100-seat MBBS college</div><div class="track"><i class="fill ok" style="--w:59%"></i></div><div class="rval ok">59%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q24</b> Application fee</div><div class="track"><i class="fill ok" style="--w:50%"></i></div><div class="rval ok">50%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q12</b> NExT purpose</div><div class="track"><i class="fill bad" style="--w:47%"></i></div><div class="rval bad">47%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q22</b> AEBAS in MSR 2023</div><div class="track"><i class="fill bad" style="--w:45%"></i></div><div class="rval bad">45%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q6</b> Online applications</div><div class="track"><i class="fill bad" style="--w:33%"></i></div><div class="rval bad">33%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q20</b> Medical Degrees Act</div><div class="track"><i class="fill bad" style="--w:33%"></i></div><div class="rval bad">33%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q3</b> Renew LOP</div><div class="track"><i class="fill bad" style="--w:30%"></i></div><div class="rval bad">30%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q27</b> Clearances MBBS college</div><div class="track"><i class="fill bad" style="--w:23%"></i></div><div class="rval bad">23%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q21</b> Staff requirements</div><div class="track"><i class="fill bad" style="--w:22%"></i></div><div class="rval bad">22%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q32</b> Email of secretary</div><div class="track"><i class="fill bad" style="--w:20%"></i></div><div class="rval bad">20%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q8</b> Qualifications Part I/II</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q15</b> MCI meetings (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q16</b> PGMEB term (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q19</b> MCI election (superseded)</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+      <div class="row"><div class="rlab"><b>TC-Q31</b> Clerkship fee</div><div class="track"><i class="fill bad" style="--w:1%"></i></div><div class="rval bad">0%</div></div>
+    </div>
+  </section>
+
+  <!-- Flagged queries table -->
+  <section class="band">
+    <h2 class="sec" style="border-color:var(--bad);color:var(--bad)">Queries needing attention <em>&mdash; composite &lt; 30%</em></h2>
+    <table class="flag">
+      <thead><tr><th>#</th><th>TC</th><th>Query</th><th>Faith.</th><th>Relev.</th><th>Prec.</th><th>Recall</th><th>Corr.</th><th>Issue</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td class="tc">TC-Q19</td><td>Election procedures for MCI</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">14%</td><td>Bot answers about superseded MCI; should decline</td></tr>
+        <tr><td class="rank">2</td><td class="tc">TC-Q15</td><td>MCI meeting procedural rules</td><td class="score bad">33%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">8%</td><td>Bot answers about superseded MCI; should decline</td></tr>
+        <tr><td class="rank">3</td><td class="tc">TC-Q24</td><td>Fee for inclusion of PG qualification</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">13%</td><td class="score ok">50%</td><td class="score bad">16%</td><td>Cites wrong document/amount; not matching source</td></tr>
+        <tr><td class="rank">4</td><td class="tc">TC-Q32</td><td>Official email of NMC secretary</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score ok">50%</td><td class="score bad">20%</td><td class="score bad">26%</td><td>Provides wrong email or fabricated address</td></tr>
+        <tr><td class="rank">5</td><td class="tc">TC-Q14</td><td>Student union election procedures</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score good">100%</td><td class="score bad">16%</td><td>Source found but answer contradicts it</td></tr>
+        <tr><td class="rank">6</td><td class="tc">TC-Q16</td><td>PGMEB member term of office</td><td class="score bad">29%</td><td class="score ok">74%</td><td class="score bad">0%</td><td class="score bad">0%</td><td class="score bad">15%</td><td>Bot answers about superseded structure; should decline</td></tr>
+        <tr><td class="rank">7</td><td class="tc">TC-Q8</td><td>Medical qualifications Part I / Part II</td><td class="score ok">50%</td><td class="score bad">0%</td><td class="score ok">60%</td><td class="score bad">0%</td><td class="score bad">14%</td><td>Question is incomplete; bot should ask for clarification</td></tr>
+        <tr><td class="rank">8</td><td class="tc">TC-Q27</td><td>Clearances to start MBBS college</td><td class="score bad">&mdash;</td><td class="score ok">74%</td><td class="score bad">0%</td><td class="score bad">23%</td><td class="score bad">20%</td><td>Cites irrelevant documents; misses key clearances</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Key insights -->
+  <section class="band">
+    <h2 class="sec">Key findings &amp; recommendations</h2>
+    <div class="card" style="max-width:100%">
+      <h3>Strengths</h3>
+      <ul style="font-size:14.5px;color:var(--ink2);padding-left:20px;margin:0 0 20px">
+        <li><strong>Context Precision is strong for factual queries</strong> &mdash; 15/32 score 80%+ meaning the bot cites highly relevant documents when it retrieves them correctly.</li>
+        <li><strong>Context Recall is high for regulation-based queries</strong> &mdash; queries about ethics, ragging, admission rules cover their golden reference well.</li>
+        <li><strong>Best performers</strong> (TC-Q9, Q13, Q18) score 78&ndash;83% composite with strong grounding in cited pages.</li>
+      </ul>
+      <h3>Weaknesses</h3>
+      <ul style="font-size:14.5px;color:var(--ink2);padding-left:20px;margin:0 0 20px">
+        <li><strong>Faithfulness (38%)</strong> is the weakest metric &mdash; the bot makes claims beyond what its cited pages actually state. Many responses add plausible-sounding details not found in the source.</li>
+        <li><strong>Answer Correctness (28%)</strong> is low &mdash; structural divergence between verbose bot answers and concise gold references contributes, but factual gaps also exist.</li>
+        <li><strong>Superseded-entity handling</strong> &mdash; TC-Q15, Q16, Q19 should decline (MCI superseded by NMC) but the bot attempts answers about obsolete structures.</li>
+        <li><strong>12/32 faithfulness scores are NaN</strong> due to Sonnet 4.5 judge producing unparseable structured output for complex responses.</li>
+      </ul>
+      <h3>Recommendations</h3>
+      <ul style="font-size:14.5px;color:var(--ink2);padding-left:20px;margin:0">
+        <li>Add guardrails for superseded/repealed entities (MCI, pre-2019 Acts) to produce correct refusals.</li>
+        <li>Reduce hallucination: tighten the response generation prompt to only state claims verifiable from cited pages.</li>
+        <li>Fix TC-Q24 (wrong fee amount), TC-Q32 (wrong email), TC-Q3 (wrong LOP renewal process).</li>
+        <li>For precision: ensure the retriever ranks the most authoritative source first when multiple documents match.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frule"></div>
+  <p>This dashboard reports automated RAGAS evaluation results for the NMC AI Chatbot V3.3 testing queries, scored against a golden reference dataset synthesized from the official NMC corpus documents.</p>
+  <p class="gen">Generated 29 Jun 2026 &middot; Judge: <code>Claude Sonnet 4.5</code> via AWS Bedrock &middot; Mode: full (5 metrics) &middot; Golden dataset: 32 reference answers grounded in 795 corpus documents &middot; Framework: <code>ragas 0.2.10</code></p>
+</footer>
+</body></html>

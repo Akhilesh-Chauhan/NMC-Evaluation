@@ -1,0 +1,204 @@
+{
+  "source": "1807_20260917125134-publicnotice-onlineethicsappeal.pdf",
+  "total_pages": 2,
+  "pages_extracted": 2,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "दूरभाष/Phone : +91-11-25367033/35/36",
+          "reading_order": 1
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "ई-मेल/E-mail : ethics@nmc.org.in",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "वेबसाईट/Website : www.nmc.org",
+          "reading_order": 3
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "पॉकेट-14, सेक्टर-8, द्वारका, फेस-1, नईदिल्ली-110077",
+          "reading_order": 4
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Pocket- 14, Sector- 8, Dwarka, Phase – 1, New Delhi-110077",
+          "reading_order": 5
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "राष्ट्रीय आयर्विज्ञान आयोग आचार औरचिकित्सा पंजीकरण बोर्ड National Medical Commission ETHICS & MEDICAL REGISTRATION BOARD",
+          "reading_order": 6
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "No.: R-19022/17/2026/Ethics",
+          "reading_order": 7
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Dated: 23.07.2026",
+          "reading_order": 8
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "PUBLIC NOTICE",
+          "reading_order": 9
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Subject: Operationalization of NMC Online Appeal Portal for filing of Appeals by Registered Medical Practitioners (RMPs) under Section 30(3) & Section 30(4) of the National Medical Commission Act, 2019 - reg.",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "It is hereby informed to all Registered Medical Practitioners (RMPs) that to facilitate transparent and expeditious processing of Appeals, National Medical Commission (NMC), has launched an Online Ethics Appeal Portal for facilitating filing of First Appeals by RMPs against the decisions of State Medical Councils (SMCs) under Section 30(3) & 2nd Appeal to the NMC against the decision of EMRB under Section 30(4) of the National Medical Commission Act, 2019.",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. RMPs may file Appeal by clicking on the Appeal icon on the NMC website or by logging in through their respective login. Alternatively, they may access the online Appeal Portal directly at https://application.nmc.org.in/appeal",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. It is also informed that with effect from the date of publication of this Public Notice, all Ethics Appeals under the National Medical Commission Act, 2019 shall be filed by RMPs only through this Online Appeal Portal of NMC.",
+          "reading_order": 13
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. It has also been observed that appeals are often rendered deficient on account of non-submission of requisite documents. Stakeholders are, therefore, advised to carefully upload all the relevant documents while filing the appeal through the online portal.",
+          "reading_order": 14
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "5. Consequent upon the operationalization of the Online Appeal Portal, the earlier mode of filing appeals through physical mode or through email communication shall be discontinued.",
+          "reading_order": 15
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": [
+        {
+          "text": "Section 30(3)",
+          "context": "facilitating filing of First Appeals by RMPs against the decisions of State Medical Councils (SMCs) under Section 30(3) & 2nd Appeal to the NMC"
+        },
+        {
+          "text": "Section 30(4)",
+          "context": "2nd Appeal to the NMC against the decision of EMRB under Section 30(4) of the National Medical Commission Act, 2019."
+        },
+        {
+          "text": "National Medical Commission Act, 2019",
+          "context": "against the decision of EMRB under Section 30(4) of the National Medical Commission Act, 2019."
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dr.Raghav Langer Date: 23-07-2026 15:12:42",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "( Dr. Raghav Langer) Secretary r.langer@ias.nic.in",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Copy to;",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "1.Registrars of all State/UT Medical Councils.",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2.Addl. CS/ Pr. Sec/Sec. of Dept. of Medical Education of All States & UTs.",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3.Directorate of Medical Education of All States & UTs.",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4.Dir EMRB, NMC",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "5.Sr. PPS to Chairman, NMC.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "6.PPS to Addl. Secretary(Medical Education), Dept. of Health & FW, Govt. of India.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "7.PPS to President(MARB/PGMEB/UGMEB), NMC",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "8.IT Division- for uploading on NMC Website.",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "9.Guard File",
+          "reading_order": 12
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": []
+    }
+  ]
+}

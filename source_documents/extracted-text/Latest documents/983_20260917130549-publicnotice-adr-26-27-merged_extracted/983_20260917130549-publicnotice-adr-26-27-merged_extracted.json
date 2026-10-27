@@ -1,0 +1,228 @@
+{
+  "source": "983_20260917130549-publicnotice-adr-26-27-merged.pdf",
+  "total_pages": 3,
+  "pages_extracted": 3,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "No. U-14021/01/2024-UGMEB (e-8264469)",
+          "reading_order": 1
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "भारत सरकार /Government of India राष्ट्रीय आयुर्विज्ञान आयोग/ National Medical Commission (O/o Secretary)",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Sector-8, Dwarka New Delhi-110077 13-05-2026",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Director/Principal/Dean, All Medical Colleges/Institutions under NMC",
+          "reading_order": 5
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Subject: Submission of Annual Disclosure Report by existing Medical Colleges for Annual Renewal of MBBS seats for AY 2026-27 – Reg",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Sir/ Madam,",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Reference is invited to Public Notice dated 13-05-2026 as issued by the Under-Graduate Medical Education Board (UGMEB) of National Medical Commission (NMC) on the above subject matter being self explanatory inter-alia directed all existing NMC approved medical colleges/institutes to submit the Annual Disclosure Report for processing of their applications for annual renewal of MBBS seats for the AY 2026-27 by the stipulated deadline date i.e. 30th May, 2026.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. All Medical Colleges/Institutions are hereby accordingly directed to comply all the directions and take note of the related instructions.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "डॉ. राघव लंगर/ Dr. Raghav Langer सचिव/ Secretary",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dr.Raghav Langer Date: 13-05-2026 13:38:00",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Encl: As above",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Copy to:",
+          "reading_order": 13
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "i. Addl. CS/ Pri. Sec/ Secretary of Department of Medical Education in All States/UTs ii. Directorate of Medical Education of All States/UTs iii. Sr.PPS to Chairman, NMC iv. PPS to Addl. Secretary (ME), Ministry of Health & FW, Govt of India v. PPS to President (PGMEB/MARB/UGMEB/EMRB), NMC vi. Dy. Secretary (UGMEB), NMC vii. IT Division - for uploading to NMC Website and X handle viii. Guard File",
+          "reading_order": 14
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "th",
+          "context": "for the AY 2026-27 by the stipulated deadline date i.e. 30th May, 2026."
+        }
+      ],
+      "legal_refs": []
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "राष्ट्रीय आयुर्विज्ञान आयोग National Medical Commission (Under Graduate Medical Education Board)",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Address: Pocket- 14, Sector- 8, Dwarka, Phase – 1, New Delhi-110077, Phone: 011 25367033/25367035/25367036, E-mail: ug@nmc.org.in",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "PUBLIC NOTICE",
+          "reading_order": 3
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Subject: Submission of Annual Disclosure Report by existing Medical Colleges for Annual Renewal of MBBS seatsfor AY 2026-27-Reg.",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "All existing NMC-approved medical colleges/institutes holding a valid Letter of Permission (LoP) to conduct the MBBS course are hereby directed to submit the Annual Disclosure Report, as required under Regulation 4 of the Maintenance of Standards of Medical Education Regulations, 2023 (MSMER 2023), on the NMC portal. This submission is necessary for processing their application for annual renewal of MBBS seats for the academic year 2026–27.",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. Please be informed that colleges/institutes that have not registered their AEBAS with NMC will be unable to access the portal. The username and password for each medical college have already been shared with the respective Nodal Officers. Additionally, a detailed user manual is available on the portal to provide step-by-step guidance for users. Hence it is advised that the \"User Manual\" provided on the NMC portal must be read thoroughly to have clear guidance.",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. All information submitted by colleges on the designated portal must be accurate and consistent, with no discrepancies between the data shared with different Boards of the NMC. Once the application is submitted, colleges will not be able to edit the information. The data and details provided may also be made public at any time, if deemed appropriate by the NMC.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. The portal for submission of the annual declaration by colleges can be accessed at the following URL: https://application.nmc.org.in/.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "5. All medical colleges/institutes are hereby informed that the requiredfee of Rs. 3,54,000 (inclusive of 18% GST) must be paid online exclusively through the portal's payment gateway, along with the application for permission to admit Under Graduate medical seats for the academic year 2026–27. No other mode of payment will be accepted.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "6. The deadline for submitting the required details along with the applicable fee, including GST, on the NMC portal is 30th May 2026. No extensions will be granted beyond this date.",
+          "reading_order": 10
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "th",
+          "context": "including GST, on the NMC portal is 30th May 2026."
+        }
+      ],
+      "legal_refs": [
+        {
+          "text": "Regulation 4",
+          "context": "Annual Disclosure Report, as required under Regulation 4 of the Maintenance of Standards of Medical Education Regulations, 2023 (MSMER 2023)"
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "language": "en",
+      "sections": [
+        {
+          "type": "body",
+          "level": null,
+          "text": "7. Technical information/queries, if any, be sought from ug.helpdesk@nmc.org.in.",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "8. Please treat this as most urgent and important.",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "9. This issues with the approval of the Competent Authority.",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dharmender Date: 13-05-2026 11:51:43 (Dharmender) Deputy Secretary, UGMEB",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "All Stake Holders",
+          "reading_order": 5
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": []
+    }
+  ]
+}

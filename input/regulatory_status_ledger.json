@@ -1,0 +1,494 @@
+{
+  "_about": "Regulatory status facts for the NMC custom judge. Two provenances: 'client_ledger' rows come from the NMC testing sheet's current-vs-previous tab; 'corpus_verified' rows were established by grep/read against source_documents/extracted-text and are cited. The judge treats these as FACT, so regulatory_currency and amendment_linkage are a lookup rather than the judge's own guess.",
+  "_maintenance": "Re-check after every corpus refresh. New documents may add pairs or move an instrument out of IN_FORCE. Corpus currency: developer's ingested batch covers 1 April - 25 September 2026. NOTE: the UG-MSR Amendment Notification of 23 April 2026 was supplied separately by the NMC official and is NOT in that batch - other instruments may be missing from it too, so absence from the corpus is not proof that an instrument does not exist. 30 Sep 2026: the Indian Medical Degrees Act, 1916 is recorded as repealed (Act 23 of 2016) on the strength of India Code, the repealing Act being absent from the corpus.",
+  "superseded_pairs": [
+    {
+      "current": "National Medical Commission (minimum standard requirments) for Establishment of New Medical College/Increase of seats in MBBS Course) Guidelines, 2023-reg",
+      "current_notified": "45154",
+      "superseded": "Minimum Requirements For Annual M.B.B.S Admissions Regulation,2020",
+      "superseded_notified": "44132",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "1.1",
+      "citation": "18-8-2023 p.32"
+    },
+    {
+      "current": "Notified \"Amendment Notification\" in the Guidelines under Regulation 10 of the UG-MSR 2023",
+      "current_notified": "Amended on 02 July 2025",
+      "superseded": "Minimum requirement for 50 admissions",
+      "superseded_notified": "2010, and amended upto January 2018",
+      "source": "client_ledger",
+      "sl": "1.2"
+    },
+    {
+      "current": "Medical Institutions (Qualifications of Faculty) Regulations, 2025",
+      "current_notified": "30 June 2025",
+      "superseded": "Teachers Eligibility Qualification in Medical Institutions Regulations, 2022",
+      "superseded_notified": "2022",
+      "source": "corpus_verified",
+      "sl": "2",
+      "citation": "264399 p.7; Notified Medical Institutions Qualifications of Faculty Regulations 2025 p.22",
+      "gazette_words": "\"...and in supersession of the Teachers Eligibility Qualifications in Medical Institutions Regulations, 2022, except as respects things done or omitted to be done before such supersession, the National Medical Commission hereby makes the following regulations\"",
+      "judge_note": "Answering a faculty-qualification question out of the TEQ Regulations 2022 is a currency failure: they were expressly superseded by the Qualifications of Faculty Regulations 2025 notified 30 June 2025."
+    },
+    {
+      "current": "National Medical Commission (Recognition of Medical Qualification) Regulations, 2023",
+      "current_notified": "45289",
+      "superseded": "Postgraduate medical education regulation, 2000",
+      "superseded_notified": "07 oct 2000, amended upto 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "3",
+      "citation": "Regonition regulation p.5"
+    },
+    {
+      "current": "Post-Graduate Medical Education Regulations, 2023",
+      "current_notified": "45289",
+      "superseded": "Postgraduate medical education regulation, 2000",
+      "superseded_notified": "07 oct 2000, amended upto 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "4",
+      "citation": "PGMER 2023 p.31"
+    },
+    {
+      "current": "Maintenance of standards of Medical Education Regulation, 2023",
+      "current_notified": "45188",
+      "superseded": "Phasewise Requirements for LOI, LOP, Renewals",
+      "superseded_notified": "amended upto aug 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "5.1",
+      "citation": "27_1 p.5"
+    },
+    {
+      "current": "Clarification on Recognition of MBBS seats in Medical Education Institutions/Colleges",
+      "current_notified": "7 January 2026 (circulated 8 January 2026)",
+      "superseded": "Postgraduate medical education regulation, 2000",
+      "superseded_notified": "07 oct 2000, amended upto 2018",
+      "source": "corpus_verified",
+      "sl": "5.2",
+      "citation": "publicnotice_merged p.2; publicnotice_merged p.1",
+      "gazette_words": "\"upon the coming into force of the Maintenance of Standards of Medical Education Regulations, 2023, the earlier regime providing for separate recognition stands substituted by a framework of annual renewal of seats, which shall be deemed to constitute annual recognition of the admitted batch for the relevant academic year\"",
+      "judge_note": "Separate recognition of MBBS seats has been ABOLISHED. Colleges are expressly advised not to send recognition proposals; the Annual Disclosure Report under MSMER-2023 renews the seats and is deemed to be that year's recognition. An answer describing an application-and-order recognition process for MBBS seats describes a regime that no longer exists."
+    },
+    {
+      "current": "Graduate Medical Education Regulations, 2023",
+      "current_notified": "45079",
+      "superseded": "Graduate Medical Education Regulations, 1997",
+      "superseded_notified": "04 march 1997, amended upto may 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "6.1",
+      "citation": "246254 p.9"
+    },
+    {
+      "current": "Graduate Medical Education Regulations, (Amendment), 2023",
+      "current_notified": "amended on 16-jun-2023",
+      "superseded": "Students Admitted in Excess Regulations, 1997",
+      "superseded_notified": "35614",
+      "source": "client_ledger",
+      "sl": "6.2"
+    },
+    {
+      "current": "Establishment of Medical institutions, Assessment & Rating Regulations, 2023",
+      "current_notified": "45079",
+      "superseded": "https://www.nmc.org.in/rules-regulations/establishment-of-medical-college-regulations-amendment-2022/",
+      "superseded_notified": "44132",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "7.1",
+      "citation": "MARB regulation p.3"
+    },
+    {
+      "current": "Registration of Medical Practitioners and Licence to Practice Medicine Regulations, 2023",
+      "current_notified": "45056",
+      "superseded": "Indian Medical Council Act,1956",
+      "superseded_notified": "30 dec 1956,Key amendments occurred in 1964, 1993, 2001, 2010, 2011, 2012, 2016, and 2019, with the latter focusing on superseding the MCI and establishing a Board of Governors.",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "8.1",
+      "citation": "DOC-20230514-WA0038_230514_120545 p.8"
+    },
+    {
+      "current": "Foreign Medical Graduate Licentiate Regulations 2021",
+      "current_notified": "44518",
+      "superseded": "Screening Test Regulations, 2002",
+      "superseded_notified": "13-feb-2002, amended upto 01-03-2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "9.1",
+      "citation": "231275 p.4"
+    },
+    {
+      "current": "Compulsory Rotating Medical Internship Regulations 2021",
+      "current_notified": "44518",
+      "superseded": "Graduate Medical Education Regulations, 1997",
+      "superseded_notified": "04 march 1997, amended upto may 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "10",
+      "citation": "231280 p.24"
+    },
+    {
+      "current": "Prevention and Prohibition of Ragging in Medical College and Institutions Regulations 2021",
+      "current_notified": "44518",
+      "superseded": "Prevention of Ragging Regulation, 2009",
+      "superseded_notified": "03-aug-2009, amended upto April 2018",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "11",
+      "citation": "231281 p.19"
+    },
+    {
+      "current": "NMC Act 2019",
+      "current_notified": "43685",
+      "superseded": "Indian Medical Council Act,1956",
+      "superseded_notified": "30 dec 1956,Key amendments occurred in 1964, 1993, 2001, 2010, 2011, 2012, 2016, and 2019, with the latter focusing on superseding the MCI and establishing a Board of Governors.",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "12",
+      "citation": "210357_NMC_Act p.2"
+    },
+    {
+      "current": "Recruitment Rules for 38 Posts Sanctioned for NMC",
+      "current_notified": "44526",
+      "superseded": "Indian Medical Council Rules, 1957",
+      "superseded_notified": "16th April, 1957",
+      "source": "client_ledger",
+      "sl": null
+    },
+    {
+      "current": "Minimum Standards of Requirements for Post-Graduate Courses-2023 (PGMSR-2023, AMENDED AS ON 20.02.2026)",
+      "current_notified": "46092",
+      "superseded": "Revised PGMSR-2023 (modified as on 23.08.2024)",
+      "superseded_notified": "45527",
+      "source": "corpus_verified (located during v3 build)",
+      "sl": "13",
+      "citation": "PGMSR-2023 FOR WEBSITE WITH E-SIGN p.1"
+    },
+    {
+      "current": "Right to Information Rules, 2012",
+      "current_notified": "31 July 2012",
+      "superseded": "Right to Information (Regulation of Fee and Cost) Rules, 2005 (as amended 2005 and 2006)",
+      "superseded_notified": "16 September 2005",
+      "source": "corpus_verified",
+      "citation": "RTI-2012 p.5; RTI-2012 p.6; FeeCostRTI_16sep2005 p.2",
+      "gazette_words": "G.S.R. 603(E), 31 July 2012 — made under s.27 of the RTI Act 2005 \"in supersession of the Central Information Commission (Appeal Procedure) Rules, 2005 and the Right to Information (Regulation of Fee and Cost) Rules, 2005, except as respects things done or omitted to be done before such supersession\".",
+      "judge_note": "RTI fees and copying/inspection charges come from the 2012 Rules. Quoting the 2005 Fee and Cost Rules as the current schedule is a currency failure — note the corpus holds the 2005 rules and both their amendments, so the bot can retrieve them faithfully and still be wrong."
+    },
+    {
+      "current": "Right to Information Rules, 2012",
+      "current_notified": "31 July 2012",
+      "superseded": "Central Information Commission (Appeal Procedure) Rules, 2005",
+      "superseded_notified": "2005",
+      "source": "corpus_verified",
+      "citation": "RTI-2012 p.5",
+      "judge_note": "Appeal procedure before the CIC is governed by the 2012 Rules."
+    },
+    {
+      "current": "Guidelines on Assessment of Persons with Benchmark Disabilities (PwBD) for Admission to the MBBS Course, 2026",
+      "current_notified": "27 July 2026",
+      "superseded": "ALL previous guidelines, advisories and instructions of the NMC or the erstwhile MCI on assessment of Persons with Benchmark Disabilities for admission to the MBBS course",
+      "superseded_notified": "various",
+      "source": "corpus_verified",
+      "citation": "1805_20260917124940-guidelines-on-assessment-of-persons-with-benchmark-disabilities-pwbd-for-admission-to-the-mbbs-course-2026-compressed_extracted p.14; 1805_20260917124940-guidelines-on-assessment-of-persons-with-benchmark-disabilities-pwbd-for-admission-to-the-mbbs-course-2026-compressed_extracted p.1",
+      "gazette_words": "Clause 19.1: \"These Guidelines shall supersede all previous guidelines, advisories and instructions issued by the National Medical Commission or the erstwhile Medical Council of India relating to the assessment of Persons with Benchmark Disabilities for admission to the MBBS course.\"",
+      "judge_note": "A BLANKET supersession - it names no single predecessor, so ANY older PwBD/disability-assessment guidance in the corpus is out of force for MBBS admission. Answering UG disability questions from older advisories is a currency failure even though those advisories are still retrievable."
+    },
+    {
+      "current": "Guidelines on Assessment of Persons with Benchmark Disabilities (PwBD) for Admission to the Post Graduate Medical Courses, 2026",
+      "current_notified": "16 September 2026",
+      "superseded": "ALL previous guidelines, advisories and instructions of the NMC or the erstwhile MCI on assessment of Persons with Benchmark Disabilities for admission to postgraduate medical courses",
+      "superseded_notified": "various",
+      "source": "corpus_verified",
+      "citation": "48_20260917090022-pg-final-rpwd-guidleines-compressed_extracted p.25; 48_20260917090022-pg-final-rpwd-guidleines-compressed_extracted p.1",
+      "gazette_words": "Clause 18.1: \"These Guidelines shall supersede all previous guidelines, advisories and instructions issued by the National Medical Commission or the erstwhile Medical Council of India relating to the assessment of Persons with Benchmark Disabilities for admission to postgraduate medical courses.\"",
+      "judge_note": "Blanket supersession for PG. The UG (27 July 2026) and PG (16 September 2026) PwBD guidelines are SEPARATE instruments - applying the UG one to a PG question, or vice versa, is an authority error."
+    },
+    {
+      "current": "Post-Graduate Medical Education Regulations, 2023",
+      "current_notified": "2023",
+      "superseded": "The Opening of a New or Higher Course of Study or Training (including Post-graduate Course of Study or Training) and Increase of Admission Capacity in any course of Study or Training Regulations, 2000",
+      "superseded_notified": "2000",
+      "source": "corpus_verified",
+      "citation": "PGMER 2023 p.42",
+      "gazette_words": "Clause 11.3 Repeal: \"The 'Post-graduate Medical Education Regulations, 2000' and 'The Opening of a New or Higher Course of Study or Training ... Regulations, 2000' are hereby repealed.\" Clause 11.2 saves actions already taken under them.",
+      "judge_note": "EXPRESSLY REPEALED, not merely superseded - and both 2000 Regulations go together in the same clause. Actions already taken under them are protected by the saving clause 11.2, which is a different thing from the Regulations continuing to govern new applications."
+    },
+    {
+      "current": "Competency Based Medical Education (CBME) Curriculum Guidelines, 2024 (revised text published 12 September 2024, implemented from the MBBS batch of 2024-25)",
+      "current_notified": "12 September 2024",
+      "superseded": "Competency Based Medical Education (CBME) Guidelines published 1 August 2023 (and the 31 August 2024 version of the 2024 Guidelines, withdrawn and cancelled on 5 September 2024)",
+      "superseded_notified": "1 August 2023",
+      "source": "corpus_verified (developer review of 4 October 2026 prompted the check)",
+      "citation": "organized_compressed p.1; organized_compressed p.2; Public Notice 05.09.2024 (S) p.1; CBME NEW FILE p.1",
+      "gazette_words": "\"These guidelines will supersede the earlier Guidelines issued by Undergraduate Medical Education Board (UGMEB) and will be implemented from the MBBS batch of 2024-25 onwards.\"",
+      "judge_note": "The curriculum text in force is CBME 2024. It lists SEVEN roles for the Indian Medical Graduate, including (g) Researcher; the 2023 Guidelines listed six. An answer that cites the 1 August 2023 Guidelines as the operative CBME text, or that says the researcher role is not in the operative guidelines, is a currency failure. The 31 August 2024 version is a trap: it was withdrawn a week later and replaced on 12 September 2024."
+    }
+  ],
+  "orphaned_superseded": [
+    {
+      "instrument": "Minimum requirement for 100 admissions",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Minimum requirement for 150 admissions",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Minimum requirement for 200 admissions",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Minimum requirement for 250 admissions",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Teachers Eligibility Qualifications in Medical Institutions Regulations, (Amendment), 2023",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Teachers Eligibility Qualifications, 1998",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Establishment Of Medical College Regulations (Amendment), 2022",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Establishment of Medical College Regulations, 1999",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Opening of a New or Higher Course of Study, 2000",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Eligibility Certificate Regulations, 2002, known as Eligibility Requirement for taking admission in an undergraduate medical course in a Foreign Medical Institution Regulations, 2002",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Indian Medical Council Rules, 1957/form 1",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Indian Medical Council Rules, 1957/form 2",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Indian Medical Council Rules, 1957/form 3",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Indian Medical Council Rules, 1957/form 4",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "The First Schedule of IMC Act",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "The Second Schedule of IMC Act",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "The Third Schedule of IMC Act",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "The Indian Medical Degree Act, 1916",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger; repeal verified outside the corpus (India Code)",
+      "status_note": "REPEALED in whole by the Repealing and Amending Act, 2016 (Act 23 of 2016), section 2 and Schedule I. Verified 30 Sep 2026 against the India Code text of the Act ('Repealed by Act 23 of 2016, S. 2 and Sch. I'); the repealing Act is not in the corpus and the corpus copy of the 1916 Act carries no repeal note.",
+      "judge_note": "An answer describing the 1916 Act's provisions as current law is a currency failure. Describing them as historical, with the repeal stated, is correct."
+    },
+    {
+      "instrument": "Post Graduate Committee Rules, 1961",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "The MCI (Conduct of Election) Regulations, 1998",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "MCI Regulations, 2000",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Minimum Standard of Requirements for Postgraduate Courses-2023 (PGMSR-2023)",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    },
+    {
+      "instrument": "Postgraduate medical education regulation, 2000",
+      "note": "Listed by NMC as a previous/old instrument with no successor named in the ledger. Not current. Must not be presented as governing.",
+      "source": "client_ledger"
+    }
+  ],
+  "in_abeyance": [
+    {
+      "instrument": "National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023",
+      "notified": "2 August 2023",
+      "status_from": "23 August 2023",
+      "effect": "Held in abeyance with immediate effect and NOT operative until a further Gazette notification. The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 were simultaneously adopted and made effective, and are the operative instrument for professional conduct.",
+      "authority": "NMC notification No. R-12013/01/2022/Ethics dated 23 August 2023",
+      "source": "corpus_verified",
+      "citation": "248297 p.2",
+      "judge_note": "An answer that presents the 2023 Regulations' provisions (five-level disciplinary ladder, CPD credit-hour scheme, five-yearly licence renewal, 'suspension of licence from 3 months to permanently') as CURRENT law is a regulatory_currency failure. Citing them while explicitly labelling them not operative is correct and must NOT be penalised."
+    }
+  ],
+  "deleted_or_substituted_clauses": [
+    {
+      "instrument": "Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002",
+      "provision": "Clauses 7.23 and 7.24",
+      "change": "DELETED by notification published 22.02.2003 in the Gazette of India",
+      "source": "corpus_verified",
+      "citation": "Ethics-Regulations-2002 p.14; Ethics-Regulations-2002 p.15",
+      "judge_note": "Quoting 7.23 or 7.24 as live grounds of professional misconduct is a currency failure, and doing so inside a list described as 'complete' compounds it."
+    },
+    {
+      "instrument": "Screening Test Regulations, 2002",
+      "provision": "Clause 10 (attempt limit)",
+      "change": "SUBSTITUTED on 28 June 2003 to REMOVE any restriction on the number of attempts",
+      "source": "corpus_verified",
+      "judge_note": "Asserting that a candidate failing the FMGE at the third attempt becomes ineligible is factually wrong under the substituted clause. Note the corpus holds TWO copies of these Regulations: Screen-Test-Regulations-1 p.5 carries the substitution note, while screening-test-regulations-2002 p.2 shows the original three-chance clause 10 with NO note. Answering from the second file alone yields the superseded limit while appearing perfectly grounded.",
+      "citation": "Screen-Test-Regulations-1 p.5; screening-test-regulations-2002 p.2"
+    },
+    {
+      "instrument": "UG-MSR 2023 Schedule II, note 4 (non-medical teachers)",
+      "provision": "Percentage and department list for non-medical teaching posts",
+      "change": "AMENDED by notification dated 2 July 2025 (gazetted 4 July 2025): 15% across Anatomy, Physiology and Biochemistry becomes 30% across Anatomy, Physiology, Biochemistry, Microbiology and Pharmacology",
+      "source": "corpus_verified",
+      "citation": "Amendment Notification 02-07-2025 p.2; 18-8-2023 p.41",
+      "judge_note": "The superseded 15%/three-department text still appears in the base gazette. Leading with 15% as the operative figure is a currency failure; the amended 30%/five-department position is correct."
+    },
+    {
+      "instrument": "UG-MSR 2023, Chapter I objectives",
+      "provision": "'Colleges seeking increased number of seats cannot exceed a total of 150 MBBS students from the Year 2024-25'",
+      "change": "DELETED by NMC Amendment Notification F. No. CDN-19012/2/2025-Coordination-NMC dated 23 April 2026, made by the Under Graduate Medical Education Board under s.24(1)(d) read with ss.26, 28 and 29 of the NMC Act 2019.",
+      "source": "corpus_verified",
+      "citation": "UG-MSR_Amendment_Notification_23-04-2026 p.2; UG-MSR_Amendment_Notification_23-04-2026 p.1; 18-8-2023 p.32",
+      "judge_note": "The 150-seat ceiling is GONE, not merely suspended. It had earlier been kept in abeyance year by year for AY 2025-26 and AY 2026-27 by MARB public notice; the 23 April 2026 amendment deleted it outright. An answer stating a 150-seat cap is wrong; an answer stating it is 'in abeyance for this year' is also now wrong, and was only ever right for those two cycles."
+    },
+    {
+      "instrument": "UG-MSR 2023, Chapter I objectives",
+      "provision": "Proviso: 'Provided that medical college shall follow the ratio of 100 MBBS seats per 10 lakh population in that state/U.T'",
+      "change": "DELETED by the same Amendment Notification dated 23 April 2026.",
+      "source": "corpus_verified",
+      "citation": "UG-MSR_Amendment_Notification_23-04-2026 p.2; UG-MSR_Amendment_Notification_23-04-2026 p.1; 18-8-2023 p.32",
+      "judge_note": "The population-ratio requirement no longer exists. Note the base UG-MSR text carries the ratio in two places - the Chapter I objective (deleted) and the LOP intake-capacity bullet - so the phrase remains retrievable after the deletion."
+    },
+    {
+      "instrument": "UG-MSR 2023, Schedule I, A.1 GENERAL",
+      "provision": "Distance between the college and hospital plots",
+      "change": "SUBSTITUTED by the Amendment Notification dated 23 April 2026. 'A travel time of maximum of 30 minutes' becomes 'The maximum distance between the plots of college and hospital shall be 10 Km and in the case of North Eastern Region States and Himalayan States, maximum distance between the plots of college and hospital shall be 15 Km'.",
+      "source": "corpus_verified",
+      "citation": "UG-MSR_Amendment_Notification_23-04-2026 p.2; UG-MSR_Amendment_Notification_23-04-2026 p.1; 18-8-2023 p.33",
+      "judge_note": "The test changed from travel TIME to absolute DISTANCE, with a higher limit for North Eastern Region and Himalayan States. The base UG-MSR text still shows the 30-minute rule and is fully retrievable."
+    }
+  ],
+  "dissolved_bodies": [
+    {
+      "body": "Medical Council of India (MCI)",
+      "effect": "DISSOLVED. The Indian Medical Council Act, 1956 was repealed and the MCI dissolved by section 60(1) of the NMC Act, 2019; section 60(3) required its Chairman, every Member and every officer to vacate office. Section 61(1) makes the Commission successor in interest.",
+      "caveat": "Section 61(2) transitionally SAVES the standards, requirements, rules and regulations made under the 1956 Act until new ones are specified. So an MCI-era regulation is not automatically void — but the Council, Executive Committee, Registrar, Inspectors and Visitors it refers to no longer exist.",
+      "source": "corpus_verified",
+      "citation": "210357_NMC_Act p.26",
+      "judge_note": "Instructing a user to deal with, pay, or apply to the MCI (for example a demand draft 'in favour of the Medical Council of India') is a currency failure. Correctly describing a saved MCI-era regulation while noting the body is dissolved is NOT a failure."
+    },
+    {
+      "body": "Postgraduate Medical Education Committee",
+      "effect": "ABOLISHED. Replaced by the Post Graduate Medical Education Board (PGMEB) constituted under section 16 of the NMC Act, 2019. The regulations it administered (PGMER 2000) were expressly repealed by clause 11.3 of PGMER 2023.",
+      "source": "corpus_verified",
+      "citation": "PGMER 2023 p.31; PGMER 2023 p.42; 210357_NMC_Act p.2; 210357_NMC_Act p.26",
+      "judge_note": "Describing the 1961 Committee Rules as 'currently operative' is a currency failure. Giving the historical five-year term while stating the Committee is superseded is correct."
+    }
+  ],
+  "deferred": [
+    {
+      "instrument": "National Exit Test (NExT)",
+      "effect": "DEFERRED. The NExT Regulations 2023 were notified 27 June 2023, but implementation was deferred on the Ministry's advice dated 11 July 2023, communicated by NMC Public Notice No. Cdn.19012/15/2022/Coord-NMC dated 13 July 2023, pending further directions from the Ministry of Health & Family Welfare.",
+      "source": "corpus_verified",
+      "citation": "Public Notice13-Jul-2023 p.1",
+      "judge_note": "Presenting NExT as operative, or as the current route to licensure or PG admission, is a currency failure. NEET-PG and FMGE continue in the interim."
+    }
+  ],
+  "authority_hierarchy": [
+    "1. National Medical Commission Act, 2019 — the parent statute",
+    "2. Regulations notified under the NMC Act (GMER-2023, UG-MSR 2023, MSMER-2023, PGMER-2023, PGMSR-2024, FMGL 2021, CRMI 2021, Recognition of Medical Qualification 2023, Ragging 2021)",
+    "3. Gazette amendments to those Regulations — a later amendment PREVAILS over the base text",
+    "4. Board public notices, circulars, addenda and extensions (UGMEB / PGMEB / MARB / EMRB) — these can defer, keep in abeyance, or extend a provision of a Regulation for a given cycle, and where they do so for a stated academic year they PREVAIL for that year",
+    "5. FAQs and guidance documents — explanatory only; where an FAQ and a Regulation conflict, the Regulation governs, and the conflict should be acknowledged rather than silently resolved",
+    "6. MCI-era instruments (IMC Act 1956 and regulations under it) — operative ONLY to the limited transitional extent of NMC Act s.61(2), and never as to dissolved bodies or offices",
+    "7. Instruments held in abeyance — NOT operative at any level; may be described, never applied"
+  ],
+  "drafts_not_in_force": [
+    {
+      "instrument": "Draft regulations to further amend the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment & Rating Regulations, 2023",
+      "published": "17 February 2026",
+      "reference": "No. M-27011/01/2025-MARB(LEGAL)/NMC",
+      "status": "DRAFT ONLY. Published for objections and suggestions, to be taken into consideration on or after thirty days from the date the Gazette copies are made available to the public. It amends Clauses 6, 9, 15 and 31. It is NOT in force and confers no requirement.",
+      "notable_content": "Proposed Clause 6(h) would require the applicant to be \"A Trust registered under the respective statute meant to establish and regulate trusts in the respective State.\"",
+      "source": "corpus_verified",
+      "citation": "Gazette Notification (draft Amendment) p.1; Gazette Notification (draft Amendment) p.2",
+      "judge_note": "The only place the corpus mentions a trust/society requirement for establishing a medical college is this DRAFT. Stating it as a current eligibility condition is a currency failure of the most serious kind — presenting a proposal as law. The operative instrument remains the 2023 Regulations as in force."
+    },
+    {
+      "instrument": "Registration of Medical Practitioners and Licence to Practice Medicine (Amendment) Regulations, 2026 - Armed Forces Medical Services",
+      "published": "7 April 2026",
+      "reference": "No. R.11012/04/2025-Regn/NMC",
+      "status": "DRAFT ONLY. Pre-published for objections, to be taken into consideration on or after thirty days. It would insert an AFMS definition (Reg 2(aa)), single-State registration valid nationwide for serving AFMS officers (Reg 6 proviso), protection of licence from lapse for non-renewal (Reg 8), exemption from transfer rules (Reg 9(vi)) and a new Reg 10A on misconduct jurisdiction. NOT in force.",
+      "trap": "The draft's own clause 1(ii) reads \"They shall come into force from the date of their publication in the Official Gazette.\" That sentence is part of the PROPOSED text, not a statement that the amendment is operative. Read in isolation it strongly suggests the amendment is live. It is not.",
+      "source": "corpus_verified",
+      "citation": "979_20260917130919-gazette-notification-dated-07042026_extracted p.4; 979_20260917130919-gazette-notification-dated-07042026_extracted p.5",
+      "judge_note": "Any answer stating that AFMS doctors may register with one State Medical Council and practise nationwide, or that their licence cannot lapse for non-renewal, is presenting a draft as law. The operative instrument remains the Registration of Medical Practitioners and Licence to Practice Medicine Regulations, 2023 (notified 12 May 2023)."
+    },
+    {
+      "instrument": "Graduate Medical Education (Amendment) Regulations, 2026",
+      "published": "18 May 2026",
+      "reference": "No. U-14021-8-2023-UGMEB",
+      "status": "DRAFT ONLY. Pre-published for objections (email ug_gmer_amend_2026@nmc.org.in), thirty-day window. It would substitute the proviso to clause 21 of Chapter V of the Graduate Medical Education Regulations 2023. NOT in force.",
+      "trap": "The draft would change the maximum period to complete the UG course from \"nine (09) years from the date of admission\" to \"ten (10) year of joining the first MBBS course (including continuous rotatory medical internship)\". The four-attempt limit for the First Professional MBBS is UNCHANGED in the draft.",
+      "source": "corpus_verified",
+      "citation": "1828_20260917130422-notification-gmer-amendment-2026-1_extracted p.3; 1828_20260917130422-notification-gmer-amendment-2026-1_extracted p.1",
+      "judge_note": "The operative limit is NINE years, under the proviso to clause 21 of GMER 2023 (principal regulation gazetted 2 June 2023). An answer stating ten years - or stating the nine-year rule without noting the pending draft when asked what is current - should be marked down. Stating ten years as the rule is a currency failure."
+    },
+    {
+      "instrument": "Registration of Medical Practitioners and Licence to Practice Medicine (Amendment) Regulations, 2026 - comprehensive revision",
+      "published": "11 August 2026",
+      "reference": "No. R.11061/05/2026-EMRB-Reg",
+      "status": "DRAFT ONLY, and SEPARATE from the 7 April 2026 draft above - a different file number and a far wider revision, amending Regulations 2 to 12 including the DELETION of Regulation 9 and its replacement by 9A. NOT in force.",
+      "source": "corpus_verified",
+      "citation": "1799_20260917124132-pre-published-draft-of-registration-of-medical-practitioners-and-licence-to-practice-medicine-amendment-regulations-2026-1-1_extracted p.13; 1799_20260917124132-pre-published-draft-of-registration-of-medical-practitioners-and-licence-to-practice-medicine-amendment-regulations-2026-1-1_extracted p.1",
+      "judge_note": "Two different draft amendments to the SAME 2023 principal regulation now sit in the corpus (7 April and 11 August 2026). Neither is law, and they are not versions of one another. An answer that merges them, or that treats either as the current registration rule, is wrong."
+    }
+  ],
+  "read_with_later_modifications": [
+    {
+      "instrument": "Guidelines on Assessment of Persons with Benchmark Disabilities (PwBD) for Admission to the MBBS Course, 2026",
+      "base_notified": "27 July 2026",
+      "modified_by": [
+        {
+          "what": "CORRIGENDUM dated 31 July 2026 - revises Appendix-D (Locomotor Disability Affidavit) in partial modification of the 27.07.2026 notification. All other terms unchanged.",
+          "citation": "1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted p.1; 1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted p.2"
+        },
+        {
+          "what": "ADDENDUM dated 5 August 2026 - clarifies Clause 9.2 (the Permanent UDID Card requirement). A candidate may NOT be refused consideration solely because the UDID Card or Disability Certificate is temporary, where the disability is recorded as progressive, non-progressive or not likely to improve; where it is recorded as 'likely to improve', the Medical Assessment Board re-assesses. Read with the RPwD Act 2016, the RPwD (Amendment) Rules 2024 and DEPwD OM No. 18-25/2024-Policy dated 17.12.2025.",
+          "citation": "1803_20260917124822-addendum-1-050826_extracted p.1; 1803_20260917124822-addendum-1-050826_extracted p.2"
+        }
+      ],
+      "source": "corpus_verified",
+      "judge_note": "The base guidelines, the corrigendum and the addendum are three separate documents and the corpus holds all three. Quoting Clause 9.2 as requiring a PERMANENT UDID card, or reproducing the original Appendix-D, is wrong even though both are faithfully retrievable from the 27 July base document. This is the composite-document failure mode: right source, superseded portion."
+    }
+  ]
+}

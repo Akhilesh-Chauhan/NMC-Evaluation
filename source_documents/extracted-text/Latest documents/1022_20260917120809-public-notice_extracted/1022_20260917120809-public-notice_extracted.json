@@ -1,0 +1,218 @@
+{
+  "source": "1022_20260917120809-public-notice.pdf",
+  "total_pages": 2,
+  "pages_extracted": 2,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "N-16015/3/2026-IT-NMC (e-8415182)",
+          "reading_order": 1
+        },
+        {
+          "type": "subheading",
+          "level": 2,
+          "text": "भारत सरकार /Government of India",
+          "reading_order": 2
+        },
+        {
+          "type": "subheading",
+          "level": 2,
+          "text": "राष्ट्रीय आयुर्विज्ञान आयोग/ National Medical Commission",
+          "reading_order": 3
+        },
+        {
+          "type": "subheading",
+          "level": 2,
+          "text": "IT Section",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Pocket- 14, Sector-8, Dwarka, Phase-1, New Delhi-110077 Date: 03-09-2026",
+          "reading_order": 5
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Office Memorandum",
+          "reading_order": 6
+        },
+        {
+          "type": "subheading",
+          "level": 3,
+          "text": "Subject: Mandatory updation of NMR / SMR Numbers of Medical Faculty in Medical Colleges/ Institutions under NMC on AEBAS Portal – Reg.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "1. Kind attention is invited to the provisions under the UG / PG Minimum Standard Requirements (MSR), and MARB Regulations which mandate a periodic, transparent, and digitally verified assessment of teaching staff across all medical institutions.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. It has been observed by the National Medical Commission (NMC) that Nodal Officers across various medical colleges have in many instances left the National Medical Register (NMR) /State Medical Register (SMR) Number field blank in respect of faculty members during their initial registration on the Aadhaar Enabled Biometric Attendance System (AEBAS) portal.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. In strict compliance with NMC regulations/ guidelines, it is hereby directed to all Medical Colleges/ Institutions to immediately review and update NMR/SMR No. in profile details of all faculty members & JR/SR/Tutor/Demonstrator of their respective Colleges on NMC AEBAS portal.",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. The following instructions must be adhered to by Nodal Officers while updating the information on AEBAS Portal:",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "i. Medical Faculty & JR/SR/Tutor/Demonstrator: Nodal Officers must enter correct and valid NMR/SMR registration numbers of all Medical faculty members & JR/SR/Tutor/Demonstrator in the designated field. Leaving this field blank is strictly prohibited.",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "ii. Non-Medical Faculty: For Faculty members & Tutors/Demonstrators holding a MSc & Ph.D. qualifications, 'NA' must be entered in the registration number field.",
+          "reading_order": 13
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "iii. Timeline: The AEBAS portal profile of all faculty members & JR/SR/Tutor/Demonstrator must be updated by the Nodal Officers of their respective Medical Colleges within 01 month of this notice.",
+          "reading_order": 14
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "5. Consequences of Non-Compliance: Failure to update this information within the stipulated deadline will result in the blocking and automatic rejection of daily attendance vide the NMC system. This may adversely impact compliance status of the Medical College during NMC assessments and inspections.",
+          "reading_order": 15
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "6. For any assistance, Nodal officers may contact the NMC helpdesk at support.aebas@nmc.org.in.",
+          "reading_order": 16
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dr.Raghav Langer Date: 03-09-2026 13:42:29",
+          "reading_order": 17
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "डॉ. राघव लंगर/ Dr. Raghav Langer सचिव/ Secretary",
+          "reading_order": 18
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To,",
+          "reading_order": 19
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": [
+        {
+          "text": "UG / PG Minimum Standard Requirements (MSR)",
+          "context": "Kind attention is invited to the provisions under the UG / PG Minimum Standard Requirements (MSR), and MARB Regulations which mandate a periodic, transparent, and digitally verified assessment of teaching staff across all medical institutions."
+        },
+        {
+          "text": "MARB Regulations",
+          "context": "Kind attention is invited to the provisions under the UG / PG Minimum Standard Requirements (MSR), and MARB Regulations which mandate a periodic, transparent, and digitally verified assessment of teaching staff across all medical institutions."
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Dean/Principal/Director of All Medical Colleges/ Institutions under NMC",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Copy to (for kind information & necessary action):",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "i. ACS/ Pri. Sec/ Secretary of Department of Medical Education of All States/UTs",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "ii. Director-Directorate of Medical Education of All States/UTs",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "iii. Registrar of SMCs of All States/UTs",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "iv. Sr. PPS to Chairman, NMC",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "v. PPS to President (PGMEB/MARB/UGMEB/EMRB), NMC",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "vi. PPS to DG, NIC",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "vii. PPS to DDG (AEBAS), NIC",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "viii. IT Division - for uploading to NMC Website and X",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "ix. Guard File",
+          "reading_order": 11
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": []
+    }
+  ]
+}

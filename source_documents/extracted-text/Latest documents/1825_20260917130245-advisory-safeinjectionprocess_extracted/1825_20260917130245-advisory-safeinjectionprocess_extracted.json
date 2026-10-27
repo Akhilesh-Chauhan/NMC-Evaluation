@@ -1,0 +1,107 @@
+{
+  "source": "1825_20260917130245-advisory-safeinjectionprocess.pdf",
+  "total_pages": 1,
+  "pages_extracted": 1,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "CDN-20/4/2026-COORDINATION-NMC Government of India National Medical Commission (Policy & Coordination Division)",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "***",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Pocket - 14, Sector - 8, Dwarka Phase - 1, New Delhi - 110 077. Dated : 21st May, 2026.",
+          "reading_order": 3
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "ADVISORY",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Subject : Mandatory Implementation of Safe Injection Practices to Prevent Transmission of Blood-Borne Infections (i.e. HIV, HBV, HCV etc.)",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "The recent data and evidence from international and national settings depict that unsafe injection practice may result in outbreaks of HIV and other blood-borne infections. Such events are entirely preventable through strict adherence to standard infection prevention and control practices.",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. In view of the above, all the Medical Colleges are hereby advised to ensure full compliance to prevent the avoidable transmission of blood borne infections and adhere strictly and comply to the National Guidelines for Infection Prevention and Control. Measures such as hand hygiene, implementation of mandatory safe injection practices using only sterile, single-use needles and syringes with strict prohibition of reuse under all circumstances need to be enforced across all facilities. All sharps and injection-related waste need to be segregated and disposed of as per Biomedical Waste Management Rules, 2016.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. All Medical Colleges may progressively adopt safety-engineered auto-disable syringes. The training to healthcare workers with competency assessments should be provided periodically. Any needle-stick injury / cluster of infections should be reported for investigation. Hospital authorities must ensure post-exposure prophylaxis as per NACO guidelines and conduct regular audits by in-charges and infection control teams.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. Strict adherence to safe injection practices is a non-negotiable patient safety mandate. Any practice which can cause serious breaches of patient safety such as reuse, vial sharing without precautions, recapping, and improper sharps disposal must have zero tolerance.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(Dr. Raghav Langer) Secretary, National Medical Commission",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To,",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Dean / Principal all the Medical Colleges / Institutions",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dr.Raghav Langer Date: 31-05-2026 14:00:03",
+          "reading_order": 13
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "st",
+          "context": "Dated : 21st May, 2026."
+        }
+      ],
+      "legal_refs": [
+        {
+          "text": "Biomedical Waste Management Rules, 2016",
+          "context": "All sharps and injection-related waste need to be segregated and disposed of as per Biomedical Waste Management Rules, 2016."
+        }
+      ]
+    }
+  ]
+}

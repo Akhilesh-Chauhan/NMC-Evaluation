@@ -1,0 +1,153 @@
+{
+  "source": "1806_20260917125034-enabling-units-in-medical-colleges.pdf",
+  "total_pages": 2,
+  "pages_extracted": 2,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "body",
+          "level": null,
+          "text": "NMC/U-11021/24204/PwBD/2026                                                  Dated:    27.07.2026",
+          "reading_order": 1
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "CIRCULAR",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Constitution of Enabling Units for Persons with Benchmark Disabilities (PwBD)",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "In compliance with the provisions of the Rights of Persons with Disabilities Act, 2016, particularly Sections 16 and 17, which cast an obligation upon educational institutions to provide inclusive education, reasonable accommodation, appropriate support measures, and an accessible learning environment for persons with benchmark disabilities, and in furtherance of the directions of the Hon'ble Supreme Court in Om Rathore v. Director General of Health Services & Ors. and the order dated 21.07.2026 passed in Anmol v. Union of India & Ors., all medical colleges/institutions regulated by the National Medical Commission are directed to constitute an Enabling Unit within the institution.",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2.       The Enabling Unit shall function as the single point of contact for students with benchmark disabilities and shall, inter alia:",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "A.  facilitate access to reasonable accommodation, academic and clinical support measures, and barrier-free access within the institution;",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "B.  receive and address requests relating to disability-specific accommodations during the course of study, including clinical training and internship;",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "C.  disseminate information regarding the availability, role, and contact details of the Enabling Unit to all students at the time of admission and through the institution's website and notice boards;",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "D.  coordinate with the designated Disability Assessment Board, faculty, hospital administration, and other competent authorities to ensure timely implementation of reasonable accommodation in accordance with the RPwD Act, 2016 and the guidelines issued by the National Medical Commission; and",
+          "reading_order": 9
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": [
+        {
+          "text": "Sections 16 and 17",
+          "context": "In compliance with the provisions of the Rights of Persons with Disabilities Act, 2016, particularly Sections 16 and 17, which cast an obligation upon educational institutions to provide inclusive education"
+        },
+        {
+          "text": "Om Rathore v. Director General of Health Services & Ors.",
+          "context": "in furtherance of the directions of the Hon'ble Supreme Court in Om Rathore v. Director General of Health Services & Ors. and the order dated 21.07.2026"
+        },
+        {
+          "text": "Anmol v. Union of India & Ors.",
+          "context": "and the order dated 21.07.2026 passed in Anmol v. Union of India & Ors., all medical colleges/institutions regulated by the National Medical Commission"
+        },
+        {
+          "text": "RPwD Act, 2016",
+          "context": "to ensure timely implementation of reasonable accommodation in accordance with the RPwD Act, 2016 and the guidelines issued by the National Medical Commission"
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "body",
+          "level": null,
+          "text": "E.  maintain records of requests received and accommodations provided, while ensuring confidentiality and non-discrimination.",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "F.  All medical colleges/institutions shall ensure that the Enabling Unit is functional, adequately publicized, and readily accessible to students with benchmark disabilities so as to promote an inclusive educational environment consistent with the Rights of Persons with Disabilities Act, 2016 and the directions of the Hon'ble Supreme Court.",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3.       This issues with the approval of competent authority.",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(Dr. Raghav Langer)\nSecretary\nNational Medical Commission",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "All Deans/Principals of Medical Colleges under NMC",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "DG/Director, DME's of all States/UTs",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Copy to;",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "1.  PPS to Chairman NMC\n2.  PPS to President UGMEB/PGMEB/MARB, NMC\n3.  PPS to AS(ME), MoHFW, Kartavya Bhawan-I, New Delhi\n4.  PPS to DGHS, MoHFW, New Delhi\n5.  PPS to Secretary, DePWD, MoSJE, New Delhi",
+          "reading_order": 8
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": [
+        {
+          "text": "Rights of Persons with Disabilities Act, 2016",
+          "context": "All medical colleges/institutions shall ensure that the Enabling Unit is functional, adequately publicized, and readily accessible to students with benchmark disabilities so as to promote an inclusive educational environment consistent with the Rights of Persons with Disabilities Act, 2016 and the directions of the Hon'ble Supreme Court."
+        }
+      ]
+    }
+  ]
+}

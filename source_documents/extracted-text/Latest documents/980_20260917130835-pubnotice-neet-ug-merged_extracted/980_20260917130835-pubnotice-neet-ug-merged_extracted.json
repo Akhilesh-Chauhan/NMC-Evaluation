@@ -1,0 +1,225 @@
+{
+  "source": "980_20260917130835-pubnotice-neet-ug-merged.pdf",
+  "total_pages": 2,
+  "pages_extracted": 2,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "CDN-14011/1/2026-COORDINATION-NMC\nGovernment of India\nNational Medical Commission\n(Policy & Coordination Division)\n***",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Pocket - 14, Sector - 8,\nDwarka Phase - 1, New Delhi - 110 077.\nDated: 23rd April, 2026.",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "PUBLIC NOTICE",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Subject : Compliance of Instructions of Department of Higher Education (Ministry of Education).",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "A copy of D.O. letter No. F-24/1/2025-NTA dated 20th April, 2026 from Department of Higher Education (Ministry of Education) w.r.t ensuring the sanctity & integrity of the process of conduct of NEET (UG) 2026 Examination, scheduled to be held on 3rd May, 2026, is attached herewith for strict compliance by all Medical Colleges.",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. In view of certain instances reported in the past, and as a matter of general deterrence, all Medical Colleges / Institutions shall remain vigilant and ensure that medical students are sensitized against any involvement in activities prejudicial to the conduct of the said examination.",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. Further, as a preventive step to discourage any potential misuse and to support the fair conduct of the examination; it is advised not to grant leave to students on 2nd May and 3rd May 2026, except in exceptional circumstances with due justification.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(Dr. Raghav Langer)\nSecretary, National Medical Commission",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To,\nDean / Principal of all the Medical Colleges / Institutions.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Copy to;",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "ACS/Pri Secy/Secretary of Medical Education Department of all States/UTs for information.",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by\nDr.Raghav Langer\nDate: 23-04-2026\n13:52:26",
+          "reading_order": 12
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "th",
+          "context": "A copy of D.O. letter No. F-24/1/2025-NTA dated 20th April, 2026"
+        },
+        {
+          "marker": "rd",
+          "context": "scheduled to be held on 3rd May, 2026, is attached herewith"
+        },
+        {
+          "marker": "nd",
+          "context": "not to grant leave to students on 2nd May and 3rd May 2026"
+        },
+        {
+          "marker": "rd",
+          "context": "on 2nd May and 3rd May 2026, except in exceptional circumstances"
+        }
+      ],
+      "legal_refs": [
+        {
+          "text": "F-24/1/2025-NTA",
+          "context": "A copy of D.O. letter No. F-24/1/2025-NTA dated 20th April, 2026 from Department of Higher Education (Ministry of Education)"
+        },
+        {
+          "text": "CDN-14011/1/2026-COORDINATION-NMC",
+          "context": "CDN-14011/1/2026-COORDINATION-NMC Government of India National Medical Commission"
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "डॉ. विनीत जोशी, भा.प.से.\nसचिव\nDr. VINEET JOSHI, IAS\nSecretary",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "भारत सरकार\nGovernment of India\nशिक्षा मंत्रालय\nMinistry of Education\nउच्चतर शिक्षा विभाग\nDepartment of Higher Education\n21072, कर्तव्य भवन-2, नई दिल्ली-110001\n21072, Kartavya Bhavan-2, New Delhi-110001",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Tel.: 011-24015070, 24015071\nE-mail : secy.dhe@nic.in",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "DO. No F- 24/1/2025-NTA",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Dated 20.04.2026",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Dear Punya,",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "As you are aware, the National Testing Agency (NTA) is organising the NEET (UG) 2026 Examination in pen and paper mode across the country on 3rd May 2026. The examination is one of the largest national-level entrance examinations, requiring coordinated efforts of all stakeholders to ensure its smooth, fair and secure conduct.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. In the past, instances have come to notice where some students of medical colleges were found to be involved in activities that could compromise the sanctity and integrity of the examination process. In view of this, and as a matter of general deterrence, it is requested that suitable instructions may be issued to all medical colleges to remain vigilant and ensure that students are sensitized against any involvement in activities prejudicial to the conduct of the examination.",
+          "reading_order": 8
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. Further, it is requested that medical colleges may be advised not to grant leave to students on 2nd May and 3rd May 2026, except in exceptional circumstances with due justification. This measure is intended as a preventive step to discourage any potential misuse and to support the fair conduct of the examination.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. I shall be grateful for your cooperation in this regard.",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "With regards,",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Your sincerely,\n(Dr. Vineet Joshi)",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Smt. Punya Salila Srivastava,\nSecretary,\nMinistry of Health & Family Welfare,\nGovernment of India",
+          "reading_order": 13
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "As(Vk)- on last\nAs(RG) - 60.\nDr(ME)",
+          "reading_order": 14
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "nd",
+          "context": "advised not to grant leave to students on 2nd May and 3rd May 2026"
+        },
+        {
+          "marker": "rd",
+          "context": "on 2nd May and 3rd May 2026, except in exceptional circumstances"
+        }
+      ],
+      "legal_refs": [
+        {
+          "text": "F- 24/1/2025-NTA",
+          "context": "DO. No F- 24/1/2025-NTA"
+        }
+      ]
+    }
+  ]
+}

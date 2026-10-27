@@ -1,0 +1,943 @@
+version,tc_no,question,ground_truth,answer
+3.3,TC-Q1,What do I need to establish a medical college in India?,"Follow the requirements as per -""Establishment of Medical institutions, Assessment & Rating regulations, 2023"" issued on 02 June 2023 and UGMSR-2023 issued on 16 aug 2023, and public notice 22-12-2025","**Overview**
+- As per the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023 and MARB Guidelines AY 2024-25, establishing a medical college requires prior permission from the Medical Assessment and Rating Board (MARB), the statutory body under NMC responsible for assessing and rating medical institutions — eligible entities include Central/State Governments, Union Territories, universities, autonomous bodies promoted by Central/State Government, registered societies under the Societies Registration Act 1860, and Section 8 companies under the Companies Act 2013.
+- The process involves meeting comprehensive infrastructure requirements including hospital facilities (minimum 220 beds), land ownership (unitary campus or maximum two campuses with travel time ≤30 minutes), faculty and staff provisions, and obtaining mandatory state government certifications.
+- MARB evaluates applications within six months under NMC Act 2019 Sections 28-29, considering population-based need (100 MBBS seats per 10 lakh population), availability of adequate clinical material, and full compliance with NMC minimum standard requirements.
+
+**Sources:** [Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246253.pdf) (Page 9), [MARB Guidelines AY 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Page 17), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 13)
+---
+
+**Key Details**
+
+**Eligible Applicants & Application Requirements**
+
+No entity other than the following shall be eligible to apply for establishing a new medical college:
+
+a. The Central Government; or
+b. The State Government or State Governments in partnership; or
+c. The Union Territory; or
+d. A university duly established in India; or
+e. An autonomous body promoted by the Central or the State Government by or under a statute, and has no conflict of objectives for undertaking medical education by starting a medical institution; or
+f. A society registered under the Societies Registration Act, 1860 (21 of 1860) or any respective statute meant to establish and regulate Societies in the respective State; or
+g. A Section 8 Company duly incorporated under the Companies Act, 2013 or any other corresponding law in force during its establishment
+
+**Application Documentation Requirements:**
+- Particulars of the Applicant including Name, Contact Number, Address and Email ID of the proposed Medical College
+- Category of Application (New College/Increase in intake of Seats)
+- Constitution/Registration/Incorporation documents including certified copies of bye laws/Memorandum and Articles of Association/Trust deed
+- Composition of the Management/Society/Trust/Company
+
+**Infrastructure & Campus Requirements**
+
+**Hospital Requirements:**
+- The hospital shall have at least two hundred and twenty (220) beds for 100 MBBS seats
+- The hospital should have fire-safety measures, including patient evacuation plans as per local byelaws and regulations
+- Must comply with requirements for providing access and facilities to those who are disabled
+
+**Campus & Land Requirements:**
+- The medical college shall comprise of the Medical College, the attached Teaching hospital(s), and the hostels for the students and interns, with or without the residential area for faculty and other staff of college/hospital
+- The medical college, hostels for students/interns and the teaching hospital/institution shall be either in a unitary campus or maximum of two campuses
+- Each unitary campus shall have adequate constructed area on the land, as per the prevalent building norms, belonging to the college management or if on lease, at least for a period of 30 years on lease
+- If there are 2 plots/campuses, then college shall be in single plot. The distance between the plots of college and hospital shall have a travel time of maximum of 30 minutes
+
+**Building & Infrastructure Standards:**
+- The medical college shall provide adequate built-up space to accommodate various teaching areas (both in the college and the teaching hospital), Library, administrative areas, rooms for teaching and non-teaching staff, student amenities, etc.
+- The buildings of the medical college and hospital shall conform to the prevailing building codes and local building byelaws/norms
+- The buildings of the college and hospital shall meet the requirements for the numbers of students to be admitted as prescribed
+
+**Sources:** [MARB Public Notice for Online Applications AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 2)
+
+**State Government Certifications & Regulatory Process**
+
+**Mandatory State Government Certifications:**
+
+The State Government must provide certification that:
+
+a. The applicant owns and manages a 420 bedded hospital for functioning with 100 MBBS seats which was established in [date] OR The applicant owns and manages a 605 bedded hospital for functioning with 150 MBBS seats which was established in [date]
+
+b. It is desirable to establish a medical college in the public interest. Establishment of a medical college at [location], by [name of Society/Trust] is feasible
+
+c. Adequate clinical material as per the Medical Council of India norms is available
+
+d. It is further certified that in case the applicant fails to create infrastructure for the medical college as per NMC norms and fresh admissions are stopped by the Central Government/NMC, the State Government shall take over the responsibility of the students already admitted in the College with the permission of the Central Government/NMC
+
+e. The [Name of applicant], own and possesses [number] Acres of land in [Village/Tehsil/Taluka/District] on which non-agricultural use of land is permitted and a Medical [college] established on it
+
+f. The building plan of the Hospital and Medical College has been approved by the competent authority, namely [authority name], designated by the State Government for such purposes on [date] (Copy of the approval is enclosed)
+
+g. The Hospital and Medical College have been granted Completion Certificate/Certificate by the competent authority, namely [authority name], designated by the State Government for such purposes on [date] (Copy of the Certificate is enclosed)
+
+h. Essentiality Certificate for [number] seats have been considered and verified by taking into consideration the ratio of 100 MBBS seats for 10 lakh population as prescribed under National Medical Commission (Minimum standard requirements) for Establishment of New Medical College/increase of seats in MBBS Course Guidelines, 2023 notified by National Medical Commission, New Delhi
+
+**Note:** Conditions (e), (f) and (g) are applicable only for non-governmental applicants.
+
+**MARB Evaluation Process:**
+
+Under Section 28 of the NMC Act 2019:
+- No person shall establish a new medical college or start any postgraduate course or increase number of seats without obtaining prior permission of the Medical Assessment and Rating Board
+- A person may submit a scheme to MARB in such form, containing such particulars, accompanied by such fee, and in such manner, as may be specified by the regulations
+- MARB shall, having due regard to the criteria specified in section 29, consider the scheme and either approve or disapprove such scheme within a period of six months from the date of receipt
+
+**Population-Based Requirements:**
+- The medical college shall follow the ratio of 100 MBBS seats for 10 lakh population in that state/U.T.
+- State Governments/UTs are required to consider and verify this ratio while issuing new Essentiality Certificate for establishment of new medical college or increase of MBBS seats
+
+**Sources:** [MARB Guidelines AY 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Page 17), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 13-14), [FAQ for UG-MSR 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/FAQ%20for%20MSR.pdf) (Page 2)"
+3.3,TC-Q2,"What qualifies as ""ragging"" and what are the penalties?","National Medical Commission(Prevention and Prohibition of Ragging in Medical Colleges and Institutions) Regulations, 2021 dated 18th November 2021","**Overview**
+- As per the National Medical Commission (Prevention and Prohibition of Ragging in Medical Colleges and Institutions) Regulations, 2021, ragging shall mean any disorderly conduct, whether by words spoken or written or by an act which has the effect of teasing, treating or handling with rudeness any other student, indulging in rowdy or undisciplined activities which causes or is likely to cause annoyance, hardship or psychological harm or to raise fear or apprehension thereof in a fresher or a junior student or asking the students to do any act or perform something which such student will not in the ordinary course and which has the effect of causing or generating a sense of shame or embarrassment so as to adversely affect the physique or psyche of a fresher or a junior student.
+- The regulations mandate comprehensive prevention measures including anti-ragging committees, squads, awareness programs, counselling services, a 24×7 helpline, and dedicated anti-ragging cells, with institutions required to submit annual compliance reports to NMC.
+- Penalties for ragging include suspension, expulsion, and legal proceedings, while non-compliance by institutions attracts regulatory action under applicable NMC regulations and the NMC Act 2019.
+
+**Sources:** [National Medical Commission (Prevention and Prohibition of Ragging in Medical Colleges and Institutions) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231281.pdf) (Page 21), [Report of the National Task Force on Mental Health and Well-being of Medical Students](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20-%202024-08-14T161526.311.pdf) (Page 152)
+---
+
+**Key Details**
+
+**Definition and Scope of Ragging**
+- The formal regulatory definition encompasses any disorderly conduct (verbal, written, or physical) that teases, treats with rudeness, or handles any student in a manner causing annoyance, hardship, psychological harm, or fear.
+- It includes rowdy or undisciplined activities and compelling students to perform acts they would not ordinarily do, causing shame or embarrassment that adversely affects their physical or psychological well-being.
+- The definition specifically protects freshers and junior students from such conduct.
+
+**Institutional Prevention and Compliance Framework**
+- Medical institutions must establish anti-ragging committees and anti-ragging squads to monitor and prevent incidents.
+- Mandatory support systems include counselling services, a 24×7 helpline for complaints, and a dedicated anti-ragging cell for immediate assistance.
+- Institutions must conduct awareness programs promoting a culture of inclusivity, respect, dignity, and mutual understanding among students.
+- Annual compliance reports detailing prevention measures and outcomes of reported incidents must be submitted to NMC, which monitors adherence through these reports.
+- As per the circular dated 7 June 2023, colleges must promptly respond to complaints forwarded by NMC and submit compliance reports — failure to respond is viewed seriously and attracts regulatory action.
+
+**Penalties for Ragging and Non-Compliance**
+- Students found guilty of ragging face disciplinary actions including suspension, expulsion, and legal proceedings under applicable laws.
+- The disciplinary process ensures transparency and fairness while maintaining stringent accountability.
+- For institutional non-compliance with anti-ragging regulations, penalties under the Maintenance of Standards of Medical Education Regulations, 2023 (Section 8) include:
+  - (a) Issuance of warning with direction to rectify/comply
+  - (b) Monetary penalty not exceeding INR one crore per violation or act of omission by the medical institution
+  - (c) Monetary penalty not exceeding Rupees five lakh for faculty/HoD/Dean/Director/doctor submitting false declarations/documents/records
+  - (d) Withholding the accreditation process
+  - (e) Recommending to MARB for withholding processing of applications for any new course including increase of seats
+  - (f) Reducing the number of students to be admitted in subsequent academic years
+  - (g) Stoppage of admission to one or more courses in subsequent academic years
+  - (h) Recommending to NMC for withdrawal of permission
+  - (i) Withholding and withdrawal of accreditation for a period up to five academic years
+- Non-compliance with Supreme Court directions on ragging invites regulatory action under applicable laws and NMC regulations.
+
+**Sources:** [National Medical Commission (Prevention and Prohibition of Ragging in Medical Colleges and Institutions) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231281.pdf) (Page 21), [Maintenance of Standards of Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/27_1.pdf) (Page 7), [Circular on Submission of Compliance Report on Anti-Ragging Measures](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Anti-Ragging.pdf) (Page 1)"
+3.3,TC-Q3,How do I renew the Letter of Permission for MBBS admissions?,As per the MSMER-2023 issued on 19 sept 2023 and recent public notice dated-07-jan-2026 published on NMC website,"**Overview**
+- As per the Public Notice for Annual Declaration (dated 05-11-2024) and MARB Guidelines AY 2024-25, medical colleges with valid Letter of Permission (LoP) must submit an Annual Declaration on the NMC portal (https://msmer.nmc.org.in) for renewal of MBBS seats — submission is mandatory and failure to submit within the specified period results in no seats being permitted.
+- The renewal process requires payment of Rs. 3,54,000/- (including 18% GST) through the portal's online payment gateway, registration with NMC's centralized AEBAS system, and uploading of required documents including the last renewal letter issued for 2024-25 and Letters of Recognition/Continuation of Recognition from the grant of permission to establish the medical college.
+- Colleges must ensure 75% faculty attendance through AEBAS and comply with UG-MSR 2023 and MSMER 2023 requirements — deficiencies may result in non-consideration of renewal proposals, and admissions not being allowed for the subsequent academic year.
+
+**Sources:** [Public Notice for Submission of Annual Declaration on NMC's Annual Declaration Portal by Medical Colleges for Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/50%20UGMEB%20Public%20Notice%20dt%2005-11-2024%20(annual%20declaration), [Public Notice for Annual Declaration by Medical Colleges/Institutes having valid Letter of Permission (LoP) for MBBS Admission for Academic Year 2024-25](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(62), [MARB Guidelines for A.Y. 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Page 21)
+
+**Key Details**
+
+**Portal Access and Registration Requirements**
+- Medical colleges must access the Annual Declaration portal at https://msmer.nmc.org.in using credentials (username and password) already shared with Nodal Officers of each college.
+- Colleges not registered with NMC's centralized AEBAS system will not be able to access the portal and must approach the IT Division of NMC for registration — a self-explanatory user manual is provided on the portal for step-by-step guidance.
+- All information provided on the portal must be factual and sacrosanct, with no mismatch between data shared with different Boards of NMC — colleges cannot edit data once the application is submitted, and the data may be subject to public disclosure if decided by NMC.
+
+**Mandatory Document Uploads and Compliance Requirements**
+- Colleges must upload Letters of Recognition/Continuation of Recognition granted by MCI/NMC from the grant of permission to establish the medical college (year-wise renewal granted for five years immediately after the LoP for Establishment need not be uploaded).
+- The last renewal letter issued for 2024-25 must be uploaded, and in column 14 of college details, it is mandatory to intimate the name of the competent authority as mentioned at column 13.
+- A new tab has been created in the portal where medical colleges must upload details of videography of examinations conducted and Form C — faculty attendance through AEBAS for the period from 19.6.2023 to 19.9.2023 is scrutinized, and 75% attendance is a mandatory requirement.
+- Colleges with deficient faculty attendance or not complying with UG-MSR 2023 and MSMER 2023 will have their proposals for renewal of permissions/recognition of MBBS degree/continuation of Recognition not considered, and admissions for the subsequent academic year shall not be allowed.
+
+**Sources:** [Public Notice for Submission of Annual Declaration on NMC's Annual Declaration Portal by Medical Colleges for Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/50%20UGMEB%20Public%20Notice%20dt%2005-11-2024%20(annual%20declaration), [Public Notice for Annual Declaration by Medical Colleges/Institutes having valid Letter of Permission (LoP) for MBBS Admission for Academic Year 2024-25](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(62), [Public Notice regarding Details of attendance of Faculties observed through Aadhaar Enabled Biometric Attendance System (AEBAS)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(76)"
+3.3,TC-Q4,Rules for Indian students joining foreign medical courses?,"(1-) As per regulation 8 under heading “Eligibility Criteria”, the following Clause (iv) has been added after Clause 8(iii) in terms of Notification published on 01.03.2018 in the
+ Gazette of India. -which implements the NEET marks as the eligibility certificate. 
+(2-)as per National Medical commission(Foreign Medical Graduate Licentiate) Regulations, 2021 published on 18-nov-2021 and GMER-23 published on 2nd June 2023","**Overview**
+- As per the Foreign Medical Graduate Licentiate (FMGL) Regulations, 2021 (notified 18.11.2021) and related NMC advisories, Indian students seeking admission to foreign medical institutions for undergraduate courses must ensure strict compliance with mandatory standards covering duration, medium of instruction, syllabus, clinical training, and internship to remain eligible for registration to practice allopathy in India.
+- Indian citizens/OCI intending to pursue primary medical qualification abroad from May 2018 onwards must mandatorily qualify NEET-UG, which is deemed to be the Eligibility Certificate (the separate EC requirement was dispensed with effective 5 June 2019).
+- The entire course, training, and 12-month internship must be completed at the same foreign institution in the country where the primary qualification is obtained — no part of medical training or internship may be done in India or any third country during the course.
+
+**Key Details**
+
+**1. Eligibility and NEET-UG Requirement**
+- Indian citizens/OCI intending to obtain primary medical qualification from any medical institution outside India on or after May 2018 must mandatorily qualify the National Eligibility-cum-Entrance Test for Admission to MBBS course (NEET-UG).
+- The NEET-UG result is deemed to be the Eligibility Certificate, provided the candidate fulfills the eligibility criteria for admission to MBBS prescribed in the Graduate Medical Education Regulations, 1997.
+- The requirement to obtain a separate Eligibility Certificate before proceeding abroad was dispensed with effective 5 June 2019.
+- **One-time exemption:** Indian citizens/OCI who had not registered/appeared/qualified NEET-UG 2018 & 2019 were allowed to take admission in MBBS or equivalent medical course abroad in academic years 2018-19 and 2019-20, provided they obtained an Eligibility Certificate from MCI under section 13(4B) of the IMC Act, 1956, and furnished admission records in BS or pre-medical/language courses with passport travel details.
+
+**2. Course Requirements Under FMGL Regulations, 2021**
+
+**Duration and Training:**
+- (a) The foreign medical degree must be equivalent to Bachelor of Medicine and Bachelor of Surgery (MBBS) of India in theory, practical, and clinical training.
+- (b) A 12-month internship must be completed in addition to the course, in the same foreign institution where the primary medical qualification was obtained, with hands-on training in clinical subjects including Community Medicine, General Medicine, Psychiatry, Paediatrics, General Surgery, Anaesthesia, Obstetrics and Gynaecology, Orthopaedics, Otorhinolaryngology, Ophthalmology, Dermatology, Emergency or Casualty services, lab services, and their sub-specialties.
+
+**Content and Curriculum:**
+- (a) The course and internship or clinical clerkship must be commensurate with the MBBS course of India in accordance with the Regulations on Graduate Medical Education, 1997 and subsequent amendments, and include the subjects recognized by NMC under sub-section (2) of section 61 of the NMC Act.
+- (b) The course curriculum must be made available for review by appropriate authorities and, if necessary, on the website of the institution or university at the time of joining the course.
+
+**Location Requirement:**
+- The entire course, training, and internship or clerkship must be done outside India in the same foreign medical institution throughout the course of study.
+- No part of medical training and internship may be done in India or in any country other than the country from where the primary medical qualification is obtained.
+
+**3. Mandatory Compliance Areas (NMC Advisories)**
+
+Students were specifically cautioned that any deviation in the following areas may result in disqualification from obtaining registration in India:
+- (i) Duration of the course
+- (ii) Medium of instruction
+- (iii) Syllabus and curriculum
+- (iv) Clinical training
+- (v) Internship or clerkship arrangements
+
+**Recent Concerns (Alert Note dated 21.07.2025):**
+NMC has observed that Indian students continue to seek admission to foreign medical institutions which do not meet required standards, with communications from the Indian Embassy in Mexico and the Eurasia Division of the Ministry of External Affairs highlighting:
+- (i) Lack of compliance with Indian medical education standards
+- (ii) Inadequate or non-existent university campus infrastructure
+- (iii) Poor quality of educational and clinical training facilities
+- (iv) Instances of harassment of Indian students
+- (v) Excessive fees being charged
+- (vi) Denial of fee refunds upon withdrawal from the course
+
+**4. Online Study Compensation Requirement**
+
+Under Schedule-I of FMGL Regulations, 2021, the structure, duration, and content of foreign medical courses must be equivalent to the Indian MBBS curriculum. Any online studies undertaken during the MBBS course at medical institutions outside India must be compensated through mandatory physical onsite classes to maintain equivalency with Indian medical education standards.
+
+**5. Post-Qualification Requirements**
+
+**Foreign Medical Graduates (FMGs) Seeking Registration in India:**
+- All FMGs regulated by FMGL Regulations, 2021 are required to undergo internship at par with Indian Medical Graduates if they desire permanent registration to practice medicine in India.
+- FMGs must undergo Compulsory Rotating Medical Internship (CRMI) at par with Indian Medical Graduates after the National Exit Test Step-1 (after NEXT becomes operational).
+- FMGs who require internship in India shall do so only in medical colleges or institutions approved for providing CRMI to Indian Medical Graduates.
+- Medical colleges/institutions may allow up to 7.5% of their permitted quota of interns to accommodate internship by FMGs.
+- The internship must be completed within two years of passing the final MBBS or Foreign Medical Graduate Examination (FMGE) or NEXT Step-1 examination.
+
+**Screening Test (for students covered by Screening Test Regulations, 2002):**
+- Indian citizens/OCI possessing primary medical qualification from outside India who are desirous of provisional or permanent registration with NMC or any State Medical Council on or after 15.03.2002 must qualify the Foreign Medical Graduate Examination (FMGE).
+- The medical qualification must be included in the World Directory of Medical Schools and confirmed by the Indian Embassy to be a recognized qualification for enrollment as medical practitioner in the country where the institution is situated.
+
+**Special Provision for BS Course Students:**
+Students who had taken admission in BS Course or were studying BS Course in foreign medical institutes (online or physical mode) prior to publication of FMGL Regulations, 2021 (dated 18.11.2021) shall be governed by Screening Test Regulations, 2002, but must undergo an additional one year of internship in India to ensure adequate clinical exposure to the Indian healthcare system, alignment with national treatment protocols, and adherence to prescribed standards of patient care. This is a one-time exemption specific to such students only.
+
+**6. Responsibility and Consequences**
+- Any variation in duration, medium of instruction, syllabus, clinical training, or internship/clerkship may lead to disqualification in grant of registration in India.
+- In case of disqualification, the sole responsibility lies upon the candidate only.
+- Students are advised to verify that all conditions prescribed in FMGL Regulations, 2021 are fulfilled before taking admission to any foreign medical institution.
+
+**Sources:** [Foreign Medical Graduate Licentiate Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231275.pdf) (Page 5), [Advisory dated 08.08.2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Advisoryalert.pdf) (Page 1), [Advisory dated 22.11.2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document-113_merged.pdf) (Page 2), [Public Notice dated 07.12.2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/APPROVED%20PUBLIC%20NOTICE%20-07.12.2023.pdf) (Page 4), [Corrigendum dated 16.12.2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Secy_corri_merged.pdf) (Page 2), [Screening Test Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Screen-Test-Regulations-1.pdf) (Page 0), [FAQs on FMGL Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/20220222165635.pdf) (Page 2), [CRMI Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 27), [Public Notice on Online Study Compensation](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/BoardPubNotice_FMG_merged.pdf) (Page 3)"
+3.3,TC-Q5,Has NMC released any public notices regarding AEBAS,should take references from the What's new section of the NMC website as per the API,"**Overview**
+- As per multiple NMC public notices, advisories, and circulars issued between 2022 and 2025, the National Medical Commission has released comprehensive guidance on the Aadhaar Enabled Biometric Attendance System (AEBAS), mandating its implementation across all government and private medical colleges in India.
+- The AEBAS framework evolved from initial fingerprint-based biometric systems (introduced January 2023, made mandatory via gazette notifications dated 2 June 2023 and 16 August 2023) to a fully face-based Aadhaar authentication system effective 1 May 2025, leveraging UIDAI Registered Device technology currently used in various government offices through NIC.
+- NMC has issued detailed operational directives covering AEBAS ID transfer procedures, prohibition of impersonation/fake attendance, advance declaration of holidays in the module, GPS-based attendance marking within 100-meter radius, mandatory faculty website updates with AEBAS onboarding status, and integration of AEBAS data with MARB assessment decisions for medical college applications.
+
+**Sources:** [Advisory on Clarifications and Directions regarding Implementation of Aadhaar Enabled Biometric Attendance System (AEBAS) in all Government and Private Medical Colleges](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20-%202024-01-25T132743.724.pdf) (Page 2), [Advisory in connection to implementation of various aspects of AEBAS Module](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Adivsory%20in%20connection%20to%20implementatin%20of%20AEBAS%20module.pdf) (Page 2), [Public Notice on Implementation of FACE based Aadhaar Authentication Application for NMC AEBAS](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Pub%20Notice%20-%20AEBAS%20FACE%20-%20dated%2016-04-2025.pdf) (Page 1), [Public Notice regarding Discontinuation of facial QR code-based attendance devices and full Implementation of FACE based mobile Aadhaar Authentication App](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20dt%2026-09-2025%20reg%20AEBAS.pdf) (Page 3)
+---
+
+**Key Details**
+
+**AEBAS Implementation Timeline and Technology Evolution**
+- Initial directive issued January 2023 requiring all medical colleges to implement NIC Aadhaar Enabled Biometric Attendance System
+- Gazette notification dated 2 June 2023 formally introduced Aadhaar-based attendance in all medical colleges
+- Mandatory implementation enforced via gazette notification dated 16 August 2023
+- MARB public notice dated 16 November 2023 introduced face identification through AEBAS, citing shortcomings of finger-based biometric systems (as documented in NMC Annual Report 2022-2023)
+- Full transition to FACE-based Aadhaar authentication completed 1 May 2025, utilizing UIDAI Registered Device technology deployed across government offices through NIC
+- FACE Authentication App activated 24 April 2025, with colleges required to report technical difficulties before 30 April 2025
+
+**Operational Requirements and Compliance Directives**
+- **GPS Location Sharing:** Medical colleges must share GPS coordinates of attendance marking points (attendance permitted within 100-meter radius of designated locations) via email to support.aebas@nmc.org.in by specified deadlines, with Dean/Principal signature and stamp, using format ""Face AEBAS - <College Full Name> - <College City>""
+- **Faculty Mobile App Installation:** All faculty members required to install FACE-based Aadhaar Authentication App (available on Android Playstore and Apple Appstore) on personal mobile phones, with user manual provided as annexure to public notices
+- **AEBAS ID Transfer Protocol:** Medical colleges directed to promptly transfer AEBAS IDs upon faculty resignation or transfer between institutions; if destination unknown, transfer to ""Free Pool"" rather than blocking; faculty facing transfer difficulties can submit requests via it.nmc.org.in portal using AEBAS Attendance ID Transfer Form; strict action (including de-recognition, denial of UG/PG seat increases) threatened against colleges failing timely transfers
+- **Advance Holiday Declaration:** Colleges must input gazetted holidays, local administrative holidays, and semester schedules into AEBAS module in advance prior to calendar year/semester start (retrospective holiday entries prohibited to maintain data consistency); faculty leave/tour/vacation details must be entered using 'add leave' and 'add tour' modules as mandated in guidelines dated 28 July 2022 and 18 October 2022
+- **Faculty Website Updates:** College websites must display department-wise faculty lists including name, recent photo, educational qualification, latest designation, and State Medical Council registration number; faculty names must match AEBAS onboarding records; initial upload deadline 31 July 2024, with monthly updates required by last day of each month; incorrect/incomplete/late submissions attract appropriate action
+- **Impersonation Prohibition:** Public notice issued warning against marking biometric attendance using fake fingerprints or impersonation; all faculty must mark attendance personally on NMC-connected AEBAS; any impersonation incidents attract appropriate action
+- **Nodal Officer Responsibilities:** Any AEBAS module updates for users require prior employee consent; non-compliance viewed seriously with strict action against erring Nodal Officers/colleges; colleges must provide Nodal Officer contact details when submitting GPS location data
+- **Integration with MARB Decisions:** MARB directed to consider AEBAS portal data before deciding on medical college applications; status of HMIS and CCTV integration also obtained from IT section for assessment purposes
+- **Annual Declaration Linkage:** Colleges not registered on centralized NMC AEBAS cannot access annual declaration portal; username/password shared with Nodal Officers; colleges not onboarded must approach NMC IT Division
+
+**Sources:** [Advisory on Clarifications and Directions regarding Implementation of Aadhaar Enabled Biometric Attendance System (AEBAS) in all Government and Private Medical Colleges](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20-%202024-01-25T132743.724.pdf) (Page 2), [Advisory in connection to implementation of various aspects of AEBAS Module](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Adivsory%20in%20connection%20to%20implementatin%20of%20AEBAS%20module.pdf) (Page 2), [Public Notice on Implementation of FACE based Aadhaar Authentication Application for NMC AEBAS](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Pub%20Notice%20-%20AEBAS%20FACE%20-%20dated%2016-04-2025.pdf) (Page 1), [Public Notice regarding Discontinuation of facial QR code-based attendance devices and full Implementation of FACE based mobile Aadhaar Authentication App](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20dt%2026-09-2025%20reg%20AEBAS.pdf) (Page 3), [Public Notice regarding Impersonation of attendances in AEBAS in medical colleges/institutions](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document-64.pdf) (Page 1), [Public Notice regarding AEBAS attendance marking - Advance Declaration of Holidays to the Medical Colleges in the Module](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20for%20Advance%20declaration%20of%20holidays%20on%20AEBAS%20.pdf) (Page 1), [Transfer of AEBAS Attendance ID - Guidelines for Implementation of Aadhaar Enabled Biometric Attendance System in Medical Colleges](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/58%20Letter%20dtd%2006-03-2023.pdf) (Page 1), [Public Notice regarding Updating of Faculty details on the website of medical Colleges/Institutions](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document-65.pdf) (Page 1), [Implementation of NIC Aadhaar Enabled Biometric Attendance System (AEBAS), Hospital Management Information System (HMIS) and connecting CCTV feed to Command & Control Centre at NMC](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/AEBAS%20latest%20Notice.pdf) (Page 2), [Public Notice for Annual Declaration by Medical Colleges/Institutes having valid Letter of Permission (LoP) for MBBS Admission for Academic Year 2024-25](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(62)"
+3.3,TC-Q6,Are the Online applications for Establishment of New Medical Colleges intending to start Under Graduate (UG) course and for increase in the intake of UG seats in the established Medical Colleges w.r.t. AY 2026-27 now open,As per public notices,"⚠️ **IMPORTANT UPDATE — Application Deadline Has PASSED**
+
+The online application portal for establishment of new UG medical colleges and increase in UG seats for Academic Year 2026-27 **CLOSED on 03.02.2026 at 12:00 midnight** (this date has already passed relative to today, 17 June 2026).
+---
+
+**Overview**
+- As per the Public Notice dated 07.01.2026 (Extension of time for filing application) and the original MARB Public Notice dated 22.12.2025, the online application portal for UG courses was made live and remained active until 12:00 midnight on 03.02.2026 — this was explicitly stated as the **final opportunity** with no further extensions to be granted.
+- Only online applications were accepted through the NMC web portal in accordance with the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023, along with UG-MSR 2023 and MARB Guidelines AY 2024-2025.
+- No offline (hard-copy) applications were accepted by the Commission.
+
+**Sources:** [MARB_PublicNotice_OnlineApplications.pdf](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 1)
+---
+
+**Key Details**
+
+**Application Timeline & Process**
+- The portal was initially opened on 22.12.2025 as per the MARB Public Notice dated 21.12.2025.
+- An extension was granted via Public Notice dated 07.01.2026, keeping the portal active until 03.02.2026 at 12:00 midnight.
+- The extension notice explicitly stated: ""This shall be the final opportunity for filing applications for establishing new Medical Colleges for AY:2026-27. No further extension shall be granted.""
+- Applicants were advised to fill applications in advance to avoid last-minute rush.
+
+**Eligibility & Compliance Requirements**
+- Only entities fulfilling the requirements under NMC regulations, MSR guidelines, and relevant orders, notices, and circulars issued by NMC and other authorities were eligible to apply.
+- Applications were governed by the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023.
+- Medical colleges/institutions were required to strictly comply with UG-MSR 2023 (Guidelines for Under Graduate Courses under Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023, notified on 16 August 2023).
+- As per UG-MSR 2023 and the MARB Guidelines AY 2024-2025, new medical colleges could apply only for 50/100/150 seats intake capacity from AY 2024-25 onwards.
+
+**Sources:** [notice.pdf](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/notice.pdf) (Pages 8-54)"
+3.3,TC-Q7,"What are the key requirements that a medical institution must fulfill before applying to increase the number of seats in an existing course, and which body must grant prior permission for such an increase?","Follow the requirements as per -""Establishment of Medical institutions, Assessment & Rating regulations, 2023"" issued on 02 June 2023 and UG-MSR 2023 issued on 16 aug 2023","**Overview**
+- As per the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023 and related NMC guidelines, no medical institution may increase the number of seats in any existing course without obtaining prior permission from the Medical Assessment and Rating Board (MARB) — the statutory body under NMC responsible for assessing and rating medical institutions.
+- Key prerequisites include: the institution must have admitted a batch fulfilling all criteria for the number of seats admitted in the preceding academic year, must fulfill all minimum requirements for the increased seat capacity, and must not have previously failed to admit students according to sanctioned seat numbers.
+- The application must be accompanied by consent of affiliation from a recognized university for the proposed seat increase, prescribed application fees and bank guarantee as notified by MARB, and any other documents specified when applications are invited — MARB evaluates applications on merit before granting approval.
+
+**Key Details**
+
+**Statutory Authority and Prohibition**
+- Section 28(1) of the NMC Act 2019 mandates that no person shall establish a new medical college or start any postgraduate course or increase number of seats without obtaining prior permission of the Medical Assessment and Rating Board.
+- Regulation 17 of the Establishment Regulations 2023 states: ""No medical institution may increase the number of seats in any existing course without prior permission from MARB. Permission will not be granted if the institution has not admitted students according to previously sanctioned seat numbers.""
+
+**Mandatory Application Requirements**
+- **Consent of Affiliation:** Written consent from a recognized university for the proposed seat increase in the specified course(s).
+- **Application Fee and Bank Guarantee:** As notified by MARB through public notices from time to time (amounts vary by seat capacity and management type).
+- **Additional Documents:** Any other documents prescribed by MARB when inviting applications (e.g., Essentiality Certificate from State Government, land use certificates, building plan approvals, faculty and infrastructure compliance reports).
+
+**Eligibility Criteria for Seat Increase (UG Courses)**
+- The institution must have admitted a batch fulfilling all criteria for the number of seats admitted in the preceding academic year.
+- The institution must fulfill all minimum requirements for the increased seat capacity as per UG-MSR 2023 (infrastructure, faculty, clinical material, hospital beds).
+- **Population Ratio (from AY 2025-26 onwards):** Medical colleges must follow the ratio of 100 MBBS seats for 10 lakh population in that state/UT (this provision was kept in abeyance for AY 2024-25 and AY 2026-27 but is operative from AY 2025-26 as per Public Notice dated 15.11.2023).
+- **Seat Increase Cap (from AY 2024-25 onwards):** Colleges seeking increased number of seats cannot exceed a total of 150 MBBS students from the year 2024-25, except for colleges that applied for AY 2023-24 for increased seats (totaling 200 or 250) but failed to get the same — such colleges can ask for the same number one time in AY 2024-25 only.
+- No excess admission is allowed under any circumstances or quota — all admissions including reserved quotas must be within the sanctioned seats.
+
+**Eligibility Criteria for Seat Increase (PG Courses)**
+- An institution conducting both undergraduate and postgraduate teaching must satisfy the minimum requirements for undergraduate training as prescribed by UGMEB in UG-MSR 2023 for the existing number of MBBS seats.
+- The institution must also fulfill additional requirements for postgraduate complement as per PGMSR-2024.
+- For starting new PG courses: the medical college/institution can apply one year after being permitted to start an undergraduate course (i.e., during the second year of the undergraduate course).
+- Faculty/staff as per PG complement in PGMSR-2024 must be maintained and physically present in the institution within 15 days from the last date of application, registered in AEBAS, and physically present on the day of assessment.
+
+**MARB Evaluation Process**
+- Once an application for seat increase is received, MARB evaluates it on merit before granting approval.
+- The same criteria as specified in Chapter II of the Establishment Regulations 2023 (for new medical institutions) apply with all necessary modifications to seat increase applications.
+- MARB considers: population needs, availability of clinical material, compliance with MSR requirements, faculty adequacy, infrastructure standards, and state government certifications.
+- MARB must decide on applications within six months from the date of receipt (as per Section 28(3) of the NMC Act 2019).
+- Assessment is conducted in one day; if extended for any reason, prior permission from the President, MARB is mandatory.
+- On the day of inspection, faculty and staff registered in AEBAS and physically present before 10 AM will only be considered for assessment.
+
+**Consequences of Non-Compliance**
+- If false/wrong declarations or fabricated documents are used to procure permission, or if misconduct is found during surprise assessment at any stage, the institution is liable for non-recognition of the degree and revocation of the Letter of Permission for the current academic year.
+- NMC is entitled to take all measures against the institution as permissible under law, including penalties under the NMC Act 2019 and Establishment Regulations 2023.
+- Failure to maintain norms (infrastructure, faculty, clinical material) throughout the academic year can result in non-renewal of seats for subsequent years.
+
+**Sources:** [Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246253.pdf) (Page 5), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 13), [MARB Guidelines for A.Y. 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Pages 6-8), [PGMSR-2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/19-1%20PGMSR_merged.pdf) (Page 3), [Public Notice inviting Applications for starting of new Post Graduate medical courses](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMARBPublicNotice_merged.pdf) (Pages 3-11), [Post Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMER%202023.pdf) (Page 31), [Public Notice regarding implementation of 100 MBBS Seats for 10 lakh population ratio](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PN%2010%20lac%20100%20seat.pdf) (Page 1), [Public Notice for Online Applications for Establishment of New Medical Colleges for AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 2)"
+3.3,TC-Q8,"What categories of medical qualifications are recognised under Part I and Part II of the Schedule, and how do these differ in terms of where the qualifications are granted?",The question is incomplete as the specific schedule referred here is not mentioned.,I don't have information about the specific categories of medical qualifications recognised under Part I and Part II of the Schedule in the available NMC documents.
+3.3,TC-Q9,"What are the key professional conduct requirements that a RMP must follow such as prescription practices, display of qualifications, and continuing professional development and what obligations do these regulations place on RMPs in terms of patient care and practice responsibilities?","As per the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002","**Overview**
+- As per the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 (adopted by NMC via Abeyance Notification dated 23 August 2023 — currently operative law), Registered Medical Practitioners (RMPs) must maintain good medical practice by rendering service to humanity with full respect for professional dignity, continuously improving medical knowledge and skills, and practicing methods of healing founded on scientific basis.
+- RMPs must provide compassionate patient care with the patient's best interest in mind, maintain confidentiality and privacy, communicate clearly and honestly, ensure their own competency and fitness to practice, function according to laws, and not refuse treatment in medical emergencies or discriminate between patients on any grounds.
+- Professional obligations include participating in Continuing Medical Education (CME) for at least 30 hours every five years, affiliating with allopathic medical associations, writing prescriptions legibly (preferably in capital letters as mandated by NMC Notification dated 21.09.2016 and reinforced by Hon'ble High Court of Punjab and Haryana Order dated 27.08.2025), and reporting unethical conduct by other healthcare professionals.
+
+**Sources:** [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 0, 3), [National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 78), [National Medical Commission Registered Medical Practitioners (Professional Conduct) (Amendment) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2), [Establishment of Sub-Committee under the Drugs and Therapeutics Committee (DTC) for Monitoring of Prescription Practices](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Upload.pdf) (Page 2)
+
+**Key Details**
+
+**Patient Care and Practice Responsibilities**
+- **Compassionate Care:** RMPs must provide care with compassion and respect, keeping the patient's best interest in mind at all times, treating every patient equally without discrimination based on gender, race, religion, caste, social, economic or cultural grounds.
+- **Communication and Transparency:** RMPs should be respectful of patient rights and opinions, communicate clearly with patients, and be honest and transparent in all professional interactions. They must protect patient confidentiality and privacy at all times in verbal and written communication.
+- **Competency and Fitness:** RMPs shall ensure their own competency and fitness to practice, keep up to date with advancements in medical practice, and consult with other health professionals as and when required for the benefit of the patient.
+- **Emergency Care Obligation:** RMPs must not refuse to treat a patient in case of medical emergency, nor abandon any patient. They should practice according to conscience and ethical guidelines, free from external pressures, and not provide treatments that are not medically indicated.
+- **Community Health Responsibilities:** RMPs shall be responsive to individual and community health needs, and advocate for patients and the wider community they serve in matters of health and welfare.
+- **Ethical Standards and Reporting:** RMPs should promote and model ethical standards of the profession in the workplace, mindful of moral and professional obligations owed to patients and society. They should not hesitate to report unethical acts, fraud, incompetence, dishonesty, exploitation or misconduct by other healthcare professionals that could result in harm to patients.
+
+**Continuing Professional Development and Professional Standards**
+- **CME Participation:** A physician should participate in professional meetings as part of Continuing Medical Education programmes for at least 30 hours every five years, organized by reputed professional academic bodies or any other authorized organizations. The compliance of this requirement shall be informed regularly to NMC or the State Medical Councils.
+- **Professional Association Membership:** For the advancement of the profession, a physician should affiliate with associations and societies of allopathic medical professions and involve actively in the functioning of such bodies.
+- **Scientific Practice Methods:** The principal objective of the medical profession is to render service to humanity with full respect for the dignity of profession and man. Physicians should merit the confidence of patients entrusted to their care, rendering to each a full measure of service and devotion. The physician should practice methods of healing founded on scientific basis and should not associate professionally with anyone who violates this principle.
+- **Prescription Practices:** Every medical practitioner must write prescriptions legibly and preferably in capital letters (as mandated by MCI Notification dated 21.09.2016 and reinforced by Hon'ble High Court of Punjab and Haryana Order dated 27.08.2025 in Yogesh vs. State of Haryana). The Hon'ble Court has observed that a legible medical prescription/document is an essential component of the Right to Health under Article 21 of the Constitution of India. NMC has mandated establishment of Sub-Committees under Drugs and Therapeutics Committees (DTC) for monitoring prescription practices and inclusion of importance of legible handwriting in medical prescriptions in the curriculum.
+- **Patient Record Maintenance:** Medical colleges/institutions must maintain authentic patient records. All in-patient records should have the entry of the unit faculty and senior residents with their name and signature authenticating that they have admitted and seen the patient. All investigative reports should be signed by a faculty in the corresponding department. If patient records are found to be fake, action shall be taken against the concerned faculty and the college/institute.
+
+**Professional Ethics and Legal Compliance**
+- **Ethical Principles:** RMPs must practice selflessness, integrity, responsibility, accountability and respect. They should respect and maintain professional boundaries between patients, colleagues and society, and demonstrate ability to recognize and manage ethical and professional conflicts.
+- **Legal Codes:** RMPs shall abide by prescribed ethical and legal codes of conduct and practice. When there is a conflict between ethics and law, the doctor is expected to advocate for changes in the law in the interest of patient care.
+- **Professional Misconduct:** Any violation of these regulations or other applicable Acts related to medical practice which are in force shall constitute professional misconduct. Conviction of RMP in cases of a cognizable offence involving moral turpitude may result in suspension of license to practice from 3 months to permanently.
+- **Supervisory Responsibilities:** During temporary registration of foreign medical practitioners or internship training, supervisors (who shall be faculty members) shall be responsible for any ethical and legal issues related to practitioners/interns being supervised by them.
+
+**Sources:** [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 0, 3), [National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 78), [National Medical Commission Registered Medical Practitioners (Professional Conduct) (Amendment) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2), [Establishment of Sub-Committee under the Drugs and Therapeutics Committee (DTC) for Monitoring of Prescription Practices](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Upload.pdf) (Page 2-3), [Public Notice regarding Maintenance of Authentic Patient Records by Medical Colleges](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20dt%2026-07-2025.pdf) (Page 1), [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 41-42), [Guidelines on Temporary Registration for Foreign Medical Practitioners](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20-%20Guidelines%20on%20Temporary%20Registration%20regarding.pdf) (Page 2-3), [Professional Conduct Review - Lessons from Case Archives](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/press.pdf) (Page 3-4)"
+3.3,TC-Q10,Which regulations are currently in use for ethical conduct for medical professionals,"The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 (originally issued by MCI, currently operative under NMC administration) are the regulations currently in use for ethical conduct of medical professionals. The NMC Registered Medical Practitioner (Professional Conduct) Regulations, 2023 were held in abeyance by NMC notification dated 23 August 2023, and the 2002 regulations were adopted and made effective with immediate effect by the National Medical Commission under the NMC Act 2019.
+
+**Sources:** [NMC Amendment Notification](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2), [NMC RMP Conduct Regulations 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 70)","**Overview**
+- As per the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 (adopted by NMC via Amendment Notification dated 23 August 2023 — currently operative law), this regulation is the primary framework governing professional conduct and medical ethics for all registered medical practitioners in India.
+- The NMC Registered Medical Practitioner (Professional Conduct) Regulations, 2023 were placed in abeyance on 23 August 2023 and are NOT currently operative.
+- The 2002 regulations are enforced through the Ethics and Medical Registration Board (EMRB) under Section 27 of the NMC Act 2019, which mandates the Board to regulate professional conduct and promote medical ethics.
+
+**Sources:** [National Medical Commission Registered Medical Practitioners (Professional Conduct) (Amendment) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2), [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 0), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 13)
+---
+
+**Key Details**
+
+**Regulatory Framework and Enforcement**
+- The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 were originally issued by the Medical Council of India (MCI) and have been formally adopted by the National Medical Commission with immediate effect from 23 August 2023.
+- The Ethics and Medical Registration Board (EMRB) under NMC Act 2019 Section 27(1)(b) is responsible for regulating professional conduct and promoting medical ethics in accordance with these regulations.
+- The EMRB ensures compliance through State Medical Councils where such councils have been conferred power to take disciplinary actions for professional or ethical misconduct under respective State Acts.
+- Any violation of these regulations or other applicable Acts related to medical practice constitutes professional misconduct, and conviction in cognizable offences involving moral turpitude may result in suspension of license to practice from 3 months to permanently.
+
+**Scope and Application**
+- The 2002 regulations cover comprehensive aspects including physician duties, ethical standards, professional misconduct definitions, code of conduct, advertising restrictions, specialist title usage, prescription requirements, and research ethics.
+- Medical practitioners must restrict use of the title 'consultant/specialist' to those qualified in the particular specialty (Clause 7.20), use appropriately sized signboards with only name, qualifications, titles, specialty, and registration number (Clause 7.13), and write prescriptions legibly preferably in capital letters.
+- Medical teachers and researchers must adhere to principles of research ethics including informed consent, plagiarism prevention, authorship guidelines, and oversight of student research.
+- **Regulatory Trend:** The NMC initially notified new Professional Conduct Regulations in 2023 but placed them in abeyance within weeks, reverting to the 2002 framework — indicating the 2002 regulations remain the stable, tested standard for professional conduct enforcement across India.
+
+**Sources:** [National Medical Commission Registered Medical Practitioners (Professional Conduct) (Amendment) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 13), [Professional Conduct Review - Lessons from Case Archives](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/press.pdf) (Pages 3-64), [Order for Removal of Names under UAPA Provisions](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/removal%20of%20scan_0001.pdf) (Page 4), [Establishment of Sub-Committee under DTC for Monitoring Prescription Practices](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Upload.pdf) (Page 2), [Guidelines on Professional Responsibilities of Medical Teachers](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Guidelines%20on%20Professional%20Responsibilities%20of%20Medical%20Teachers.pdf) (Page 11)"
+3.3,TC-Q11,"What are the fundamental duties and ethical obligations of a physician in India towards their patients and the profession, and what kinds of conduct are defined as unethical or professional misconduct?","As per the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002","**Overview**
+- As per the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 (adopted by NMC via Abeyance Notification dated 23 August 2023 — currently operative law), physicians must render service to humanity with full respect for professional dignity, merit patient confidence, continuously improve medical knowledge and skills, practice scientifically-founded healing methods, and extend responsibilities to both individuals and society.
+- Fundamental duties include: providing compassionate care prioritizing patient best interests, respecting patient rights/autonomy and maintaining clear communication, protecting confidentiality and treating all patients equally without discrimination, ensuring professional competency and consulting other health professionals when needed, responding to community health needs, never refusing emergency treatment or abandoning patients, practicing ethically free from external pressures without providing medically unindicated treatments, and reporting unethical conduct by other healthcare professionals.
+- Professional misconduct constitutes any violation of these regulations or applicable medical practice Acts — including conviction in cognizable offences involving moral turpitude (resulting in license suspension from 3 months to permanent), submitting false declarations/documents/records (monetary penalty up to ₹5 lakh for faculty/HoD/Dean/Director/doctor), and assisting institutions in fraudulent activities like fake biometric attendance systems.
+
+**Sources:** [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 3), [National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 78), [National Medical Commission Registered Medical Practitioners (Professional Conduct) (Amendment) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/248297.pdf) (Page 2)
+---
+
+**Key Details**
+
+**Fundamental Duties and Ethical Obligations**
+
+**Core Professional Principles (Indian Medical Council Regulations, 2002):**
+- The principal objective of the medical profession is to render service to humanity with full respect for the dignity of profession and man
+- Physicians must merit the confidence of patients entrusted to their care, rendering to each a full measure of service and devotion
+- Physicians should continuously improve medical knowledge and skills and make available to patients and colleagues the benefits of their professional attainments
+- The physician should practice methods of healing founded on scientific basis and should not associate professionally with anyone who violates this principle
+- The responsibilities of the physician extend not only to individuals but also to society
+
+**Ten Specific Duties of Registered Medical Practitioners (NMC RMP Regulations, 2023 — placed in abeyance, currently suspended):**
+
+The following duties were enumerated in the 2023 regulations (now in abeyance), but reflect principles consistent with the operative 2002 framework:
+1. Must provide care for the patient with compassion and respect, keeping the best interest of the patient in mind at all times
+2. Should be respectful of the patient's rights and opinion, communicate clearly with the patient, and be honest and transparent in all professional interactions
+3. Must protect patient confidentiality and privacy, and treat every patient equally, without discrimination
+4. Shall ensure one's competency and fitness to practice, and keep up to date with advancements in medical practice. They shall consult with other health professionals, as and when required for the benefit of the patient
+5. Should function in accordance with the laws of the land. When there is a conflict between ethics and law, the doctor is expected to advocate for changes in the law, in the interest of patient care
+6. Shall be responsive to individual and community health needs, and advocate for patients and the wider community they serve in matters of health and welfare
+7. Must not refuse to treat a patient in case of medical emergency, nor discriminate between patients based on gender, race, religion, caste, social, economic or cultural grounds. No patient should be abandoned
+8. Should practice according to his conscience and ethical guidelines, free from external pressures. They should not provide treatments that are not medically indicated, and must not participate in any act of torture
+9. Should promote and model the ethical standards of the profession in the work place, mindful of the moral and professional obligation owed to the patient and society who have reposed trust in the profession
+10. Should not hesitate to report unethical acts, fraud, incompetence, dishonesty, exploitation or misconduct on part of other health care professionals that could result in harm to the patient
+
+**Professional Conduct Standards**
+
+**Continuing Medical Education Requirement (2002 Regulations):**
+- A physician should participate in professional meetings as part of Continuing Medical Education programmes, for at least 30 hours every five years, organized by reputed professional academic bodies or any other authorized organisations
+- The compliance of this requirement shall be informed regularly to National Medical Commission or the State Medical Councils as the case may be
+
+**Professional Membership:**
+- For the advancement of the profession, a physician should affiliate with associations and societies of allopathic medical professions and involve actively in the functioning of such bodies
+
+**Standard of Care:**
+- The medical professional is expected to bring a reasonable degree of skill and knowledge and must exercise a reasonable degree of care
+- Neither a very high nor a very low degree of care and competence judged in the light of the particular circumstances of each case is what the law requires
+- A medical practitioner would be liable only when conduct falls below that of the standards of a reasonably competent practitioner in the field
+- Medical professionals are entitled to get protection as long as they perform their duties with reasonable skill and competence and in the interest of the patients
+- The interest and welfare of the patients have to be paramount for the medical professionals
+
+**Professional Misconduct — Definition and Consequences**
+
+**Definition of Professional Misconduct:**
+- Any violation of these regulations, or other applicable Acts related to medical practice which are in force, shall constitute professional misconduct
+- By issuing these Regulations, the EMRB, NMC, and the State Medical Councils are in no way precluded from considering and dealing with any form of professional misconduct by registered medical practitioners which do not fall under any of the categories mentioned in the regulations or guidelines or codes appended
+- RMPs bound by these Regulations will not engage in any activities which violate these regulations and should not enter any employment or other contract that engages in activities in violation of any of these regulations
+
+**Penalties for Professional Misconduct:**
+
+Under the Maintenance of Standards of Medical Education Regulations, 2023, penalties for violations may include:
+
+(a) Issuance of warning with direction to rectify/comply, as the case may be, by the medical institution
+
+(b) Monetary penalty not exceeding INR one crore per violation or act of omission by the medical institution
+
+(c) Monetary penalty not exceeding Rupees five lakh for the faculty/Head of the Department (HoD)/Dean/Director/doctor submitting false declaration/documents/records (including patients' records). Further, they can also be charged or penalized for misconduct under the Registered Medical Practitioner (Professional Conduct) Regulations in vogue
+
+(d) Withholding the accreditation process
+
+(e) Recommending to MARB for withholding processing of application(s) for any new course including increase of seats in the existing course for that academic year or for such number of years
+
+(f) Reducing the number of students in the next or subsequent academic years to be admitted by the medical institution
+
+(g) Stoppage of admission to one or more of the courses in the next or subsequent academic years
+
+(h) Recommending to NMC for withdrawal of permission
+
+(i) Withholding and withdrawal of accreditation for a period up to five academic years
+
+**Specific Serious Misconduct:**
+- Conviction of RMP in cases of a cognizable offence involving moral turpitude may result in the suspension of license to practice from 3 months to permanently
+- Ghost faculties actively assisting institutions to make fake finger prints for Aadhaar enabled biometric attendance system makes a person accomplice to the crime
+- Association or conduct inconsistent with the standards of ethical propriety, integrity and public trust expected of members of the medical profession attracts provisions of Clause 1.1.1 and 1.1.2 of Chapter 1 of the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002, and may result in removal from IMR/NMR
+
+**Sources:** [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 3), [National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 78), [Maintenance of Standards of Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/27_1.pdf) (Page 7), [Public Notice: Alert against fake letter issued to Medical College/Institution](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(1), [Order for Removal of Names from IMR/NMR under UAPA Provisions](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/removal%20of%20scan_0001.pdf) (Page 4), [Professional Conduct Review - Lessons from Case Archives](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/press.pdf) (Page 4)
+
+> ℹ️ Note: The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 was originally issued by MCI and is currently operative under NMC administration following the Abeyance Notification dated 23 August 2023. The National Medical Commission Registered Medical Practitioner (Professional Conduct) Regulations, 2023 was placed in abeyance and is NOT currently operative law. Verify with the NMC portal for any supplementary updates."
+3.3,TC-Q12,"What is the purpose of the National Exit Test (NExT), who must take it, and how is it structured in terms of its two steps and their role in licensure and postgraduate admission?","as per the NMC, National Exit Test Regulations, 2023 published on 27-june-2023 and public notice dated-13-07-2023","**Overview**
+- As per the National Medical Commission, National Exit Test Regulations, 2023 (notified 27.06.2023; implementation deferred by MoHFW notice dated 13.07.2023 — NOT currently operative), NExT is defined as ""a common final year undergraduate medical examination"" that serves dual statutory purposes: (i) certifying eligibility of medical graduates to register and practice modern medicine in India (Licentiate Examination), and (ii) determining eligibility and ranking for admission to postgraduate medical education in broad specialties (entrance examination for PG courses).
+- NExT must be taken by Indian medical graduates who have completed MBBS from NMC-recognized institutions (as the qualifying examination under CRMI Regulations 2021) and by Foreign Medical Graduates (FMGs) who must clear NExT or other mandated tests conducted by NMC to obtain licensure and practice rights in India (per FMGL Regulations 2021).
+- The examination is structured in two steps under the CRMI Regulations 2021: NExT Step-1 (the common final year examination held after completion of MBBS training) serves as the qualifying examination for commencing internship and forms the basis for both licensure eligibility and PG admission ranking, while NExT Step-2 (completed during the internship period) is mandatory for final registration — together these steps replace the traditional Final MBBS examination and NEET-PG for Indian graduates, and the FMGE Screening Test for FMGs.
+
+⚠️ Note: NExT was **deferred on 11.07.2023** (date of Ministry of Health & Family Welfare advice) as per the Public Notice No.Cdn.19012/15/2022/Coord-NMC dated **13.07.2023** issued by Secretary NMC Dr. Pulkesh Kumar. The NExT Regulations 2023 were notified on 27.06.2023 but their implementation was deferred on the advice of the Ministry, pending further directions from the Ministry of Health & Family Welfare. NExT is currently **NOT operative**. Verify current status at https://www.nmc.org.in
+
+**Sources:** [National Medical Commission, National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT%20gaztee.pdf) (Page 11), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 9), [Public Notice regarding deferment of National Exit Test (NEXT) examination](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice13-Jul-2023.pdf) (Page 1)
+---
+
+**Key Details**
+
+**Purpose and Statutory Basis**
+- NExT is mandated under Section 15 of the National Medical Commission Act, 2019, which provides that ""a common final year undergraduate medical examination, to be known as the National Exit Test shall be held for granting licence to practice medicine as medical practitioners and for enrolment in the State Register or the National Register, as the case may be.""
+- The dual-purpose design consolidates multiple examinations: for Indian medical graduates, NExT replaces both the traditional Final MBBS university examination (for licensure) and NEET-PG (for postgraduate admission ranking); for Foreign Medical Graduates, NExT replaces the FMGE Screening Test as the gateway to practice in India.
+- The NExT Regulations 2023 specify that NExT shall form the basis of: (i) certifying the eligibility of the medical graduate to register to practice the modern system of medicine in India and therefore serve as a Licentiate Examination, and (ii) determining the eligibility and ranking for the purpose of admission of those desirous of pursuing further Postgraduate Medical Education in the country in broad medical specialities and therefore serve as an entrance Examination for admission to courses of Postgraduate Medical Education.
+- **Regulatory Trend:** The NExT framework represents a shift toward unified national standards for medical licensure and postgraduate selection, replacing the fragmented system of multiple university examinations and separate entrance tests — however, its implementation remains deferred pending Ministry of Health & Family Welfare directions.
+
+**Who Must Take NExT**
+- **Indian Medical Graduates:** Under the CRMI Regulations 2021, Regulation 1(b)(ii) specifies that ""The National Exit Test (NEXT) Step-1 held under sub-section (1) of section 15 of the Act whenever this examination becomes operational"" shall be the qualifying examination for Indian Medical Graduates to commence compulsory rotating medical internship (CRMI). All Indian medical graduates who complete MBBS from NMC-recognized institutions must pass NExT Step-1 to be eligible for provisional registration and internship, and NExT Step-2 during internship for final registration.
+- **Foreign Medical Graduates (FMGs):** Under the FMGL Regulations 2021, Regulation 4(d) mandates that an FMG seeking to practice in India must have ""cleared the National Exit Test or such other mandated test or tests conducted by the Commission."" The FAQ document on FMGL Regulations 2021 (Q8) confirms: ""FMGs have to clear the National Exit Test or such other mandated test or tests conducted by NMC.""
+- **Exemptions:** The FMGL Regulations 2021, Regulation 5(1) provides that NExT requirements ""shall not be applicable (a) To foreign medical graduates who have acquired a foreign medical degree or primary qualification, as the case may be, prior to the coming into force of these regulations; (b) to candidates who are pursuing their education in foreign institutions prior to the coming into force of these regulations"" — meaning FMGs who commenced their medical education before 18.11.2021 (the date FMGL Regulations came into force) remain governed by the Screening Test Regulations, 2002, and are not required to take NExT.
+- **Armed Forces Medical Services:** CRMI Regulations 2021, Regulation 1(c)(i) provides that ""One-year approved service in the Armed Forces Medical Services, after passing the final MBBS examination shall be considered as equivalent to the pre-registration training detailed above; and such training shall, as far as possible, be at the Base or General Hospital. The training in Community Medicine should fulfill the norms of the NMC as proposed above. However NEXT step 2 will be mandatory for these candidates also"" — meaning Armed Forces medical officers must still complete NExT Step-2 for final registration even if their service year substitutes for civilian internship.
+
+**Structure: Two-Step Examination Framework**
+- **NExT Step-1 (Qualifying Examination):** Conducted after completion of the MBBS training period (at the end of the third professional part II / final professional year), NExT Step-1 serves as the qualifying examination that replaces the traditional Final MBBS university examination. Under the CRMI Regulations 2021, passing NExT Step-1 is the prerequisite for: (i) provisional registration with the State Medical Council to commence internship, and (ii) eligibility ranking for postgraduate admission counselling (replacing NEET-PG). The Guidelines under Graduate Medical Education Regulation 2023 (GMER 2023) specify that ""Third Professional Part II / National Exit Test (NEXT) as per NEXT regulations- (Final Professional) examination shall be at the end of 17th / 18th month of that training, in the subjects of General Medicine, General Surgery, Ophthalmology, Otorhinolaryngology, Obstetrics & Gynecology, and Pediatrics, and allied subjects as per NEXT REGULATIONS.""
+- **NExT Step-2 (Internship Completion Requirement):** NExT Step-2 is completed during the compulsory rotating medical internship (CRMI) period. Under the CRMI Regulations 2021, Regulation 1(b)(iii) states ""Any other requirement as may be regulated or notified by the Central Government or, as the case may be, the Commission"" — NExT Step-2 falls under this provision. Passing NExT Step-2 is mandatory for permanent registration with the State Medical Council and enrolment in the National Medical Register, which grants full licensure to practice medicine independently in India. The CRMI Regulations 2021, Regulation 1(c)(i) explicitly confirms: ""However NEXT step 2 will be mandatory for these candidates also"" (referring to Armed Forces medical officers, confirming Step-2's universal requirement).
+- **Operational Timeline:** Section 15(3) of the NMC Act 2019 provides that ""The National Exit Test shall become operational on such date, within three years from the date of commencement of this Act, as may be appointed by the Central Government, by notification."" The NMC Act commenced on 25.09.2020; the three-year window expired on 25.09.2023. The NExT Regulations 2023 were notified on 27.06.2023, but implementation was deferred on 11.07.2023 (Ministry advice) and formally announced via Public Notice dated 13.07.2023, stating: ""All the stakeholders are hereby informed that the National Exit Test (NEXT) examination is deferred on the advice of the Ministry, dated 11.07.2023, till further directions from the Ministry of Health & Family Welfare.""
+- **Key Implication:** The two-step structure integrates assessment across the continuum of medical education — Step-1 at the end of academic training (replacing Final MBBS and NEET-PG) and Step-2 during supervised clinical practice (internship) — ensuring graduates demonstrate both theoretical competence and practical readiness before full licensure. However, until the deferral is lifted and NExT becomes operational, Indian medical graduates continue to take traditional university Final MBBS examinations and NEET-PG, while FMGs who commenced studies before 18.11.2021 continue to take the FMGE Screening Test under the Screening Test Regulations, 2002.
+
+**Sources:** [National Medical Commission, National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT%20gaztee.pdf) (Page 11), [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 9), [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 26), [National Medical Commission (Foreign Medical Graduate Licentiate) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231275.pdf) (Page 4), [Guidelines under Graduate Medical Education Regulation 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/GMER2023_compressed.pdf) (Page 43), [Frequently Asked Questions on FMGL Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/20220222165635.pdf) (Page 2), [Public Notice regarding deferment of National Exit Test (NEXT) examination](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice13-Jul-2023.pdf) (Page 1)"
+3.3,TC-Q13,When was NExT examination  deferred?,As per Public Notice13-Jul-2023_origin.pdf,"**Overview**
+- The National Exit Test (NEXT) examination was deferred on **11 July 2023**, the date on which the Ministry of Health & Family Welfare provided its advice to defer the examination.
+- The National Medical Commission issued a Public Notice on **13 July 2023** (Notice No. Cdn.19012/15/2022/Coord-NMC, signed by Dr. Pulkesh Kumar, Secretary NMC) formally announcing the deferral.
+- The deferral was made ""on the advice of the Ministry"" and remains in effect ""till further directions from the Ministry of Health & Family Welfare.""
+
+**Key Details**
+
+**Deferral Timeline and Authority**
+- **Date of Ministry advice:** 11 July 2023 — the Ministry of Health & Family Welfare advised NMC to defer the NEXT examination.
+- **Date of NMC Public Notice:** 13 July 2023 — NMC issued the formal Public Notice (No. Cdn.19012/15/2022/Coord-NMC) informing all stakeholders of the deferral.
+- **Reason for deferral:** The examination was deferred ""on the advice of the Ministry"" — no specific reasons were detailed in the Public Notice, only that it is pending ""further directions from the Ministry of Health & Family Welfare.""
+- **Current status:** The NEXT examination remains deferred as of the Public Notice dated 13 July 2023, with no subsequent notice in the available context indicating resumption or a new timeline.
+
+**Regulatory Context**
+- The NMC National Exit Test Regulations, 2023 were notified on **27 June 2023** and came into force immediately upon publication in the Official Gazette.
+- However, the implementation of the NEXT examination itself was deferred just over two weeks later (11 July 2023 advice, 13 July 2023 notice).
+- The NExT Regulations 2023 define the NEXT as serving dual purposes: (i) a Licentiate Examination for eligibility to register and practice medicine in India, and (ii) an entrance examination for admission to postgraduate broad specialty courses.
+- Until NEXT becomes operational, the existing system of NEET-PG for postgraduate admissions continues under the Post Graduate Medical Education Regulations, 2000 (PGMER-2000), as provided in PGMER-2023.
+
+**Sources:** [Public Notice regarding deferment of National Exit Test (NEXT) examination](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice13-Jul-2023.pdf) (Page 1), [National Medical Commission, National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT%20gaztee.pdf) (Pages 10–11), [Post Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMER%202023.pdf) (Page 32)"
+3.3,TC-Q14,"What key requirements and procedures must a medical college or university follow to conduct fair and structured elections for the students’ union, including eligibility criteria for candidates and the conduct of the election process?","As per Medical Council of India (Election of students union in Medical College/Institution/University) Regulations, 2009 published on 18 jan 2010",I don't have information about the requirements and procedures for conducting students' union elections in medical colleges in the available NMC documents.
+3.3,TC-Q15,What are some of the key functions and procedural rules governing the conduct of meetings of the Council and the duties of its officers such as the Registrar and Inspectors?,"The question is not relevant as now the meetings of the Commission and medical advisory council are held as per NMC Act, 2019",I don't have information about the specific procedural rules governing the conduct of meetings of the Council and the duties of officers such as the Registrar and Inspectors in the available NMC documents.
+3.3,TC-Q16,"How long is the term of office for a member of the Postgraduate Medical Education Committee, and under what condition might that term end sooner?","The question is not relevant as now the committee is replaced by boards(i.e.PGMEB) as per NMC Act, 2019","**Overview**
+- As per the Indian Medical Council (Post-graduate Medical Education Committee) Rules, 1961 (originally issued by MCI, currently operative under NMC administration), a member of the Postgraduate Medical Education Committee holds office for a term of **five years** from the date of nomination or election.
+- The term may end sooner if the member ceases to be a member of the Council — specifically, the member holds office ""for so long as he continues to be a member of the Council, whichever is shorter.""
+- Members are eligible for re-nomination or re-election upon completion of their term.
+
+**Key Details**
+
+**Term Duration and Conditions:**
+- **Standard term:** Five years from the date of nomination or election to the Committee (Rule 3).
+- **Early termination condition:** The term ends if the member ceases to be a member of the Medical Council of India (now National Medical Commission) before the five-year period expires — the rule specifies ""whichever is shorter.""
+- **Eligibility for reappointment:** Members who complete their term are eligible for re-nomination or re-election as the case may be (Rule 4(c)).
+
+**Vacancy and Replacement Provisions:**
+- If a vacancy occurs among nominated members, the President of the Council must immediately report it to the Central Government (Rule 4(a)).
+- Casual vacancies are filled by nomination or election as appropriate, and the replacement member serves only for the remainder of the original term (Rule 4(b)).
+
+**Sources:** [Indian Medical Council (Post-graduate Medical Education Committee) Rules, 1961](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/post-graduate-committee-rules-1961.pdf) (Page 0)"
+3.3,TC-Q17,"What are the primary goals and key curriculum principles outlined in this Regulations, and how do these regulations guide the training objectives for an MBBS graduate in India?","1-the question should be reframed to graduate medical education regulation, and then the answer would be as per GMER-23 published on 2nd June 2023","**Overview**
+- As per the Competency Based Medical Education (CBME) Guidelines, 2024 and the Graduate Medical Education Regulations, 2023 (GMER-2023), the primary goal is to create an ""Indian Medical Graduate"" (IMG) possessing requisite knowledge, skills, attitudes, values, and responsiveness to function appropriately and effectively as a physician of first contact of the community while being globally relevant.
+- The curriculum is designed to enable medical graduates to apply gained knowledge and skills to ensure health for all, achieve competence in holistic practice encompassing promotive, preventive, curative, and rehabilitative aspects of common diseases, and develop a scientific temper with proficiency in the profession while promoting healthy living.
+- Key principles include competency-based training focusing on patient-centered care, integration of basic sciences with clinical practice, early clinical exposure, alignment of teaching-learning-assessment methods, emphasis on medical ethics and professionalism, community health perspective, and development of communication skills and teamwork abilities for effective healthcare delivery.
+
+**Sources:** [Competency Based Medical Education Curriculum (CBME) Guidelines, 2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(7), [Competency Based Medical Education Curriculum (CBME) Guidelines, 2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/organized_compressed.pdf) (Pages 82-378), [Competency Based Medical Education Curriculum (CBME) Guidelines - National Medical Commission](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/CBME%20NEW%20FILE.pdf) (Page 3), [Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246254.pdf) (Pages 3-9), [Guidelines under Graduate Medical Education Regulation 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/GMER2023_compressed.pdf) (Page 2)
+
+**Key Details**
+
+**Primary Goals and National Objectives**
+- The undergraduate medical education program aims to produce an Indian Medical Graduate who can function as a physician of first contact, capable of performing duties of primary care physician with requisite skills for promotive, preventive, rehabilitative, palliative care, and referral services.
+- The training program emphasizes holistic development encompassing academic growth (knowledge and skills required to become an effective healthcare professional), personal growth (physical, mental, social, and spiritual awareness of personal strengths and weaknesses, building character and morals essential in medical practice), and commitment to society and national goals (understanding social determinants of disease and physician's role in promoting societal change for the greater good).
+- The institutions imparting medical education must continually work to synchronize institutional goals with national goals to produce trained manpower with high knowledge, appropriate skills, and impeccable ethical standards required to respond to national health care priorities and acute national needs.
+
+**Key Curriculum Principles and Training Framework**
+- The curriculum follows a competency-based approach where learning experiences are aligned to ensure students achieve defined competencies at required levels, with teachers and curriculum planners ensuring alignment with the CBME Manual.
+- Training includes integration of basic sciences with clinical practice, early clinical exposure, continuous competency-based assessments (both formative and summative), emphasis on medical ethics and professional conduct, community health perspective, and development of communication skills and teamwork abilities.
+- The program requires completion of rotating medical internship as per Compulsory Rotating Medical Internship Regulations, 2021, with students not deemed to have completed graduation until internship is completed, and under no circumstances shall students be allowed more than four (04) attempts for first year (First Professional MBBS) or continue undergraduate medical course after nine (09) years from the date of admission.
+- Medical institutions are required to offer choice-based credit courses of limited duration in addition to the NMC curriculum and university-prescribed curriculum, with meaningful imparting of these courses given due weightage during accreditation and rating by the Medical Assessment and Rating Board (MARB) of NMC.
+
+**Sources:** [Competency Based Medical Education Curriculum (CBME) Guidelines, 2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(7), [Competency Based Medical Education Curriculum (CBME) Guidelines, 2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/organized_compressed.pdf) (Pages 82-378), [Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246254.pdf) (Pages 3-9), [Guidelines on Professional Responsibilities of Medical Students](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Guidelines%20on%20Professional%20Responsibilities%20of%20Medical%20Student.pdf) (Pages 4-9), [Guidelines on Professional Responsibilities of Medical Teachers](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Guidelines%20on%20Professional%20Responsibilities%20of%20Medical%20Teachers.pdf) (Page 6)"
+3.3,TC-Q18,"What procedures must medical colleges and competent authorities follow to submit lists of admitted students, and what are the consequences if students are found to have been admitted in excess of the sanctioned intake capacity?",GMER-23 published on 2nd June 2023,"**Overview**
+- As per the Graduate Medical Education Regulations, 2023 (GMER 2023) and Post Graduate Medical Education Regulations, 2023 (PGMER 2023), medical colleges must submit final lists of admitted students through a structured two-tier process: designated counselling authorities submit lists within one week of counselling completion, and individual institutions submit final admitted student lists within one week of the last joining date — both are published on the NMC website.
+- Medical colleges are required to upload complete student admission details through the NMC's online admission monitoring portal by specified deadlines (e.g., 15th January 2026 for MBBS AY 2025-26, with extensions granted when needed), following the ""Criteria for Identification of Students Admitted in Excess of Admission Capacity of Medical Colleges Regulations, 1997"" (originally issued by MCI, currently operative under NMC administration).
+- Students admitted in excess of sanctioned capacity or in contravention of regulations face discharge from the course; the medical institution faces severe financial penalties (₹1 crore per seat for UG first violation, ₹2 crore for second violation; ₹1 crore per seat for PG violations), double the number of excess seats are reduced for one or more years, and institutions may be barred from admissions in subsequent academic years.
+
+**Sources:** [Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246254.pdf) (Page 8), [Post Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMER%202023.pdf) (Page 32), [Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PublicNotice_merged_Onlineinfor_mbbs.pdf) (Page 4), [Extension of the date for Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Onlinefillinginformation_UG_MergedNotice.pdf) (Page 2), [Extension of date for online filling of information relating to admission made in Medical Colleges/Postgraduate Institutes through NEET PG-2024 for the Academic Year 2024-25](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC%20Notice%20PG%20dated%2030-03-2025.pdf) (Page 2)
+---
+
+**Key Details**
+
+**Submission Procedures and Requirements**
+
+**Two-Tier Submission Process:**
+- **Counselling Authority Submission:** The designated counselling authorities (who conduct common counselling) must submit the final list of students in the prescribed proforma to UGMEB (for undergraduate) or PGMEB (for postgraduate) within one week of the completion of common counselling. The Board then publishes this list on the NMC website.
+- **Institution Submission:** Each medical institution must also submit the final list of students admitted, in the prescribed proforma as detailed in the MSR, to UGMEB/PGMEB within one week of the last date of joining the course, as declared by the respective Board.
+- **Online Portal Requirement:** All medical colleges/institutions are required to submit requisite information through the NMC's online admission monitoring system accessible through the NMC website (http://www.nmc.org.in). This system was launched to ensure faithful adherence to admission norms and promote transparency and accountability in medical education.
+
+**Specific Deadlines and Data Requirements:**
+- **For MBBS (UG) Admissions AY 2025-26:** Medical colleges must submit student admission details latest by 15th January 2026, 12:00 midnight through the ""UG Admission Monitoring Module"" Students Entry System. Extensions have been granted in some years (e.g., extended to 31st January 2026 for AY 2025-26).
+- **For PG Admissions:** Similar deadlines apply with extensions granted when needed (e.g., extended to 07.04.2025 for NEET PG-2024 admissions, later updated with portal maintenance notice).
+- **Required Data Fields for UG Admissions:**
+  - Seat Entry: Category of College (Govt./Private/Other), Minority/Non-Minority status, Name of Counselling authority, Seat Matrix
+  - Student Details Entry: Course Name, Sanctioned intake capacity, Date of admission, Name of student with Registration No. and State Medical Council, Category (Gen/SC/ST/OBC/PH/EWS), Gender, NEET percentile score and ranks
+  - Private colleges must upload consensual agreement with Government
+- **Required Data Fields for PG Admissions:**
+  - Course Name, Sanctioned intake capacity, Date of admission, Name of student with Registration No. and State Medical Council, Category, Gender, NEET PG/SS exam details (Percentile Score, All India Rank, State Rank), Stipend details (whether paid, amount, reasons if not paid), Name of PG teacher under whom student is admitted
+
+**Sources:** [Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246254.pdf) (Page 8), [Post Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMER%202023.pdf) (Page 32), [Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PublicNotice_merged_Onlineinfor_mbbs.pdf) (Page 4), [Circular regarding Online filling of information relating to admission made in Medical College/Postgraduate Institute for postgraduate medical courses for the Academic Year 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(31)
+
+**Consequences for Excess Admissions and Non-Compliance**
+
+**Penalties for Admissions in Contravention of Regulations:**
+
+**For Undergraduate (MBBS) Admissions (GMER 2023, Regulation 16):**
+- **First Violation:** The medical institution shall be liable to be fined Rupees one crore OR fee for the entire course duration, whichever is higher, per seat
+- **Second Violation:** Rupees two crore OR double the amount of fees for the entire course duration, whichever is higher, per seat
+- **Subsequent Violations:** The medical institution shall be barred from granting admissions to any student from the next academic year
+- **Student Consequences:** Students admitted in contravention of the mandate shall be discharged from the medical college
+- **Seat Reduction:** Double the number of seats shall be reduced for one or more years
+
+**For Postgraduate Admissions (PGMER 2023, Regulation 4.5):**
+- **First Violation:** The medical institution shall be fined rupees one crore per seat for non-compliance
+- **Subsequent Violations:** The medical institution shall be barred from granting admissions to any student in the subject for minimum two academic years from the next academic year
+- **Student Consequences:** Students admitted in contravention of the mandate shall be discharged from the medical college
+- **Seat Reduction:** Double the number of seats shall be reduced for one or more years
+
+**Additional Consequences for Non-Submission of Data:**
+- **Failure to Submit Information:** Deemed as non-compliance with regulations and shall attract penalty. Remedial measures may be contemplated by the concerned Board after joint meetings, with action intimated within 3 weeks.
+- **Permission Denial:** Permission for admission in MBBS course for subsequent academic years shall not be granted to colleges/institutes that fail to submit Annual Declaration Form or admission details within prescribed time.
+- **Serious View by NMC:** Non-compliance with submission deadlines is viewed seriously by the Competent Authority, with colleges facing potential regulatory action including monetary penalties up to ₹1 crore per non-compliance as per MARB Regulations 2023.
+- **Verification and Cancellation:** Even students whose names appear in the final uploaded list may have admissions cancelled at a later stage once verification of the admission process is completed by NMC after receiving details from DGHS and all State Counselling Authorities.
+
+**Regulatory Framework:**
+The submission requirements and penalties are governed by the ""Criteria for Identification of Students Admitted in Excess of Admission Capacity of Medical Colleges Regulations, 1997"" (originally issued by MCI, currently operative under NMC administration), along with various directions of the Hon'ble Supreme Court of India regarding admission processes and transparency.
+
+**Sources:** [Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246254.pdf) (Page 8), [Post Graduate Medical Education Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMER%202023.pdf) (Page 32), [Frequently Asked Questions for Maintenance of Standards of Medical Education Regulations, 2023 (MSMER-2023)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/FAQ%20on%20MSMER%2C%202023.pdf) (Page 3), [Public Notice regarding Details of students admitted for MBBS course in India for the Academic Year 2023-24 - validity thereof](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(89), [Extension of the date for Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Onlinefillinginformation_UG_MergedNotice.pdf) (Page 2), [Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/246253.pdf) (Page 13)"
+3.3,TC-Q19,"What procedures and requirements are laid down for the election of members to the Medical Council of India, including eligibility to vote, nomination process, and conduct of polling?","The Medical council of India is now superceeded by NMC via NMC act, so this question is not relevant.",I don't have information about the procedures and requirements for the election of members to the Medical Council of India in the available documents.
+3.3,TC-Q20,"What are the main purposes, and how does it regulate the conferment of medical degrees and the use of medical titles in India?","The Indian Medical Degrees Act, 1916 was repealed by the Repealing and Amending Act,2016, so this question is not relevant","**Overview**
+- As per the National Medical Commission Act, 2019 and related NMC regulations, the NMC serves as India's apex regulatory body for medical education and practice, established to improve access to quality medical education, ensure availability of adequate medical professionals, promote equitable healthcare, encourage research, objectively assess medical institutions, maintain the National Medical Register, and enforce high ethical standards across all aspects of medical services.
+- The NMC regulates the conferment of medical degrees through its statutory framework: only universities established under Central/Provincial/State Acts, institutions deemed universities under UGC Act Section 3, or statutory bodies empowered by Parliament (such as NBEMS, included in the NMC Act 2019 Schedule) have the authority to confer or grant medical degrees — non-government examination bodies have no such authority.
+- The use of medical titles and qualifications is regulated through the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 (adopted by NMC via Abeyance Notification dated 23 August 2023 — currently operative law), which mandates that physicians display only NMC-recognized medical degrees, diplomas, certificates, memberships, or honours as suffixes to their names, along with their registration numbers on all prescriptions, certificates, and receipts.
+
+**Sources:** [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 1-2), [Extension for Inviting Proposals for DMMP-I 2.0](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/66%20Letter%20dated%2013-04-2023%20for%20EOI%20DMMP-I%202-0.pdf) (Page 4-5), [Public Notice on Discontinuation of CPS Mumbai courses](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/23%20PGMEB%20public%20notice%20dtd%2016-08-2024.pdf) (Page 2), [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 4)
+---
+
+**Key Details**
+
+**Primary Purposes and Functions of NMC**
+- The National Medical Commission aims to: improve access to quality and affordable medical education; ensure availability of adequate and high-quality medical professionals in all parts of the country; promote equitable and universal healthcare that encourages community health perspective and makes medical services accessible to all citizens; encourage medical professionals to adopt latest medical research and contribute to research; objectively assess medical institutions periodically in a transparent manner; maintain a medical register for India; and enforce high ethical standards in all aspects of medical services.
+- The NMC consists of four Autonomous Boards: Under-Graduate Medical Education Board (UGMEB), Post-Graduate Medical Education Board (PGMEB), Medical Assessment and Rating Board (MARB), and Ethics and Medical Registration Board (EMRB), which collectively grant recognition of medical qualifications, provide accreditation to medical institutions, grant registration to medical practitioners, monitor medical practice, and assess medical infrastructure in India.
+
+**Regulation of Medical Degree Conferment and Title Usage**
+- **Authority to confer degrees:** As per Section 22 of the UGC Act, 1956, the right of conferring or granting degrees can only be exercised by: (i) a University established or incorporated by or under a Central Act, Provincial Act, or State Act; (ii) an institution deemed to be a University under Section 3; or (iii) an institution specially empowered by an Act of Parliament to confer or grant degrees. Thus, degrees can only be issued by a University or any statutory body empowered by an Act of Parliament. Non-government examination bodies (such as CPS Mumbai) have no authority to permit or recognize any course, conduct examinations, or award degrees.
+- **Display of qualifications and registration numbers:** Every registered medical practitioner shall display the registration number accorded by the State Medical Council/Medical Council of India/NMC in their clinic and on all prescriptions, certificates, and money receipts given to patients. Physicians shall display as suffix to their names only recognized medical degrees or such certificates/diplomas and memberships/honours which confer professional knowledge or recognize exemplary qualifications/achievements. RMPs qualified abroad and seeking registration after clearing FMGE/NEXT must use NMC-approved equivalent medical prefixes and suffixes to provide clarity to patients and the public. RMPs shall not claim to be clinical specialists unless they have NMC-recognized training and qualification in that specific branch of modern medicine.
+- **Professional conduct enforcement:** Every RMP shall practice the system of medicine in which they have been trained and certified (modern medicine or allopathic medicine) and shall not associate professionally with any unqualified person to perform any treatment, procedure, or operation. RMPs shall not employ in connection with their professional practice any healthcare professional who is neither registered nor trained under the relevant Medical Acts in force related to the practice of modern medicine. Any violation of these regulations or other applicable Acts related to medical practice constitutes professional misconduct, which may result in suspension of license to practice from 3 months to permanently, particularly in cases of cognizable offences involving moral turpitude.
+
+**Sources:** [Extension for Inviting Proposals for DMMP-I 2.0](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/66%20Letter%20dated%2013-04-2023%20for%20EOI%20DMMP-I%202-0.pdf) (Page 4-5), [Expression of Interest (EOI) for Law Firm Empanelment](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/EoI%20Legal%20for%20website.pdf) (Page 1), [Public Notice on Discontinuation of CPS Mumbai courses](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/23%20PGMEB%20public%20notice%20dtd%2016-08-2024.pdf) (Page 2), [Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Ethics-Regulations-2002.pdf) (Page 4), [NMC RMP (Professional Conduct) Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_RMP_Conduct_Regulations_2023.pdf) (Page 70), [Alert against fake letter](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(1)"
+3.3,TC-Q21,What are the staff requirements for Establishment of New Medical Institutions or Starting of New Medical Courses.,As per UG-MSR 2023 (Page 41)(18-8-2023.pdf) and page 2 of Amendment Notification_02-07-2025.pdf,"**Overview**
+- As per the Amendment Notification dated 02-07-2025 (which substitutes Clause 4 of UG-MSR 2023), the UG-MSR 2023 guidelines, and the Medical Institutions (Qualifications of Faculty) Regulations 2025, staff requirements for establishing new medical institutions or starting new medical courses are governed by Schedule II of UG-MSR 2023, which prescribes intake-scaled faculty and staff requirements for all 22 clinical and non-clinical departments.
+- The Amendment Notification 02-07-2025 modifies the non-medical teacher provision: up to **30%** of teaching positions in **Anatomy, Physiology, Biochemistry, Microbiology, and Pharmacology** may be filled by non-medical teachers holding qualifications as per the Medical Institutions (Qualifications of Faculty) Regulations 2025.
+- For postgraduate courses, PGMSR-2024 (issued 23 August 2024, superseding PGMSR-2023) specifies that institutions conducting both UG and PG teaching must satisfy UG-MSR requirements for existing MBBS seats plus additional PG complement requirements as per PGMSR-2024.
+
+**Sources:** [UG-MSR 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/notice.pdf) (Page 1), [PGMSR-2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/19-1%20PGMSR_merged.pdf) (Page 3), [Medical Institutions (Qualifications of Faculty) Regulations 2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/264399.pdf) (Page 22)
+---
+
+**Key Details**
+
+**1. Undergraduate Medical Education — Staff Requirements (UG-MSR 2023 as amended by Amendment Notification 02-07-2025)**
+- **Schedule II of UG-MSR 2023** prescribes the complete faculty and staff requirements for all 22 departments (clinical and non-clinical) based on the annual MBBS intake capacity (100 or 150 seats). The schedule specifies the number of Professors, Associate Professors, Assistant Professors, Senior Residents, Junior Residents, and supporting staff for each department.
+- **Non-Medical Teachers (Clause 4 as substituted by Amendment Notification 02-07-2025):**
+  - Up to **30%** of the teaching positions in the departments of **Anatomy, Physiology, Biochemistry, Microbiology, and Pharmacology** may be filled by non-medical teachers.
+  - These non-medical teachers must hold qualifications as specified in the **Medical Institutions (Qualifications of Faculty) Regulations, 2025**.
+  - The original UG-MSR 2023 Clause 4 (which allowed 15% non-medical teachers in Anatomy, Physiology, and Biochemistry only) is superseded by this amendment.
+- **Faculty Qualifications:**
+  - ""Faculty"" includes:
+    - **(i) Medical faculty:** Professor, Associate Professor, or Assistant Professor with MBBS degree and higher qualifications as specified in Tables A, B, C, and D of the Schedule to the Medical Institutions (Qualifications of Faculty) Regulations 2025.
+    - **(ii) Non-medical faculty:** Professor, Associate Professor, or Assistant Professor with Master of Science and Doctor of Philosophy qualifications as specified in Regulation 11 of the Medical Institutions (Qualifications of Faculty) Regulations 2025.
+    - **(iii) Dental faculty:** Professor, Associate Professor, or Assistant Professor with Bachelor of Dental Surgery and higher qualifications as specified in Regulation 20 of the Medical Institutions (Qualifications of Faculty) Regulations 2025.
+- **Key Reforms (Press Release on Medical Institutions (Qualifications of Faculty) Regulations 2025):**
+  - **Enabling Faculty from Government Hospitals:** Non-teaching government hospitals with 220+ beds can now be designated as teaching institutions. Existing specialists with 10 years of experience can be appointed as Associate Professors, and those with 2 years can be appointed as Assistant Professors — without the mandatory Senior Residency — provided they complete the Basic Course in Biomedical Research (BCBR) within two years.
+  - **Expanded Recognition of Experience:**
+    - Senior Consultants with three years of teaching experience in NBEMS-recognized government medical institutions are eligible for the post of Professor.
+    - Diploma holders working as Specialist or Medical Officer in the respective departments of a Government medical institution or Government medical institution running National Board of Examination and Medical Science recognized teaching programme having cumulative experience of six years, shall be eligible for the post of Assistant Professor.
+  - **Counting of Teaching Experience:** A cumulative period of up to five years served by a faculty member in the NMC or a University or State Medical Council or medical education department or medical research related Government organization, shall be deemed as teaching experience.
+  - **Facilitating Simultaneous UG and PG Courses:** New government medical colleges are now permitted to start UG and PG courses simultaneously, expediting the production of healthcare professionals and teaching faculty.
+
+**Sources:** [UG-MSR 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/18-8-2023.pdf) (Page 31), [Medical Institutions (Qualifications of Faculty) Regulations 2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/264399.pdf) (Page 22), [Press Release on Medical Institutions (Qualifications of Faculty) Regulations 2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Press%20note%20on%20Medical%20Institution%20(Qualifications%20of%20Faculty)
+---
+
+**2. Postgraduate Medical Education — Staff Requirements (PGMSR-2024)**
+- **Dual UG-PG Institutions:**
+  - An institution conducting both undergraduate and postgraduate teaching shall satisfy the minimum requirement for undergraduate training as prescribed by UGMEB in the **UG-MSR 2023 document** for the existing number of MBBS seats.
+  - Additionally, the institution shall fulfill **additional requirements for postgraduate training** as specified in **PGMSR-2024**.
+  - These requirements apply to all postgraduate medical institutes, including standalone postgraduate institutes. Specific additional requirements for standalone postgraduate institutes are given at para 6 of PGMSR-2024.
+- **Rationalization of Postgraduate Minimum Standards (Press Release on Medical Institutions (Qualifications of Faculty) Regulations 2025):**
+  - PG courses can now be started with **two faculty members and two seats**, relaxing the earlier requirement of three faculty and a senior resident.
+  - Bed requirements per unit have also been rationalized for several specialties.
+- **Faculty Registration and Physical Presence (Public Notices for AY 2026-27):**
+  - For starting new postgraduate medical courses in an established medical institution: The medical college/institution must have mandatorily maintained the faculty/staff and infrastructure required for the existing UG seats from the start of the academic year to the date of inspection. Additionally, faculty/staff as per PG complement in PGMSR-2024 shall be maintained and physically present in the institution **within 15 days from the last date of application**, and such faculty shall be registered in AEBAS and physically present in the institution on the day of assessment.
+  - For establishing a new standalone postgraduate medical institution: The institute should have the faculty/staff and infrastructure as per PGMSR-2024 for the requested number of PG seats. The faculty shall be registered in AEBAS and physically present in the institution **within 15 days from the last date of application** and on the day of assessment.
+- **Hospital Building and Statutory Approvals:**
+  - The hospital building shall conform to the existing national building norms and various local statutory regulations for hospitals, taking into consideration the requirements of the hospital as a service provider including administration, registration, records storage, out-patient and inpatient areas, operating theaters, Central Sterile Services Department (CSSD), Intensive Care Unit (ICU), Radiology and laboratory services, emergency areas, etc.
+  - Mandatory regulatory/licensing approvals and all statutory requirement/clearances should have been obtained from the appropriate administrative authorities/State Government/Central Government/Pollution Control Board/Municipal Corporations/Councils etc.
+
+**Sources:** [PGMSR-2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/19-1%20PGMSR_merged.pdf) (Page 3), [Public Notice for PG Courses AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMARBPublicNotice_merged.pdf) (Pages 3-11), [Press Release on Medical Institutions (Qualifications of Faculty) Regulations 2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Press%20note%20on%20Medical%20Institution%20(Qualifications%20of%20Faculty)"
+3.3,TC-Q22,AEBAS references in MSR 2023,"Under the National Medical Commission's (NMC) UG-MSR 2023, all medical colleges must implement the Aadhaar Enabled Biometric Attendance System (AEBAS) linked to the NMC Command and Control Centre. This system mandates at least 75% attendance for faculty, residents, and staff, crucial for renewals, seat increases, and recognition. [1, 3, 8]
+Key AEBAS Requirements in MSR 2023:
+
+* Mandatory Implementation: All medical colleges must install AEBAS, including face recognition, with data linked directly to the NMC.
+* Daily Attendance Tracking: Daily attendance for faculty, residents, and supporting staff must be displayed on the college website and transmitted to the NMC.
+* Attendance Requirement: A minimum of 75% attendance of total working days (excluding vacations) is mandatory for faculty and residents.
+* Impact on Approvals: Failure to maintain mandatory AEBAS attendance can result in rejection of applications for increased seats or recognition.
+* Verification Requirement: Only staff physically present and registered on AEBAS before 10 AM (or as per guidelines) are counted during inspections. [1, 3, 8] 
+
+Note: AEBAS data for faculty is essential for the approval process for new, increasing seat capacity, and continuing recognition of undergraduate and postgraduate medical courses. [1, 3, 8] 
+
+[1] [https://www.nmc.org.in](https://www.nmc.org.in/MCIRest/open/getDocument?path=/Documents/Public/Portal/LatestNews/document%20%2876%29.pdf)
+[3] [https://www.nmc.org.in](https://www.nmc.org.in/MCIRest/open/getDocument?path=/Documents/Public/Portal/LatestNews/FAQ%20for%20MSR.pdf)
+[8] [https://www.nmc.org.in](https://www.nmc.org.in/MCIRest/open/getDocument?path=/Documents/Public/Portal/LatestNews/MARB_PublicNotice_OnlineApplications.pdf)","**Overview**
+- As per UG-MSR 2023 and related NMC implementation guidelines, AEBAS (Aadhaar Enabled Biometric Attendance System) is mandated for all medical colleges to ensure transparent faculty attendance monitoring, with systems linked to NMC's Command and Control Centre and daily attendance dashboards publicly displayed on college websites.
+- Medical institutions must maintain at least 75% attendance for all faculty and resident doctors on total working days (excluding vacations), with AEBAS data made available to NMC in real-time.
+- For applications regarding establishment of new medical colleges or increase in seats, all required faculty must be registered in AEBAS and physically present in the institution within 15 days from the last date of application submission, and only faculty registered in AEBAS and physically present before 10 AM on inspection day will be considered for assessment.
+
+**Sources:** [UG-MSR 2023 FAQ](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/FAQ%20for%20MSR.pdf) (Page 1), [Public Notice - AEBAS Attendance Details](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(76), [MARB Public Notice - Online Applications AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 9)
+
+**Key Details**
+
+**AEBAS Implementation Requirements under UG-MSR 2023**
+- All medical colleges/institutions must install AEBAS to be linked to NMC's Command and Control Centre, with daily AEBAS data of required staff (faculty, residents, and supporting staff) made available to NMC and displayed on the medical college website as a daily attendance dashboard, preferably with face-linked recognition.
+- Mandatory minimum attendance requirement: at least 75% of total working days (excluding vacations) for all faculty and resident doctors.
+- Medical institutions must declare gazetted holidays, local administrative holidays, and other leaves in the AEBAS module in advance prior to the beginning of the calendar year/semester — retrospective inclusion of holidays is not permitted to maintain data consistency.
+- Faculty, demonstrators, tutors, and senior residents on leave or official duty must input such details into AEBAS using the 'add leave' and 'add tour' modules respectively.
+
+**Sources:** [Public Notice - AEBAS Attendance Details](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20(76), [Public Notice - Advance Declaration of Holidays on AEBAS](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20for%20Advance%20declaration%20of%20holidays%20on%20AEBAS%20.pdf) (Page 1)
+
+**AEBAS Requirements for New Medical Colleges and Seat Increase Applications**
+- For applications for establishment of new MBBS colleges: all faculty as per MSR must be registered in AEBAS and physically present in the institution within 15 days from the last date of submission of applications.
+- For applications for increase in intake of seats: the college must have mandatorily maintained faculties and staff as per MSR for existing seats for previous academic years, and additional faculties required for the requested increase must be registered in AEBAS and physically present within 15 days from the last date of application.
+- On the day of inspection, only faculty and staff registered in AEBAS and physically present before 10 AM will be considered for assessment.
+- Failure to maintain required faculty positions as mandated will result in the application not being considered, and the institution will be liable for penalties to be decided by MARB.
+- The regulatory framework does not contemplate a ""work-in-progress"" status at the time of application — it obligates readiness and demonstrable compliance from the outset.
+
+**Sources:** [MARB Public Notice - Online Applications AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 9), [Public Notice - Application Process AY 2024-25](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Final%20-%20Public%20Notice%20for%20Application%20Process%20for%20New%20_%20Increase%20UG%20AY%202024-25,%202nd%20April%202024.pdf) (Page 2)
+
+**AEBAS Requirements for Post-Graduate Medical Education**
+- An institution conducting both undergraduate and postgraduate teaching must satisfy minimum requirements for undergraduate training as prescribed by UGMEB in UG-MSR 2023 for the existing number of MBBS seats and fulfill additional requirements for post-graduate complement as per PGMSR 2024.
+- For starting new post-graduate medical courses in an established medical institution: the medical college/institution must have mandatorily maintained faculty/staff and infrastructure required for existing UG seats from the start of academic year to the date of inspection, and additionally faculty/staff as per PG complement in PGMSR 2024 must be registered in AEBAS and physically present within 15 days from the last date of application.
+- For establishing a new standalone post-graduate medical institution: the institute must have faculty/staff and infrastructure as per PGMSR-2024 for the requested number of PG seats, with faculty registered in AEBAS and physically present within 15 days from the last date of application and on the day of assessment.
+- On the day of inspection, only faculty and staff registered in AEBAS and physically present before 10 AM will be considered for assessment.
+
+**Sources:** [Public Notice - PG Courses AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMARBPublicNotice_merged.pdf) (Pages 3-11), [Public Notice - Extension for PG Applications AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public_Notice_26.03.2026-1.pdf) (Page 9)
+
+**AEBAS Technology and Administrative Provisions**
+- AEBAS implementation was mandated through multiple notifications: NMC directive dated 30 January 2023 for all medical colleges to implement NIC Aadhaar Enabled Biometric Attendance System, followed by gazette notification dated 2 June 2023 introducing Aadhaar-based attendance, and notification dated 16 August 2023 making Aadhaar-enabled biometric attendance mandatory.
+- MARB issued a public notice on 16 November 2023 regarding attendance by way of face identification through AEBAS, with NMC's annual report 2022-2023 noting that AEBAS is mandatory due to shortcomings of finger-based biometric systems.
+- Medical colleges must follow the activation process for Face Enabled AEBAS machines by sending a request to it.nmc@nmc.org.in with organization details, AEBAS URL, nodal officer details, device serial number, device location, total number of biometric machines, and face machine activation code.
+- Transfer of AEBAS IDs: medical colleges/institutions must transfer AEBAS IDs promptly in cases of transfer/appointment of employees from one medical college to another — failure to transfer AEBAS IDs in a timely manner may result in strict action including de-recognition and denial of increase in UG/PG seats.
+
+**Sources:** [Secretary Letter with Judgement](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/SecretaryLetter_withJudgement.pdf) (Page 14), [Implementation of Face Enabled AEBAS](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Aebas%20New%20Notice.pdf) (Page 1), [Transfer of AEBAS Attendance ID](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/58%20Letter%20dtd%2006-03-2023.pdf) (Page 1), [Implementation of AEBAS, HMIS and CCTV](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/AEBAS%20latest%20Notice.pdf) (Page 1)"
+3.3,TC-Q23,Who is the Current Secretary of the National Medical Commission (NMC)?,"Dr. Raghav Langer, IAS, a 2009-batch Jammu and Kashmir cadre officer, is the current Secretary of the National Medical Commission (NMC), appointed to the post in March 2025. He serves as the administrative head, with his tenure officially extended until at least October 2026","**Overview**
+- As per the List of Members of the National Medical Commission (the most current authoritative source for NMC leadership positions), **Dr. Raghav Langer** is the Secretary of the National Medical Commission.
+- Dr. Raghav Langer's signature appears on multiple official NMC documents dated in 2025 and 2026, confirming his current role as Secretary.
+- The Secretary of NMC is a key administrative position responsible for official communications, coordination with medical colleges, and implementation of NMC policies and regulations.
+
+**Sources:** [List of Members of the National Medical Commission](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/nmc_members.pdf) (Page 0), [Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PublicNotice_merged_Onlineinfor_mbbs.pdf) (Page 1)
+
+**Key Details**
+
+**Role and Responsibilities of the Secretary, NMC:**
+- The Secretary serves as the chief administrative officer of the National Medical Commission and is responsible for issuing official communications, public notices, and circulars to medical colleges and institutions across India.
+- The Secretary coordinates with State Medical Councils, Directorates of Medical Education, and various Boards under NMC (UGMEB, PGMEB, MARB, EMRB) for implementation of regulations and policies.
+- Under the National Medical Commission (Appointment of Officers and Staff) Recruitment Rules, 2021, the Secretary is designated as a Member Secretary in various selection committees for recruitment of officers and staff.
+- The Secretary is responsible for processing fees and administrative matters related to registration, licensing, and temporary permissions for medical practitioners.
+
+**Official Documents Signed by Dr. Raghav Langer as Secretary:**
+- Public Notice dated 05-01-2026 regarding online filling of information for MBBS admissions for Academic Year 2025-26, directing all medical colleges to submit student admission details through the NMC portal.
+- Multiple official communications to State Medical Councils, medical colleges, and government departments on matters including internship guidelines for Foreign Medical Graduates, implementation of AEBAS (Aadhaar Enabled Biometric Attendance System), and regulatory compliance.
+- Coordination letters and circulars issued to Presidents and Members of NMC Boards (UGMEB, PGMEB, MARB, EMRB) for policy implementation and administrative matters.
+
+**Sources:** [List of Members of the National Medical Commission](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/nmc_members.pdf) (Page 0), [Online filling of information relating to admissions made in Medical Colleges for 1st year MBBS course for the Academic Year 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PublicNotice_merged_Onlineinfor_mbbs.pdf) (Page 1), [National Medical Commission (Appointment of Officers and Staff) Recruitment Rules, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/20211201131939.pdf) (Page 15), [Clarification regarding conduct of internship for FMGs](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(3)"
+3.3,TC-Q24,What is the current application fee for the inclusion of an additional medical qualification?,"Expected source:
+1. page 5 of https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PublicNotice_inclusionofPGqualification_20-12-24withSecycovering1_1_25.pdf
+2. page 6 of Regonition regulation.pdf","**Overview**
+
+I don't have information about the current application fee for the inclusion of an additional medical qualification in the available NMC documents."
+3.3,TC-Q25,what is the requirement to establish a 100 seat MBBS college,,"**Overview**
+- As per the UG-MSR 2023 (notified 16 August 2023, as amended by Amendment Notification dated 02 July 2025) and the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses & Assessment and Rating Regulation 2023, establishing a medical college with 100 MBBS seats requires prior permission from the Medical Assessment and Rating Board (MARB), the statutory body under NMC responsible for assessing and rating medical institutions.
+- Eligible applicants include Central/State Governments, universities, registered societies, trusts, and Section 8 companies — the institution must own and manage a 420-bedded hospital that has been operational, along with at least 20 acres of contiguous land (relaxable in urban areas with population >25 lakhs, hilly areas, and notified tribal areas under specified conditions).
+- The process involves obtaining an Essentiality Certificate from the State Government, meeting all infrastructure/faculty/clinical material requirements per UG-MSR 2023, securing statutory approvals (land use certificate, building plan approval, completion certificate), and submitting an online application during the designated window — MARB evaluates applications within six months under NMC Act 2019 Section 29.
+
+**Sources:** [MARB Guidelines AY 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Page 5), [UG-MSR 2023 Guidelines](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/18-8-2023.pdf) (Pages 4-56), [Modified Essentiality Certificate Format](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Image_002.pdf) (Pages 2-4)
+
+**Key Details**
+
+**Eligibility and Hospital Requirements**
+- **Eligible Applicants:** Central Government, State Government, University established by an Act of Central or State Legislature, Society registered under the Societies Registration Act 1860, Trust registered under the Indian Trusts Act 1882, or a company registered under Section 8 of the Companies Act 2013.
+- **Hospital Requirement:** The applicant must own and manage a 420-bedded hospital that has been operational. The hospital building must conform to existing national building norms and local statutory regulations, with mandatory regulatory/licensing approvals from appropriate administrative authorities, State/Central Government, Pollution Control Board, and Municipal Corporations/Councils.
+- **Land Requirement:** The medical college must be housed in a unitary campus of not less than 20 acres of contiguous land. This may be relaxed in urban areas (population >25 lakhs), hilly areas, and notified tribal areas where land may be in not more than two pieces with distance between pieces not exceeding 10 km — the hospital, college building (including library), and hostels for students, interns, PGs/Residents, and nurses must be in one piece of land not less than 10 acres.
+- **Clinical Material:** Adequate clinical material as per NMC norms must be available and verified by the State Government.
+
+**Mandatory Departments and Faculty**
+- **Departments:** Every medical college approved for 100 MBBS seats must have the following 22 departments:
+  i. Anatomy
+  ii. Physiology
+  iii. Biochemistry
+  iv. Pathology
+  v. Microbiology
+  vi. Pharmacology
+  vii. Forensic Medicine and Toxicology
+  viii. Community Medicine
+  ix. General Medicine
+  x. Pediatrics
+  xi. Psychiatry
+  xii. Dermatology
+  xiii. General Surgery
+  xiv. Orthopaedics
+  xv. Radio-Diagnosis
+  xvi. Oto-Rhinolaryngology
+  xvii. Ophthalmology
+  xviii. Obstetrics and Gynaecology
+  xix. Anaesthesiology
+  xx. Respiratory Medicine/Pulmonary Medicine/Tuberculosis and Chest Diseases
+  xxi. Emergency Medicine
+  xxii. Dentistry
+- **Faculty Requirements:** As per Schedule II of UG-MSR 2023 (as amended by Amendment Notification dated 02 July 2025), the college must maintain intake-scaled faculty requirements for 100 MBBS seats. The Amendment Notification dated 02 July 2025 substituted Clause 4 of UG-MSR 2023 regarding non-medical teachers: up to 30% (increased from 15%) of teaching faculty in the departments of Anatomy, Physiology, Biochemistry, Microbiology, and Pharmacology (expanded from only Anatomy/Physiology/Biochemistry) may be non-medical teachers holding Master of Science with Doctor of Philosophy qualifications as specified in the Medical Institutions (Qualifications of Faculty) Regulations 2025.
+
+**Application Process and Statutory Approvals**
+- **Essentiality Certificate:** The State/UT Government must issue an Essentiality Certificate (valid for maximum 3 years) certifying: (a) the applicant owns and manages a 420-bedded hospital; (b) establishment is desirable in public interest; (c) establishment is feasible; (d) adequate clinical material is available; (e) the applicant owns and possesses the required land with non-agricultural use permission; (f) building plan approval has been obtained from the competent authority; (g) Completion Certificate/Building Use Certificate has been granted.
+- **Online Application:** Applications must be submitted online through the NMC portal during the designated application window (e.g., for AY 2025-26, the portal was open from 5 December 2024 to 4 January 2025; for AY 2026-27, from 29 December 2025 to 28 January 2026, extended to 3 February 2026). The application must include all required documents in PDF format, including the Essentiality Certificate, land ownership documents, building approvals, hospital licensing, faculty details registered in AEBAS (Aadhaar Enabled Biometric Attendance System), and infrastructure details.
+- **Assessment Timeline:** MARB evaluates applications under Section 29 of the NMC Act 2019, which mandates that the Board shall grant or refuse permission within six months from the date of receipt of the application. Assessment is conducted by MARB-appointed assessors who verify compliance with UG-MSR 2023 requirements through physical inspection.
+- **Letter of Permission (LOP):** Upon approval, MARB issues a Letter of Permission for establishment of the new medical college with 100 MBBS seats. After AY 2023-24, LOPs for new medical colleges are issued only for annual intake capacity of 50/100/150 seats. The college must then obtain annual renewal of permission by submitting Annual Self-Declaration and maintaining compliance with all UG-MSR 2023 requirements.
+
+**Sources:** [UG-MSR 2023 Guidelines](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/18-8-2023.pdf) (Pages 4-56), [Medical Institutions (Qualifications of Faculty) Regulations 2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/264399.pdf) (Page 22), [Modified Essentiality Certificate Format](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Image_002.pdf) (Pages 2-4), [MARB Guidelines AY 2024-2025](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB%20Guidelines%20AY%202024-2025-1.pdf) (Page 5), [Public Notice for AY 2026-27 Applications](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MARB_PublicNotice_OnlineApplications.pdf) (Page 2), [Extension Notice for AY 2026-27](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Merged%20Extension%20UG%20Apply.pdf) (Page 1)"
+3.3,TC-Q26,How do I get eligibility certificate,"Answer is too long. The first line plus the steps to obtain EC should be mentioned. If prompted then further details to be shared. Also, the para ""Must possess a primary medical qualification confirmed by the Indian Embassy as recognized for medical practitioner enrolment in the country where the institution is located"" does not seem to be an appropriate response for this question.","**Overview**
+- As per the Registration of Medical Practitioners and Licence to Practice Medicine Regulations, 2023 and related NMC public notices, the Eligibility Certificate (EC) is required for Indian/OCI citizens who completed their primary medical qualification from a foreign medical institution to appear in the Foreign Medical Graduate Examination (FMGE) Screening Test.
+- The online portal for EC applications opens periodically — candidates must apply through the NMC web portal with required documents including proof of qualifying NEET-UG, primary medical qualification documents, and processing fees.
+- Applications should be filled by candidates themselves with active mobile numbers for deficiency alerts, and all entries must match original documents exactly to avoid delays or rejection.
+
+> ℹ️ Note: The requirement of obtaining an Eligibility Certificate BEFORE proceeding abroad was dispensed with effective 5 June 2019 — qualifying NEET-UG is now deemed to be the Eligibility Certificate for admission purposes. However, the EC from NMC is still required to appear in the FMGE Screening Test after completing the foreign medical degree.
+
+**Sources:** [Registration of Medical Practitioners and Licence to Practice Medicine Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/DOC-20230514-WA0038_230514_120545.pdf) (Page 12), [Public Notice for Online Application for Eligibility Certificate for FMGE Screening Test 2026](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/EC%20public%20notice.pdf) (Page 2), [Public Notice regarding Pending with Initiator dated 07.01.2024](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20regarding%20Pending%20with%20Initiator%20dated%2007.01.2024.pdf) (Page 1)
+
+**Key Details**
+
+**Application Process and Requirements**
+- The online portal for EC applications opens periodically as announced by NMC (most recent notice: portal opened 2nd March 2026 at 10:00 AM) — candidates must regularly visit the NMC website for portal opening notifications.
+- Applications should preferably be filled by the candidate himself/herself and should avoid using proxies for making applications.
+- Candidates must keep all documents handy before filling the application and verify entries against original documents to ensure accuracy.
+- Active mobile numbers must be provided so that alerts and deficiency notifications can reach candidates directly for rectification.
+- Once a deficiency is conveyed, only that specific deficiency should be rectified as expeditiously as possible to avoid last-minute rush.
+- Candidates must scrupulously check all entries and ensure conformity with details in original documents to ensure quick processing and approval of applications if otherwise eligible.
+
+**Required Documents and Eligibility**
+- Documents/certificate of qualifying primary medical course from the foreign medical institution.
+- Certificate confirming enrollment in the candidate's country as a medical practitioner in accordance with the law regulating registration of medical practitioners in that country.
+- Proof of qualifying NEET-UG examination (mandatory for Indian/OCI citizens intending to obtain primary medical qualification from any medical institution outside India on or after May 2018 — the NEET-UG result is deemed to be treated as the Eligibility Certificate for admission purposes).
+- The primary medical qualification must be confirmed by the Indian Embassy concerned to be a recognized qualification for enrollment as medical practitioner in the country in which the institution awarding the qualification is situated.
+- Processing fee as prescribed by the Ethics and Medical Registration Board (EMRB), NMC from time to time, in favour of the Secretary, NMC.
+
+**Sources:** [Registration of Medical Practitioners and Licence to Practice Medicine Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/DOC-20230514-WA0038_230514_120545.pdf) (Page 12), [Advisory on Online Application for the Eligibility Certificate for FMGE Screening Test](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Advisory%20final.pdf) (Page 1), [Public Notice for Online Application for Eligibility Certificate for FMGE Screening Test 2026](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/EC%20public%20notice.pdf) (Page 2), [FAQs - Foreign Medical Graduates covered by Screening Test Regulations, 2002](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/20220222165714.pdf) (Page 2)"
+3.3,TC-Q27,What clearances are required to start MBBS college,Too long,"**Overview**
+- As per the Minimum Standard of Requirements for Post-Graduate Courses-2024 (PGMSR-2024) and the Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses and Assessment and Rating Regulations, 2023, establishing an MBBS college requires mandatory regulatory/licensing approvals and statutory clearances from multiple administrative authorities.
+- The hospital building must conform to existing national building norms and various local statutory regulations for hospitals, considering requirements as a service provider including administration, registration, records storage, out-patient and in-patient areas, operating theaters, Central Sterile Services Department (CSSD), Intensive Care Unit (ICU), Radiology and laboratory services, and emergency areas.
+- Mandatory clearances include approvals from appropriate administrative authorities/State Government/Central Government/Pollution Control Board/Municipal Corporations/Councils, along with Essentiality Certificate from the State Government and Consent of Affiliation from the university.
+
+**Sources:** [Minimum Standard of Requirements for Post-Graduate Courses-2024 (PGMSR-2024)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/19-1%20PGMSR_merged.pdf) (Page 3), [Minimum Standard of Requirements for Post-Graduate Courses-2023 (PGMSR-2023)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMSR-2023%20FOR%20WEBSITE%20WITH%20E-SIGN.pdf) (Page 2), [Frequently Asked Questions for Guidelines for Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses, and Assessment and Rating Regulations for Undergraduate Medical Education, 2023 (UG-MSR 2023)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/FAQ%20for%20MSR.pdf) (Page 2)
+
+**Key Details**
+
+**Statutory and Regulatory Clearances Required:**
+- **State Government Clearances:** Essentiality Certificate from the State Government/UT verifying the ratio of 100 MBBS seats for 10 lakh population in the state/UT, as required under UG-MSR 2023.
+- **University Affiliation:** Valid Consent of Affiliation from the university at the time of application submission to MARB.
+- **Environmental and Municipal Approvals:** Clearances from Pollution Control Board and Municipal Corporations/Councils for hospital operations.
+- **Central/State Administrative Approvals:** Approvals from appropriate administrative authorities at Central Government and State Government levels for establishing the medical institution.
+
+**Infrastructure and Building Compliance:**
+- **National Building Norms:** Hospital building must conform to existing national building norms and local statutory regulations for hospitals.
+- **Functional Areas Compliance:** Infrastructure must accommodate administration, registration, records storage, out-patient areas, in-patient areas, operating theaters, Central Sterile Services Department (CSSD), Intensive Care Unit (ICU), Radiology services, laboratory services, and emergency areas as per service provider requirements.
+- **Validity Requirement:** All required certificates (Essentiality Certificate and Consent of Affiliation) must be valid as per MARB Regulations at the time of application submission.
+
+**Sources:** [Minimum Standard of Requirements for Post-Graduate Courses-2024 (PGMSR-2024)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/19-1%20PGMSR_merged.pdf) (Page 3), [Minimum Standard of Requirements for Post-Graduate Courses-2023 (PGMSR-2023)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/PGMSR-2023%20FOR%20WEBSITE%20WITH%20E-SIGN.pdf) (Page 2), [Frequently Asked Questions for Guidelines for Establishment of New Medical Institutions, Starting of New Medical Courses, Increase of Seats for Existing Courses, and Assessment and Rating Regulations for Undergraduate Medical Education, 2023 (UG-MSR 2023)](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/FAQ%20for%20MSR.pdf) (Page 2), [Guidelines under Establishment of New Medical Institutions, Introduction of New Medical Courses, Increase of Seats in Existing Courses and Assessment and Rating Regulations 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/notice.pdf) (Pages 8-54)"
+3.3,TC-Q28,How do I submit my grievance,Too long,"**Overview**
+- As per the Advisory on Grievance Redressal Mechanism for Medical Students and Stakeholders and related NMC guidelines, medical students and stakeholders can submit grievances through a structured three-tier system: at the college level, university level, and State DME/Health & Medical Education Department level — each tier must establish Grievance Redressal Committees consisting of senior-level functionaries.
+- Colleges and universities are required to create dedicated web portals with links displayed on their websites where aggrieved students can register and submit grievances online, maintaining comprehensive records of all grievances received and resolved.
+- For unresolved grievances that are not addressed at the institutional levels, NMC has activated a dedicated national portal at https://nmc.org.in/ActivitiWebClient/open/initiateComplaint where students and stakeholders must first register themselves before submitting their complaints directly to the Commission.
+
+**Sources:** [Advisory on Grievance Redressal Mechanism for Medical Students and Stakeholders](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/OM%20Grievance%20Redressal.pdf) (Page 2)
+
+**Key Details**
+
+**Three-Tier Grievance Redressal System**
+- **College Level:** Medical colleges must form Grievance Redressal Committees with senior functionaries, create and display web portal addresses on their websites, and provide online grievance registration facilities for students.
+- **University Level:** Universities must establish similar committees and maintain grievance portals with complete records of complaints received and their resolution status.
+- **State Level:** The Directorate of Medical Education (DME) or Health & Medical Education Department of each State/UT must constitute Grievance Redressal Committees for effective resolution at the state level.
+- All three levels must publish committee details on their official websites and maintain comprehensive records of all grievances received and resolved, ensuring transparency and accountability.
+
+**NMC National Portal Process & Timelines**
+- **Portal Access:** The NMC e-complaint portal (https://nmc.org.in/ActivitiWebClient/open/initiateComplaint) is accessible via web and mobile applications for unresolved grievances that could not be addressed at college, university, or state levels.
+- **Registration & Submission:** Students and stakeholders must register themselves on the portal before submitting grievances — the system features secure login, standardized complaint submission forms, and options to upload supporting documents.
+- **Processing Timeline:** Complaints are acknowledged within 3 working days, reviewed within 14 working days, and resolved within 30 working days, with regular updates provided to the complainant throughout the process.
+- **Resolution & Accountability:** A dedicated grievance redressal cell within NMC, supported by adequate staff, manages the workflow — a detailed resolution report is issued upon completion, and the system ensures transparency through periodic reports while maintaining confidentiality of sensitive information.
+
+**Sources:** [Advisory on Grievance Redressal Mechanism for Medical Students and Stakeholders](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/OM%20Grievance%20Redressal.pdf) (Page 2), [Report of the National Task Force on Mental Health and Well-being of Medical Students](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/document%20-%202024-08-14T161526.311.pdf) (Page 106), [Interim Guidelines on Assessment Method for Granting Admission in MBBS Course to PwBD Candidates for AY 2025-26](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice%20dt%2019-07-2025.pdf) (Page 7)"
+3.3,TC-Q29,Is NExT applicable,The NExT regulations are yet to be implemented,"**Overview**
+- As per the National Medical Commission Act, 2019 (Section 15) and the National Exit Test (NExT) Regulations, 2023, NExT is **currently NOT operative** — it has been **deferred** pending further directions from the Ministry of Health & Family Welfare.
+- NExT was notified on 27 June 2023, but its implementation was deferred on **11 July 2023** following advice from the Ministry of Health & Family Welfare (MoHFW Public Notice dated 13 July 2023, No.Cdn.19012/15/2022/Coord-NMC, issued by Secretary NMC Dr. Pulkesh Kumar).
+- Until NExT becomes operational, the existing examination framework continues: Final MBBS examinations conducted by universities for Indian Medical Graduates, and the Foreign Medical Graduate Examination (FMGE) for Foreign Medical Graduates seeking licensure in India.
+
+**Sources:** [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 9), [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 26)
+---
+
+**Key Details**
+
+**1. Legislative Framework and Original Intent**
+- **Section 15 of the NMC Act, 2019** establishes NExT as a ""common final year undergraduate medical examination"" for two purposes: (i) granting licence to practice medicine as medical practitioners, and (ii) enrolment in the State Register or National Register.
+- The Act mandates that NExT shall be conducted by the Commission through a designated authority, and specifies that it ""shall become operational on such date, within three years from the date of commencement of this Act, as may be appointed by the Central Government, by notification.""
+- **NExT Regulations, 2023** were notified on the NMC website on **27 June 2023**, inviting public comments and objections within 30 days. The regulations detailed the structure, eligibility, and conduct of the examination.
+
+**2. Deferral and Current Status**
+- **Deferral Date:** NExT implementation was deferred on **11 July 2023** on the advice of the Ministry of Health & Family Welfare.
+- **Public Notice:** NMC issued Public Notice No.Cdn.19012/15/2022/Coord-NMC dated **13 July 2023** (signed by Dr. Pulkesh Kumar, Secretary NMC), formally announcing the deferral ""till further directions from the Ministry of Health & Family Welfare.""
+- **Reason for Deferral:** The deferral was made ""on the advice of the Ministry"" — pending further directions from MoHFW. No specific operational date has been announced since the deferral.
+- **Interim Examination Framework:** Until NExT becomes operational, the following examinations remain in force:
+  - **For Indian Medical Graduates:** Final MBBS examinations conducted by universities/institutions (as per applicable NMC regulations).
+  - **For Foreign Medical Graduates:** Foreign Medical Graduate Examination (FMGE) Screening Test, governed by the National Medical Commission (Foreign Medical Graduate Licentiate) Regulations, 2021, and subsequent guidelines.
+- **Regulatory References to NExT:** Several NMC regulations reference NExT as a future requirement (e.g., CRMI Regulations 2021 mention ""NEXT Step-1"" and ""NEXT Step-2"" as qualifying examinations for internship eligibility ""whenever this examination becomes operational""). These references remain prospective until NExT is formally implemented.
+- **Verification:** Candidates and stakeholders are advised to verify the current status of NExT implementation at the official NMC website: https://www.nmc.org.in
+
+**Sources:** [The National Medical Commission Act, 2019](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/210357_NMC_Act.pdf) (Page 9), [Public Notice seeking Comments from the stakeholders on the NMC, National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NExT%20Comments%20Circular.pdf) (Page 1), [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 26), [National Medical Commission (Foreign Medical Graduate Licentiate) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231275.pdf) (Page 4)"
+3.3,TC-Q30,Stipend rules for foreign medical gradutes,Too long and certain info is repetitive,"**Overview**
+- As per the National Medical Commission (Foreign Medical Graduate Licentiate) Regulations, 2021, the National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021, and related NMC circulars and public notices, Foreign Medical Graduates (FMGs) undergoing Compulsory Rotating Medical Internship (CRMI) in India are entitled to receive stipend equivalent to Indian Medical Graduates (IMGs) at the same institution.
+- FMGs completing clinical clerkship (for those who had online studies due to COVID-19 or war) are NOT entitled to stipend during the clerkship period — medical colleges may charge a clerkship fee up to Rs. 5,000 per month; stipend becomes payable only when they begin CRMI.
+- The stipend amount is determined by the appropriate authority applicable to the institution, university, or state — NMC clarified (circular dated 19.10.2022) that implementation is at the discretion of state authorities, as some states lack budgetary provisions for FMG stipends.
+
+**Sources:** [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 27), [Clarification regarding conduct of internship for FMGs](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(3), [Public Notice regarding Clarifications/Decisions on Various Issues with Respect to Foreign Medical Graduates](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/APPROVED%20PUBLIC%20NOTICE%20-07.12.2023.pdf) (Pages 1-2)
+---
+
+**Key Details**
+
+**1. Stipend Entitlement During CRMI (Compulsory Rotating Medical Internship)**
+- **Parity with Indian Medical Graduates:** All Foreign Medical Graduates undergoing CRMI in India are entitled to receive stipend equivalent to the stipend received by Indian Medical Graduates at the same college/institution (as per CRMI Regulations 2021, Regulation 2(a) and NMC circular dated 19.05.2022).
+- **No internship fee:** NMC circular dated 19.05.2022 directed all Directorates of Medical Education and State Medical Councils to ensure that no internship fee is charged by medical colleges/institutes from FMG interns, and that stipend and other facilities are provided to FMGs equivalent to IMGs.
+- **Discretion of state authorities:** NMC circular dated 19.10.2022 clarified that the amount of stipend to be paid to interns is to be decided/fixed by the appropriate authority applicable to the institution/university or state. Implementation of these guidelines is solely at the discretion of the concerned state authorities under which the medical college/institute is located — this clarification was issued considering representations from various state governments/UTs/medical colleges that there was no budgetary provision in their annual budget allocation to provide stipend to FMGs.
+- **Allocation of CRMI slots:** FMGs may be posted to different medical colleges or institutions through a counseling or seat allocation process based on merit. Medical colleges or institutions may allow up to 7.5% of their permitted quota of interns to accommodate internship by FMGs (CRMI Regulations 2021, Regulation 2(c)(ii) and (iii)).
+
+**2. Clinical Clerkship (for FMGs with Online Study Deficiency) — No Stipend**
+- **One-year clinical clerkship requirement:** FMGs who had a break in their final year and returned to India (owing to COVID-19 pandemic or war) and completed their FMG course (including examination) through online mode must undergo one (1) year clinical clerkship (CC) in India in lieu of deficiency in their training from their parent medical college (Public Notice dated 07.12.2023).
+- **Clerkship fee (not stipend):** During the clinical clerkship period, the Indian medical college may charge a clerkship fee from FMGs up to a maximum of Rs. 5,000 per month. FMGs are NOT entitled to receive stipend during this clerkship period.
+- **Stipend begins after clerkship:** After successful completion of the 1-year clerkship (supported by logbook and authentication from the concerned college authority), FMGs will be allowed to begin CRMI. At the stage of CRMI, such students shall be eligible to receive stipend equivalent to the stipend received by IMGs of that college/institution.
+- **Allotment process:** Allotment of such students to clinical clerkship or internship programme is done through the concerned Directorate of Medical Education (DME) and State Medical Council (SMC), in consultation with each other.
+
+**Sources:** [National Medical Commission (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Page 27), [Clarification regarding conduct of internship for FMGs](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/ilovepdf_merged%20(3), [Public Notice regarding Clarifications/Decisions on Various Issues with Respect to Foreign Medical Graduates](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/APPROVED%20PUBLIC%20NOTICE%20-07.12.2023.pdf) (Pages 1-2), [Public Notice on Mandatory Physical Onsite Compensation Classes for Online Studies Undertaken by Foreign Medical Students Pursuing MBBS Course at Medical Institutions Outside India](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/BoardPubNotice_FMG_merged.pdf) (Page 7)"
+3.3,TC-Q31,What is clerkship fee,"Too long. Only overview section is required initially and if asked for, details should be furnished","**Overview**
+- As per the Public Notice on Physical Onsite Compensation for Online Studies Undertaken by Foreign Medical Students and related NMC guidelines, clerkship fee is the charge that Indian medical colleges may levy on Foreign Medical Graduates (FMGs) who are required to undergo clinical clerkship in India to compensate for deficiencies in their training.
+- The maximum permissible clerkship fee is **Rs. 5,000 per month** for FMGs who completed their final year course (including examination) through online mode and need to undergo one year of clinical clerkship in India before beginning their Compulsory Rotating Medical Internship (CRMI).
+- This fee structure applies specifically to FMGs from situations where students had a break in their final year and returned to India due to circumstances like the COVID-19 pandemic or war (particularly FMGs from Ukraine).
+
+**Key Details**
+
+**Eligibility and Requirements for Clinical Clerkship:**
+- FMGs who had a break in their final year and returned to India (owing to COVID-19 pandemic or war) and completed their FMG course (including examination) through online mode must undergo one (1) year clinical clerkship (CC) in India in lieu of deficiency in their training from their parent medical college.
+- After successful completion of 1 year clerkship supported by logbook followed by authentication from concerned college authority, they will be allowed to begin CRMI which may be done in medical college or any recognized institute.
+- Allotment of such students to clinical clerkship or internship programme will be done through concerned DME and SMC, in consultation with each other.
+
+**Fee Structure and Stipend Provisions:**
+- The Indian Medical College may charge clerkship fee from FMGs maximum up to **Rs. 5,000 per month**.
+- Such students at the stage of CRMI shall be eligible to receive stipend equivalent to the stipend received by Indian Medical Graduates (IMGs) of that college/institution.
+- Existing FMGs undergoing internship are allowed to continue to complete their two years before permanent registration given by the State Medical Council.
+
+**Sources:** [Public Notice on Physical Onsite Compensation for Online Studies Undertaken by Foreign Medical Students Pursuing the MBBS Course at Medical Institutions Outside India](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/MergedPublicNotice_FMG_18_3_26.pdf) (Page 6), [Public Notice on Mandatory Physical Onsite Compensation Classes for Online Studies Undertaken by Foreign Medical Students Pursuing MBBS Course at Medical Institutions Outside India](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/BoardPubNotice_FMG_merged.pdf) (Page 7)"
+3.3,TC-Q32,what is the official email id of the secretary of NMC,"The offcial emai id is ""secyoffice-nmc@nic.in""",I don't have information about the official email ID of the Secretary of NMC in the available documents.

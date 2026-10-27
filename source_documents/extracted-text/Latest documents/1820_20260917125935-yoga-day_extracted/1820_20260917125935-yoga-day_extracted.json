@@ -1,0 +1,161 @@
+{
+  "source": "1820_20260917125935-yoga-day.pdf",
+  "total_pages": 1,
+  "pages_extracted": 1,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "F. No. D-14019/03/2023/NMC/GA",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "National Medical Commission/ राष्ट्रीय आयुर्विज्ञान आयोग\n(General Administration Section)/ (सामान्य प्रशासन अनुभाग)",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Pocket- 14, Sector- 8,\nDwarka, Phase-1, New Delhi-77\nDated: the 19th June, 2026",
+          "reading_order": 3
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "CIRCULAR",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Reference is invited to the observance of 12th International Day of Yoga with the theme \"Yoga For Healthy Aging\" on 21st June, 2026. It has been decided to organise a Yoga event in the National Medical Commission on Sunday, 21st June, 2026, 06:00 AM onwards.",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. The programme details are as under:",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Venue: National Medical Commission, Pocket-14, Sector -8, Dwarka, New Delhi-110077\nDate: 21st June, 2026 (Sunday)",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. All Officers and Staff of NMC are requested to participate mandatorily in the event as per the above schedule.",
+          "reading_order": 9
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. This has the approval of the competent authority.",
+          "reading_order": 10
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(Devinder Kumar)\nDeputy Secretary (Gen.Admin.)",
+          "reading_order": 11
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To",
+          "reading_order": 12
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "All Officers/Boards/Divisions/Sections & Contractual staff in National Medical Commission",
+          "reading_order": 13
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Copy for information to:",
+          "reading_order": 14
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(i) PPS to the Chairman, NMC",
+          "reading_order": 15
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(ii) PPS to the Secretary, NMC",
+          "reading_order": 16
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(iii) The Manager (IT) with request to upload the same on the e-office Notice Board/website of the NMC.",
+          "reading_order": 17
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(iv) Hindi Section for issuing the Hindi translation of this Circular.",
+          "reading_order": 18
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(v) The Junior Consultant (M&M) with request to making necessary arrangement for the aforesaid Programme.",
+          "reading_order": 19
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(vi) Guard File",
+          "reading_order": 20
+        }
+      ],
+      "tables": [
+        {
+          "caption": null,
+          "reading_order": 8,
+          "markdown": "| Time | Programme |\n|------|----------|\n| 06:00 AM to 06:25 AM | Distribution of Yoga Kit at the Reception area |\n| 06:30 AM to 07:45 AM | Yoga Session |\n| 08:00AM onwards | Distribution of refreshment near Fountain area |"
+        }
+      ],
+      "footnotes": [],
+      "superscripts": [
+        {
+          "marker": "th",
+          "context": "Reference is invited to the observance of 12th International Day of Yoga with the theme"
+        },
+        {
+          "marker": "st",
+          "context": "Yoga For Healthy Aging\" on 21st June, 2026. It has been decided to organise"
+        },
+        {
+          "marker": "st",
+          "context": "in the National Medical Commission on Sunday, 21st June, 2026, 06:00 AM onwards."
+        },
+        {
+          "marker": "st",
+          "context": "Date: 21st June, 2026 (Sunday)"
+        }
+      ],
+      "legal_refs": [
+        {
+          "text": "F. No. D-14019/03/2023/NMC/GA",
+          "context": "F. No. D-14019/03/2023/NMC/GA National Medical Commission/ राष्ट्रीय आयुर्विज्ञान आयोग"
+        }
+      ]
+    }
+  ]
+}

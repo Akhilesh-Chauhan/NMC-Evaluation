@@ -1,0 +1,113 @@
+{
+  "source": "1816_20260917125717-advisory-medicalinnovationspatentmitra.pdf",
+  "total_pages": 2,
+  "pages_extracted": 2,
+  "missing_pages": [],
+  "failed_pages": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "language": "en",
+      "sections": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "CDN-20011/94/2026-COORDINATION-NMC Government of India National Medical Commission (Policy & Coordination Division) ***",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Pocket- 14, Sector- 8, Dwarka, Phase-1, New Delhi-77 Dated: 01 July, 2026",
+          "reading_order": 2
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "ADVISORY",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "The Indian Council of Medical Research (ICMR) has launched the \"Medical Innovations Patent Mitra\" initiative to strengthen India's biomedical innovation ecosystem by supporting patent protection and technology transfer of healthcare innovations emerging from institutions across the country.",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "2. The initiative offers fully government-funded support for patent filing and technology transfer, enabling researchers and innovators to protect their intellectual property and facilitate the translation of research outcomes into healthcare products and technologies for public benefit. It is aligned with the National Medical Commission (NMC) objective of promoting research, innovation, and excellence in medical education.",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "3. In this regard, all medical colleges and institutions are requested to widely disseminate information about the initiative among faculty members, clinicians, researchers, and students, and to encourage innovators to make use of the platform for patent filing and technology transfer.",
+          "reading_order": 6
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "4. Active participation by medical colleges and institutions will play an important role in strengthening India's healthcare innovation ecosystem and accelerating the conversion of research into impactful healthcare solutions.",
+          "reading_order": 7
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "5. Further details are available on the Patent Mitra Portal:",
+          "reading_order": 8
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": []
+    },
+    {
+      "page_number": 2,
+      "language": "en",
+      "sections": [
+        {
+          "type": "body",
+          "level": null,
+          "text": "https://patentmitra.icmr.org.in;",
+          "reading_order": 1
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "6. For any queries, medical colleges / institutions may contact ICMR at patentmitra.hq@icmr.gov.in.",
+          "reading_order": 2
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Digitally signed by Dr.Raghav Langer Date: 01-07-2026 19:26:02",
+          "reading_order": 3
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "(Dr. Raghav Langer) Secretary",
+          "reading_order": 4
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "To",
+          "reading_order": 5
+        },
+        {
+          "type": "body",
+          "level": null,
+          "text": "Dean/Principal all the Medical Colleges/Institutions",
+          "reading_order": 6
+        }
+      ],
+      "tables": [],
+      "footnotes": [],
+      "superscripts": [],
+      "legal_refs": []
+    }
+  ]
+}
