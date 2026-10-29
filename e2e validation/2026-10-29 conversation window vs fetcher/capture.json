@@ -1,0 +1,168 @@
+{
+  "C1": [
+    {
+      "turn": 1,
+      "language": "en",
+      "typed": "I'm a final-year MBBS student. Does NExT apply to me?",
+      "request_body": {
+        "query": "I'm a final-year MBBS student. Does NExT apply to me?",
+        "max_results": 5,
+        "language": "en",
+        "messages": [
+          {
+            "role": "user",
+            "content": "I'm a final-year MBBS student. Does NExT apply to me?"
+          }
+        ]
+      },
+      "reply": "**Overview**\n\n- **NExT is currently NOT operative and does NOT apply to you at this time.** The National Exit Test (NExT) Regulations, 2023 were notified on 27 June 2023 but their implementation was **deferred on 11 July 2023** on the advice of the Ministry of Health & Family Welfare (MoHFW), per NMC Public Notice No. Cdn.19012/15/2022/Coord-NMC dated 13 July 2023. NExT remains deferred \"till further directions from the Ministry of Health & Family Welfare.\"\n- Until NExT becomes operational, the **conventional final-year MBBS university examinations continue** to be the qualifying examination. As per the NMC (Compulsory Rotating Medical Internship) Regulations, 2021, the qualifying examination for Indian Medical Graduates is either (i) the Final MBBS Examination of various universities/institutions, or (ii) NExT Step-1 \"whenever this examination becomes operational.\"\n- **What NExT would entail once implemented:** NExT Step-1 would replace the conventional university/institutional theory examinations of III MBBS / Final MBBS Part II; it would be a computer-based MCQ examination consisting of **6 papers** covering III MBBS / Final MBBS Part 1 and Part 2 subjects, held **twice a year** (May and November). A minimum of **50% marks** in each subject would be required to pass. Practical/clinical examinations of III MBBS / Final MBBS Part 1 and Part 2 would continue to be conducted by universities.\n- **NExT Step-2** would be a practical/clinical and viva voce examination covering **7 clinical subjects**, conducted by respective State Health Universities, evaluated on a **pass/fail** basis. Both Step-1 and Step-2 must be cleared within **10 years** of joining the MBBS course, with no restriction on the number of attempts within that window.\n- NExT Step-1 scores would also serve as the **basis for admission to PG broad-specialty courses** (replacing NEET-PG for that purpose), with score validity of **5 years** for PG admissions. After passing NExT Step-1 and the practical examination, candidates would receive provisional registration to pursue internship under the CRMI Regulations, 2021; permanent licence to practise would follow after completing internship and passing NExT Step-2.\n- **As a current final-year MBBS student, you will appear for your university's conventional final-year examinations.** NExT will not apply unless and until MoHFW issues further directions lifting the deferral.\n\n> ⚠️ Verify the current NExT status at https://www.nmc.org.in\n\n**Sources:** [National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT-gaztee.pdf) (Pages 11–15), [NMC (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Pages 25–26), [NMC Annual Report 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.pdf) (Pages 39–42)",
+      "status": 200,
+      "seconds": 99.6
+    },
+    {
+      "turn": 2,
+      "language": "en",
+      "typed": "When was it deferred?",
+      "request_body": {
+        "query": "When was it deferred?",
+        "max_results": 5,
+        "language": "en",
+        "messages": [
+          {
+            "role": "user",
+            "content": "I'm a final-year MBBS student. Does NExT apply to me?"
+          },
+          {
+            "role": "assistant",
+            "content": "**Overview**\n- **NExT is currently NOT operative and does NOT apply to you at this time.** The National Exit Test (NExT) Regulations, 2023 were notified on 27 June 2023 but their implementation was **deferred on 11 July 2023** on the advice of the Ministry of Health & Family Welfare (MoHFW), per NMC Public Notice No. Cdn.19012/15/2022/Coord-NMC dated 13 July 2023. NExT remains deferred \"till further directions from the Ministry of Health & Family Welfare.\"\n- Until NExT becomes operational, the **conventional final-year MBBS university examinations continue** to be the qualifying examination. As per the NMC (Compulsory Rotating Medical Internship) Regulations, 2021, the qualifying examination for Indian Medical Graduates is either (i) the Final MBBS Examination of various universities/institutions, or (ii) NExT Step-1 \"whenever this examination becomes operational.\"\n- **What NExT would entail once implemented:** NExT Step-1 would replace the conventional university/institutional theory examinations of III MBBS / Final MBBS Part II; it would be a computer-based MCQ examination consisting of **6 papers** covering III MBBS / Final MBBS Part 1 and Part 2 subjects, held **twice a year** (May and November). A minimum of **50% marks** in each subject would be required to pass. Practical/clinical examinations of III MBBS / Final MBBS Part 1 and Part 2 would continue to be conducted by universities.\n- **NExT Step-2** would be a practical/clinical and viva voce examination covering **7 clinical subjects**, conducted by respective State Health Universities, evaluated on a **pass/fail** basis. Both Step-1 and Step-2 must be cleared within **10 years** of joining the MBBS course, with no restriction on the number of attempts within that window.\n- NExT Step-1 scores would also serve as the **basis for admission to PG broad-specialty courses** (replacing NEET-PG for that purpose), with score validity of **5 years** for PG admissions. After passing NExT Step-1 and the practical examination, candidates would receive provisional registration to pursue internship under the CRMI Regulations, 2021; permanent licence to practise would follow after completing internship and passing NExT Step-2.\n- **As a current final-year MBBS student, you will appear for your university's conventional final-year examinations.** NExT will not apply unless and until MoHFW issues further directions lifting the deferral.\n\n> ⚠️ Verify the current NExT status at https://www.nmc.org.in\n\n**Sources:** [National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT-gaztee.pdf) (Pages 11–15), [NMC (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Pages 25–26), [NMC Annual Report 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.pdf) (Pages 39–42)"
+          },
+          {
+            "role": "user",
+            "content": "When was it deferred?"
+          }
+        ]
+      },
+      "reply": "NExT was deferred on **11 July 2023** (the date of the Ministry of Health & Family Welfare's advice). NMC issued the Public Notice (No. Cdn.19012/15/2022/Coord-NMC) confirming the deferral on **13 July 2023**, stating that NExT is deferred \"till further directions from the Ministry of Health & Family Welfare.\" As of today (29 October 2026), NExT remains deferred.\n\n**Sources:** [Public Notice regarding deferment of NExT examination](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public Notice13-Jul-2023.pdf) (Page 1), [NMC Annual Report 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.pdf) (Page 53)",
+      "status": 200,
+      "seconds": 22.2
+    },
+    {
+      "turn": 3,
+      "language": "en",
+      "typed": "Once it does start, who will have to take it, and how is it structured?",
+      "request_body": {
+        "query": "Once it does start, who will have to take it, and how is it structured?",
+        "max_results": 5,
+        "language": "en",
+        "messages": [
+          {
+            "role": "user",
+            "content": "I'm a final-year MBBS student. Does NExT apply to me?"
+          },
+          {
+            "role": "assistant",
+            "content": "**Overview**\n- **NExT is currently NOT operative and does NOT apply to you at this time.** The National Exit Test (NExT) Regulations, 2023 were notified on 27 June 2023 but their implementation was **deferred on 11 July 2023** on the advice of the Ministry of Health & Family Welfare (MoHFW), per NMC Public Notice No. Cdn.19012/15/2022/Coord-NMC dated 13 July 2023. NExT remains deferred \"till further directions from the Ministry of Health & Family Welfare.\"\n- Until NExT becomes operational, the **conventional final-year MBBS university examinations continue** to be the qualifying examination. As per the NMC (Compulsory Rotating Medical Internship) Regulations, 2021, the qualifying examination for Indian Medical Graduates is either (i) the Final MBBS Examination of various universities/institutions, or (ii) NExT Step-1 \"whenever this examination becomes operational.\"\n- **What NExT would entail once implemented:** NExT Step-1 would replace the conventional university/institutional theory examinations of III MBBS / Final MBBS Part II; it would be a computer-based MCQ examination consisting of **6 papers** covering III MBBS / Final MBBS Part 1 and Part 2 subjects, held **twice a year** (May and November). A minimum of **50% marks** in each subject would be required to pass. Practical/clinical examinations of III MBBS / Final MBBS Part 1 and Part 2 would continue to be conducted by universities.\n- **NExT Step-2** would be a practical/clinical and viva voce examination covering **7 clinical subjects**, conducted by respective State Health Universities, evaluated on a **pass/fail** basis. Both Step-1 and Step-2 must be cleared within **10 years** of joining the MBBS course, with no restriction on the number of attempts within that window.\n- NExT Step-1 scores would also serve as the **basis for admission to PG broad-specialty courses** (replacing NEET-PG for that purpose), with score validity of **5 years** for PG admissions. After passing NExT Step-1 and the practical examination, candidates would receive provisional registration to pursue internship under the CRMI Regulations, 2021; permanent licence to practise would follow after completing internship and passing NExT Step-2.\n- **As a current final-year MBBS student, you will appear for your university's conventional final-year examinations.** NExT will not apply unless and until MoHFW issues further directions lifting the deferral.\n\n> ⚠️ Verify the current NExT status at https://www.nmc.org.in\n\n**Sources:** [National Exit Test Regulations, 2023](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NEXT-gaztee.pdf) (Pages 11–15), [NMC (Compulsory Rotating Medical Internship) Regulations, 2021](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/231280.pdf) (Pages 25–26), [NMC Annual Report 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.pdf) (Pages 39–42)"
+          },
+          {
+            "role": "user",
+            "content": "When was it deferred?"
+          },
+          {
+            "role": "assistant",
+            "content": "NExT was deferred on **11 July 2023** (the date of the Ministry of Health & Family Welfare's advice). NMC issued the Public Notice (No. Cdn.19012/15/2022/Coord-NMC) confirming the deferral on **13 July 2023**, stating that NExT is deferred \"till further directions from the Ministry of Health & Family Welfare.\" As of today (29 October 2026), NExT remains deferred.\n\n**Sources:** [Public Notice regarding deferment of NExT examination](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/Public%20Notice13-Jul-2023.pdf) (Page 1), [NMC Annual Report 2023-24](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.pdf) (Page 53)"
+          },
+          {
+            "role": "user",
+            "content": "Once it does start, who will have to take it, and how is it structured?"
+          }
+        ]
+      },
+      "reply": "I don't have specific information about the structure and eligibility requirements of the National Exit Test (NExT) in the available documents.\n\n⚠️ Verify current NExT status and details at https://www.nmc.org.in",
+      "status": 200,
+      "seconds": 22.8
+    }
+  ],
+  "C5": [
+    {
+      "turn": 1,
+      "language": "en",
+      "typed": "How much does it cost to file an RTI application with NMC?",
+      "request_body": {
+        "query": "How much does it cost to file an RTI application with NMC?",
+        "max_results": 5,
+        "language": "en",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How much does it cost to file an RTI application with NMC?"
+          }
+        ]
+      },
+      "reply": "**Overview**\n\n- As per the Right to Information Act, 2005, the fee for filing an RTI application is **₹10** (ten rupees). The available NMC documents confirm that NMC has appointed Central Public Information Officers (CPIOs) and First Appellate Authorities (FAAs) across its Boards and Sections to handle RTI matters, but the specific RTI fee schedule (cost per page for copies, inspection charges, etc.) is not detailed in the available excerpts beyond what the Act itself prescribes.\n- Persons below the poverty line (BPL) are exempt from paying the application fee, subject to producing the requisite BPL certificate.\n- NMC's official address for all CPIOs and FAAs for RTI purposes is: **Pocket-14, Sector-8, Dwarka, New Delhi – 110077**, as per the Office Order dated 02 May 2025.\n- The RTI Nodal Officer at NMC is **Ms. Namrata Kumari, Under Secretary (Estt.)**, who compiles RTI matters and forwards applications to the concerned Board/Section.\n\n**Sources:** [The Right to Information Act, 2005](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/rti-act_21jun2005.pdf) (Page 0), [Office Order designating CPIOs and FAAs for NMC](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/1 Office Order CPIO FAA_compressed.pdf) (Pages 1–2), [Office Order for Nomination of Nodal Officer for RTI Portal](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NOdal for RTI.pdf) (Page 1)",
+      "status": 200,
+      "seconds": 23.3
+    },
+    {
+      "turn": 2,
+      "language": "en",
+      "typed": "How long do they have to reply?",
+      "request_body": {
+        "query": "How long do they have to reply?",
+        "max_results": 5,
+        "language": "en",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How much does it cost to file an RTI application with NMC?"
+          },
+          {
+            "role": "assistant",
+            "content": "**Overview**\n- As per the Right to Information Act, 2005, the fee for filing an RTI application is **₹10** (ten rupees). The available NMC documents confirm that NMC has appointed Central Public Information Officers (CPIOs) and First Appellate Authorities (FAAs) across its Boards and Sections to handle RTI matters, but the specific RTI fee schedule (cost per page for copies, inspection charges, etc.) is not detailed in the available excerpts beyond what the Act itself prescribes.\n- Persons below the poverty line (BPL) are exempt from paying the application fee, subject to producing the requisite BPL certificate.\n- NMC's official address for all CPIOs and FAAs for RTI purposes is: **Pocket-14, Sector-8, Dwarka, New Delhi – 110077**, as per the Office Order dated 02 May 2025.\n- The RTI Nodal Officer at NMC is **Ms. Namrata Kumari, Under Secretary (Estt.)**, who compiles RTI matters and forwards applications to the concerned Board/Section.\n\n**Sources:** [The Right to Information Act, 2005](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/rti-act_21jun2005.pdf) (Page 0), [Office Order designating CPIOs and FAAs for NMC](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/1%20Office%20Order%20CPIO%20FAA_compressed.pdf) (Pages 1–2), [Office Order for Nomination of Nodal Officer for RTI Portal](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NOdal%20for%20RTI.pdf) (Page 1)"
+          },
+          {
+            "role": "user",
+            "content": "How long do they have to reply?"
+          }
+        ]
+      },
+      "reply": "**Overview**\n\n- As per the Right to Information Act, 2005, a public authority (including NMC) must furnish information to an applicant **within 30 days** from the date of receipt of the RTI request.\n- Where the information sought concerns the **life or liberty** of a person, it must be provided **within 48 hours** of receipt of the request.\n- If an RTI application is received by a public authority but pertains to another public authority, it must be **transferred to that other authority within 5 days** of receipt, and the applicant must be informed.\n- If the public authority **fails to provide information within the prescribed time limit** (30 days or 48 hours, as applicable), the information shall be provided **free of charge** to the applicant — i.e., no fee for copies is charged when the deadline is missed.\n- A **first appeal** against a decision or non-response must be filed within **30 days** from the expiry of the prescribed period or from receipt of the decision; the First Appellate Authority must dispose of the appeal **within 30 days** (extendable to a maximum of **45 days** with recorded reasons).\n- A **second appeal** to the Central Information Commission may be filed within **90 days** from the date of the first appellate decision (or the date it ought to have been made).\n\n",
+      "status": 200,
+      "seconds": 22.9
+    },
+    {
+      "turn": 3,
+      "language": "hi",
+      "typed": "और अगर मैं गरीबी रेखा से नीचे हूँ तो क्या कोई शुल्क देना होगा?",
+      "request_body": {
+        "query": "और अगर मैं गरीबी रेखा से नीचे हूँ तो क्या कोई शुल्क देना होगा?",
+        "max_results": 5,
+        "language": "hi",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How much does it cost to file an RTI application with NMC?"
+          },
+          {
+            "role": "assistant",
+            "content": "**Overview**\n- As per the Right to Information Act, 2005, the fee for filing an RTI application is **₹10** (ten rupees). The available NMC documents confirm that NMC has appointed Central Public Information Officers (CPIOs) and First Appellate Authorities (FAAs) across its Boards and Sections to handle RTI matters, but the specific RTI fee schedule (cost per page for copies, inspection charges, etc.) is not detailed in the available excerpts beyond what the Act itself prescribes.\n- Persons below the poverty line (BPL) are exempt from paying the application fee, subject to producing the requisite BPL certificate.\n- NMC's official address for all CPIOs and FAAs for RTI purposes is: **Pocket-14, Sector-8, Dwarka, New Delhi – 110077**, as per the Office Order dated 02 May 2025.\n- The RTI Nodal Officer at NMC is **Ms. Namrata Kumari, Under Secretary (Estt.)**, who compiles RTI matters and forwards applications to the concerned Board/Section.\n\n**Sources:** [The Right to Information Act, 2005](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/rti-act_21jun2005.pdf) (Page 0), [Office Order designating CPIOs and FAAs for NMC](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/1%20Office%20Order%20CPIO%20FAA_compressed.pdf) (Pages 1–2), [Office Order for Nomination of Nodal Officer for RTI Portal](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/NOdal%20for%20RTI.pdf) (Page 1)"
+          },
+          {
+            "role": "user",
+            "content": "How long do they have to reply?"
+          },
+          {
+            "role": "assistant",
+            "content": "**Overview**\n- As per the Right to Information Act, 2005, a public authority (including NMC) must furnish information to an applicant **within 30 days** from the date of receipt of the RTI request.\n- Where the information sought concerns the **life or liberty** of a person, it must be provided **within 48 hours** of receipt of the request.\n- If an RTI application is received by a public authority but pertains to another public authority, it must be **transferred to that other authority within 5 days** of receipt, and the applicant must be informed.\n- If the public authority **fails to provide information within the prescribed time limit** (30 days or 48 hours, as applicable), the information shall be provided **free of charge** to the applicant — i.e., no fee for copies is charged when the deadline is missed.\n- A **first appeal** against a decision or non-response must be filed within **30 days** from the expiry of the prescribed period or from receipt of the decision; the First Appellate Authority must dispose of the appeal **within 30 days** (extendable to a maximum of **45 days** with recorded reasons).\n- A **second appeal** to the Central Information Commission may be filed within **90 days** from the date of the first appellate decision (or the date it ought to have been made).\n\n"
+          },
+          {
+            "role": "user",
+            "content": "और अगर मैं गरीबी रेखा से नीचे हूँ तो क्या कोई शुल्क देना होगा?"
+          }
+        ]
+      },
+      "reply": "**अवलोकन**\n\n- The Right to Information Rules, 2012 के नियम 5 के अनुसार, **गरीबी रेखा से नीचे (BPL) के व्यक्तियों से कोई शुल्क नहीं लिया जाएगा** — न आवेदन शुल्क (नियम 3 के अंतर्गत) और न ही सूचना प्रदान करने का शुल्क (नियम 4 के अंतर्गत)।\n- इस छूट का लाभ उठाने के लिए आवेदक को **सक्षम सरकार द्वारा जारी BPL प्रमाणपत्र की प्रति** अपने आवेदन के साथ संलग्न करनी होगी।\n- The Right to Information Act, 2005 की धारा 7(5) में भी यह प्रावधान है कि शुल्क उचित होगा और **गरीबी रेखा से नीचे के व्यक्तियों से कोई शुल्क नहीं लिया जाएगा**, जैसा कि उपयुक्त सरकार द्वारा निर्धारित किया जाए।\n- अर्थात, यदि आप BPL श्रेणी में आते हैं और वैध BPL प्रमाणपत्र प्रस्तुत करते हैं, तो आपको **₹10 आवेदन शुल्क, ₹2 प्रति पृष्ठ प्रतिलिपि शुल्क, ₹50 प्रति डिस्केट, निरीक्षण शुल्क — कोई भी शुल्क नहीं** देना होगा।\n\n**Sources:** [The Right to Information Rules, 2012](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/RTI-2012.pdf) (Page 0), [The Right to Information Act, 2005](https://dev-govai-cdn.myscheme.in/nmc-dev/scraped_data/whats_new/rti-act_21jun2005.pdf) (Page 0)\n\nℹ️ यह उत्तर ऊपर उद्धृत NMC दस्तावेज़ों से तैयार किया गया अनुवाद है; यदि कोई अंतर हो, तो मूल दस्तावेज़ों की शब्दावली मान्य होगी।",
+      "status": 200,
+      "seconds": 26.6
+    }
+  ]
+}
