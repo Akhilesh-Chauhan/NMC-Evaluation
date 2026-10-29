@@ -28,6 +28,7 @@ tools in another, the ground-truth tooling and the shared library beside them. E
     ground_truth/        building, checking and freezing the reference
       build_ground_truth.py        DRAFT references from corpus pages (output must be audited, never promoted blind)
       add_language_variants.py     Hindi / Hinglish variants of existing entries (tier J): draft with a number check, then --promote
+      add_conversations.py         the tier-K chat windows (turns as data in the script): --dry-run, then --promote
       validate_ground_truth.py     integrity gate: citations, pages, schema, CSV parity, register, ledger, --manifest
       audit_reference_tokens.py    every date, amount, clause and file number traced to a cited page
       freeze_ground_truth.py       validate, then write MANIFEST.json (hashes of the dataset and every cited corpus file)

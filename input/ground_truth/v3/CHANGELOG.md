@@ -1,13 +1,51 @@
 # Ground Truth v3 — Changelog
 
-v3 is the full evaluation set: **174 questions**, built on the documents the bot has actually
+v3 is the full evaluation set: **189 questions**, built on the documents the bot has actually
 ingested, current to **25 September 2026**. It carries v2.1's 44 entries forward unchanged, adds
-110 new ones across eight edge-case tiers, and from v3.7 (29 October 2026) 20 Hindi and Hinglish
-variants of ten core questions (tier J).
+110 new ones across eight edge-case tiers, and from 29 October 2026 20 Hindi and Hinglish
+variants of ten core questions (tier J, v3.7) and 15 conversation turns in five chat windows
+(tier K, v3.8).
 
 **v1 is frozen at v1.2** (32 questions, the manual-round reference) and **v2 at v2.1** (44 questions,
 the client-query set). Neither is edited in place, so a score movement can always be attributed to
 either the bot or the reference.
+
+---
+
+## v3.8 (2026-10-29) — conversations: five chat windows of three turns, 174 → 189
+
+Users do not only ask one question and press "Get detailed answer"; they ask a follow-up in the
+same window ("When was it deferred?"), and BRD FR-LCF-002 requires the system to maintain
+conversational context across follow-up questions, including across a language switch in the same
+session. Nothing in the set tested that. This version adds tier **K**, 15 entries TC-Q175–Q189:
+five short conversations of three turns, one entry per turn, made by
+`scripts/ground_truth/add_conversations.py`, which holds the conversations as data.
+
+| Window | Topic | Turn 1 | Turn 2 | Turn 3 |
+|---|---|---|---|---|
+| C1 | NExT, a final-year student | TC-Q175 (reference of TC-Q29) | TC-Q176 "When was it deferred?" (TC-Q13) | TC-Q177 who takes it and how it is structured (TC-Q12) |
+| C2 | studying MBBS abroad | TC-Q178 (TC-Q4) | TC-Q179 the eligibility certificate (TC-Q26) | TC-Q180 stipend on return (TC-Q30) |
+| C3 | setting up a medical college | TC-Q181 (TC-Q1) | TC-Q182 clearances before applying (TC-Q27) | TC-Q183 renewing the permission yearly (TC-Q34) |
+| C4 | professional conduct, a doctor | TC-Q184 (TC-Q10) | TC-Q185 prescriptions, qualifications, CPD (TC-Q9) | TC-Q186 "So are the 2023 regulations in force or not?" (condensed from TC-Q10) |
+| C5 | RTI, a citizen, switching to Hindi | TC-Q187 (TC-Q42) | TC-Q188 "How long do they have to reply?" (condensed from TC-Q44) | TC-Q189, in Hindi: any fee if below the poverty line (rules 3–5, from TC-Q160's rendering of TC-Q42) |
+
+Each entry carries `conversation` and `turn`. A follow-up carries the turn as the user types it
+(`question`) and what it means in context (`question_standalone`), which is what RAGAS and the judge
+score against, so an elliptical follow-up is not penalised for its wording. The reference for a turn
+is the verified reference of the core entry its meaning matches (`derived_from`), unchanged, with that
+entry's citations and supporting detail; three turns whose meaning is narrower than any entry carry a
+condensed cut of one — TC-Q186 from TC-Q10, TC-Q188 from TC-Q44, TC-Q189 in Hindi from TC-Q160's
+rendering of TC-Q42 — with nothing added. Opening questions are re-worded so no question text
+duplicates an existing entry.
+
+How a window is captured and scored. The fetcher replays a window turn by turn, each call carrying
+the whole thread so far as the UI does, with no "Get detailed answer" call; TC-Q189 is sent with the
+Hindi toggle. Each turn's reply is judged on the five answer criteria (one reply, so there is no
+layering score) and, from turn 2, on **follow-up resolution** (0–5): did the reply resolve what the
+follow-up refers to, answer the follow-up itself, stay consistent with the chatbot's earlier turns,
+and not repeat them wholesale. It is reported beside the scores and never averaged into them.
+Totals: 189 entries, 79,777 scored words (was 72,532), 1,488 citations (was 1,303), longest core
+799 words (unchanged). Frozen as v3.8.
 
 ---
 

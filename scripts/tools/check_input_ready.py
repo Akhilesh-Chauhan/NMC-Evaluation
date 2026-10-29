@@ -120,8 +120,10 @@ def main():
     try:
         from scripts.pipeline.run_judge import kinds_present
         import collections
-        kinds = collections.Counter(tuple(sorted(kinds_present(r))) for r in rows)
-        print(f"  Judge routing: {dict(kinds)}")
+        # a conversation turn holds one reply by design; the one-kind warning is for the others
+        kinds = collections.Counter(tuple(sorted(kinds_present(r))) for r in rows if not r.get("conversation"))
+        nconv = sum(1 for r in rows if r.get("conversation"))
+        print(f"  Judge routing: {dict(kinds)}" + (f" + {nconv} conversation turn(s), one reply each" if nconv else ""))
         if any(len(k) < 2 for k in kinds):
             n = sum(v for k, v in kinds.items() if len(k) < 2)
             warnings.append(f"{n} row(s) carry only one answer kind - their brief/detailed gap and "

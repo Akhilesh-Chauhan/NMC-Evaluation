@@ -110,8 +110,10 @@ def explain_divergence(row, answer_len=0, ref_len=0):
     """(group, cause, reason) when RAGAS and the judge disagree on the detailed answer, else empty.
     The reason is built only from this row's scores and the judge's own findings, so every
     statement in it can be traced back to a number in the report."""
-    rs, rst, ds, dst = (row.get("ragas_score"), row.get("ragas_status"),
-                        row.get("detailed_score"), row.get("detailed_status"))
+    rs, rst = row.get("ragas_score"), row.get("ragas_status")
+    # RAGAS scored the detailed answer - or the only reply, when the capture holds one (a conversation turn)
+    side = "detailed" if _num(row.get("detailed_score")) is not None else "brief"
+    ds, dst = row.get(f"{side}_score"), row.get(f"{side}_status")
     if _num(rs) is None or _num(ds) is None:
         return "", "", ""
     if dst == "Fail" and rst != "Fail":
@@ -122,12 +124,12 @@ def explain_divergence(row, answer_len=0, ref_len=0):
         group = DIVERGE_JUDGE_PARTIAL
     else:
         return "", "", ""
-    jsc = {m: _num(row.get(f"{m}_detailed")) for m in JUDGE_NAMES}
+    jsc = {m: _num(row.get(f"{m}_{side}")) for m in JUDGE_NAMES}
     jtxt = ", ".join(f"{JUDGE_NAMES[m]} {v:g}/5" for m, v in jsc.items()
                      if v is not None and m in ("answer_accuracy", "regulatory_currency", "source_grounding_and_citation"))
 
     if group == DIVERGE_JUDGE_FAILS:
-        viol = str(row.get("currency_violations_detailed", "") or "").strip()
+        viol = str(row.get(f"currency_violations_{side}", "") or "").strip()
         if viol and viol.lower() != "nan":
             first = viol.split(" | ")[0].strip().rstrip(".")
             first = first if len(first) <= 220 else first[:217].rstrip() + "..."
@@ -276,8 +278,9 @@ def combine_scores(run_dir: Path = None) -> Path:
             if f"fabrications_{kind}" in jdf.columns:
                 keep.append(f"fabrications_{kind}")
         rel = config.JUDGE_RELATIONAL_METRIC
-        for extra in (rel, "which_answer_is_weaker", "judge_samples",
-                      "judge_spread_brief", "judge_spread_detailed", "judge_spread_layering"):
+        for extra in (rel, "which_answer_is_weaker", "judge_samples", "followup_resolution",
+                      "judge_spread_brief", "judge_spread_detailed", "judge_spread_layering",
+                      "judge_spread_followup"):
             if extra in jdf.columns:
                 keep.append(extra)
         frames.append(jdf[keep])
@@ -332,6 +335,9 @@ def combine_scores(run_dir: Path = None) -> Path:
     # v3.7 tier J: the question's language, and the English entry a variant was made from
     merged["language"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("language") or "en")
     merged["derived_from"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("derived_from") or "")
+    # v3.8 tier K: which chat window a turn belongs to, and its position in it
+    merged["conversation"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("conversation") or "")
+    merged["turn"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("turn"))
 
     # RAGAS is scored on the detailed answer, so compare it against detailed_score.
     if "ragas_score" in merged and "detailed_score" in merged:
@@ -349,7 +355,8 @@ def combine_scores(run_dir: Path = None) -> Path:
         merged["divergence_reason"] = ""
 
 
-    front = ["tc_no", "tier", "expected_behaviour", "language", "derived_from", "question", "ragas_score", "ragas_status",
+    front = ["tc_no", "tier", "expected_behaviour", "language", "derived_from", "conversation", "turn",
+             "question", "ragas_score", "ragas_status",
              "brief_score", "brief_status", "detailed_score", "detailed_status",
              "decline_brief_score", "decline_brief_status", "decline_detailed_score",
              "decline_detailed_status", "brief_detailed_gap", "tier_flag", config.JUDGE_RELATIONAL_METRIC,

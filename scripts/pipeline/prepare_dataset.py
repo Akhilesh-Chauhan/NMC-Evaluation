@@ -91,6 +91,10 @@ def prepare(run_dir: Path = None) -> Path:
         row["language"] = gt.get("language") or "en"
         if gt.get("derived_from"):
             row["derived_from"] = gt["derived_from"]
+        # v3.8 tier K: one turn of a chat window (the capture row brings the thread as `history`)
+        for k in ("conversation", "turn", "question_standalone"):
+            if gt.get(k) not in (None, ""):
+                row[k] = gt[k]
         prepared.append(row)
 
     missing = sorted(set(gt_map) - {r["tc_no"] for r in prepared})
@@ -112,6 +116,9 @@ def prepare(run_dir: Path = None) -> Path:
         langs = {l: sum(1 for r in prepared if r["language"] == l) for l in config.GT_LANGUAGES}
         if any(v for l, v in langs.items() if l != "en"):
             print(f"  Languages:             " + ", ".join(f"{k} {v}" for k, v in langs.items() if v))
+        nconv = sum(1 for r in prepared if r.get("conversation"))
+        if nconv:
+            print(f"  Conversation turns:    {nconv} in {len({r['conversation'] for r in prepared if r.get('conversation')})} windows")
         nb = sum(1 for r in prepared if r.get("brief_contexts"))
         if nb:
             print(f"  Brief-call retrieval differed on {nb} row(s) - kept as brief_contexts for the judge")

@@ -21,6 +21,8 @@ citations in the answer text.
 POST {CHATBOT_API_URL}   headers: x-api-key, content-type, origin, referer
 body: {"query": ..., "max_results": N, "language": "en"|"hi" (the UI's response-language
       toggle, taken from each ground-truth row's `language`), "messages": [...]}
+A tier-K conversation (rows sharing `conversation`, ordered by `turn`) is one chat window: each
+turn is sent with the whole thread so far and no detailed call is made (see one_window).
 response: text/event-stream, one `data: {json}` per line, with types:
     content              answer text chunk  -> concatenated in order
     resources            retrieved chunks   -> contexts + citations
@@ -248,6 +250,9 @@ def build_row(item: dict, raw: dict, kind: str) -> dict:
         "language": item.get("language") or "en",                        # the question's language
         "api_language": raw.get("language", config.CHATBOT_LANGUAGE),    # the toggle it was asked with
     }
+    if raw.get("conversation"):   # one turn of a chat window: the thread it was asked in
+        row["conversation"], row["turn"] = item.get("conversation"), item.get("turn")
+        row["history"] = raw.get("history") or []
     # Same rule as import_langfuse_traces.py: the brief call retrieves on its own, so keep its
     # chunks for the judge whenever they differ from the scored call's.
     if scored is not raw["brief"]:
@@ -263,7 +268,10 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
     workers = workers or config.CHATBOT_WORKERS
     gt = load_ground_truth()
     if only_tc:
-        gt = [g for g in gt if g["tc_no"] in only_tc]
+        wanted = set(only_tc)
+        windows = {g["conversation"] for g in gt if g["tc_no"] in wanted and g.get("conversation")}
+        # a chat window is replayed whole: asking for one turn asks for every turn of its window
+        gt = [g for g in gt if g["tc_no"] in wanted or (g.get("conversation") in windows)]
         if not gt:
             raise SystemExit(f"No such tc_no in the ground truth: {only_tc}")
 
@@ -290,6 +298,28 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
         cache.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
         return tc, raw, False
 
+    def one_window(turns):
+        """One chat window (tier K): the turns in order, each call carrying the whole thread so far,
+        exactly as the UI sends it. No "Get detailed answer" call - the user asks follow-ups instead.
+        Reused from cache only when every turn of the window is cached: re-asking one turn changes
+        the thread the later turns were asked in."""
+        caches = [raw_dir / f"{g['tc_no']}.json" for g in turns]
+        if all(c.exists() for c in caches):
+            cached = [json.loads(c.read_text(encoding="utf-8")) for c in caches]
+            if all(r.get("conversation") for r in cached):
+                return [(g["tc_no"], r, True) for g, r in zip(turns, cached)]
+        history, out = [], []
+        for g in turns:
+            lang = API_LANGUAGE.get(g.get("language") or "en", config.CHATBOT_LANGUAGE)
+            resp = call_api(g["question"], history, lang)
+            raw = {"kind": "brief", "brief": resp, "detailed": None, "language": lang,
+                   "conversation": g["conversation"], "turn": g.get("turn"), "history": list(history)}
+            (raw_dir / f"{g['tc_no']}.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+            history += [{"role": "user", "content": g["question"]},
+                        {"role": "assistant", "content": resp["answer"]}]
+            out.append((g["tc_no"], raw, False))
+        return out
+
     if reparse:
         for item in gt:
             cache = raw_dir / f"{item['tc_no']}.json"
@@ -298,18 +328,27 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
             else:
                 failures.append(f"{item['tc_no']}: no cached response")
     else:
+        singles = [g for g in gt if not g.get("conversation")]
+        windows = {}
+        for g in gt:
+            if g.get("conversation"):
+                windows.setdefault(g["conversation"], []).append(g)
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = {ex.submit(one, g): g["tc_no"] for g in gt}
+            futs = {ex.submit(one, g): g["tc_no"] for g in singles}
+            futs.update({ex.submit(one_window, sorted(turns, key=lambda g: int(g.get("turn") or 0))): cid
+                         for cid, turns in windows.items()})
             for fut in as_completed(futs):
-                tc = futs[fut]
+                key = futs[fut]
                 try:
-                    tc, raw, cached = fut.result()
-                    raw_by_tc[tc] = raw
-                    n_res = len((raw.get("detailed") or raw["brief"]).get("resources") or [])
-                    print(f"    {'cached' if cached else 'asked '}  {tc:8} {n_res:3} resources")
+                    got = fut.result()
+                    for tc, raw, cached in (got if isinstance(got, list) else [got]):
+                        raw_by_tc[tc] = raw
+                        n_res = len((raw.get("detailed") or raw["brief"]).get("resources") or [])
+                        turn = f" (window {raw['conversation']} turn {raw.get('turn')})" if raw.get("conversation") else ""
+                        print(f"    {'cached' if cached else 'asked '}  {tc:8} {n_res:3} resources{turn}")
                 except Exception as e:
-                    failures.append(f"{tc}: {e}")
-                    print(f"    FAILED  {tc}: {e}")
+                    failures.append(f"{key}: {e}")
+                    print(f"    FAILED  {key}: {e}")
 
     rows = []
     for item in gt:
@@ -344,6 +383,7 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
         "questions": len(rows),
         "api_languages": {l: sum(r.get("api_language") == l for r in rows)
                           for l in sorted({r.get("api_language") for r in rows}, key=str)},
+        "conversation_windows": len({r["conversation"] for r in rows if r.get("conversation")}),
         "contexts_per_question": {
             "min": min(n_ctx), "max": max(n_ctx), "mean": round(sum(n_ctx) / len(n_ctx), 1)},
         "context_chars_per_question": {

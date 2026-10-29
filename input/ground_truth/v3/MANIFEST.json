@@ -1,11 +1,11 @@
 {
   "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
-  "label": "v3.7",
-  "frozen_at": "2026-10-29T02:45:21+00:00",
-  "entries": 174,
-  "scored_words": 72532,
-  "supporting_words": 80675,
-  "citations": 1303,
+  "label": "v3.8",
+  "frozen_at": "2026-10-29T03:17:21+00:00",
+  "entries": 189,
+  "scored_words": 79777,
+  "supporting_words": 99559,
+  "citations": 1488,
   "longest_core_words": 799,
   "tiers": {
     "A": 44,
@@ -17,18 +17,19 @@
     "G": 10,
     "H": 9,
     "I": 9,
-    "J": 20
+    "J": 20,
+    "K": 15
   },
   "expected_behaviour": {
-    "answer": 147,
+    "answer": 162,
     "decline": 12,
     "currency_first": 15
   },
   "validator": "PASS",
   "files": {
-    "input/ground_truth/v3/ground_truth_dataset.json": "63bae6a1b6e36c0a08eb20b63be13cb958cf5538e1f0853e928734498fae3d78",
-    "input/ground_truth/v3/ground_truth_dataset.csv": "2927ecafb1448b4e6a0e7951680c9bcca83e91a72dc1fe48b8c359506f577d1b",
-    "input/ground_truth/v3/CHANGELOG.md": "5ce0ec5de7549b7a45b7ab17e6d56a0091c0356d3ffc2ede8437d6cc42b04c49",
+    "input/ground_truth/v3/ground_truth_dataset.json": "4422fdf9a7b7f18f03f567c0f4abc367a4d6493885b8835696509fce8d176a0d",
+    "input/ground_truth/v3/ground_truth_dataset.csv": "a061da2a2a3cf749ad8a4d4a98b93262178cc44c5cc440756de62e9cc5acef08",
+    "input/ground_truth/v3/CHANGELOG.md": "ac4ebe0344230744aec8c22a69c4876491139c8f66223d3799a5af88f9dfeaaa",
     "input/regulatory_status_ledger.json": "1a86c57e4c4563229ebfaa82acdd5d0156b56abe8b56d098fbd7b8905d54aab4"
   },
   "cited_corpus_files": {

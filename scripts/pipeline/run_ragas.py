@@ -79,7 +79,8 @@ class _NoTemperature(LangchainLLMWrapper):
 
 def to_sample(row: dict, with_reference: bool) -> dict:
     s = {
-        "user_input": row["question"],
+        # a conversation turn is scored against what the follow-up means in context, not its wording
+        "user_input": row.get("question_standalone") or row["question"],
         "response": row["answer"],
         "retrieved_contexts": row.get("contexts") or [],
     }

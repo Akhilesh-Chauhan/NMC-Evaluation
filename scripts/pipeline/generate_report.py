@@ -232,6 +232,18 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
                 jd.cell(i, cc).border = border
             jd.row_dimensions[i].height = 56
             i += 1
+            # a conversation turn: the follow-up resolution verdict, one spanning row
+            fv = r.get("followup_resolution")
+            if fv is not None and pd.notna(fv):
+                jd.cell(i, 1, r["tc_no"]).font = Font(bold=True)
+                jd.cell(i, 2, "follow-up").font = Font(bold=True, italic=True, color="666666")
+                fc = jd.cell(i, 3, f"[{fv:g}/5] " + str(r.get("followup_resolution_justification", "") or ""))
+                fc.alignment = Alignment(wrap_text=True, vertical="top")
+                jd.merge_cells(start_row=i, start_column=3, end_row=i, end_column=len(PAIRED) + 3)
+                for cc in range(1, len(PAIRED) + 4):
+                    jd.cell(i, cc).border = border
+                jd.row_dimensions[i].height = 56
+                i += 1
 
         # ---- the decline check: its own criteria, so its own sheet ----------
         dj = judge_df[judge_df["tc_no"].isin(dec_tcs)]
@@ -930,6 +942,30 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
                      f'{cells}<td class="prose">{esc(fab) or "none"}</td></tr>')
         h.append('</tbody></table></div></div></div>')
 
+    # ---- row 2d: conversations (tier K) - one chat window each, scored per turn ----------
+    conv = df["conversation"].fillna("").astype(str).str.strip() if "conversation" in df.columns else pd.Series([], dtype=str)
+    if conv.ne("").any():
+        cdf = df[conv.ne("")].copy()
+        cdf["turn"] = pd.to_numeric(cdf["turn"], errors="coerce")
+        h.append(f'<div class="grid"><div class="panel c12"><div class="ph"><span>Conversations: follow-up turns in one chat window</span>'
+                 f'<span class="r">{cdf["conversation"].nunique()} windows, {len(cdf)} turns · scored per turn; follow-up resolution is never averaged</span></div>'
+                 f'<div class="pb tight"><table><thead><tr><th>Window</th><th class="n">Turn</th><th>Asked as</th>'
+                 f'<th class="n">RAGAS</th><th class="n">Answer</th><th class="n">Follow-up</th></tr></thead><tbody>')
+        for cid, g in cdf.sort_values(["conversation", "turn"]).groupby("conversation", sort=False):
+            for i, (_, r) in enumerate(g.iterrows()):
+                fu = r.get("followup_resolution")
+                fu_cell = _mark(fu, HI, LO, 5.0, "{:.0f}") if not _isna(fu) else '<span class="mk z">—</span>'
+                lang_note = ' <span class="sm">(in Hindi)</span>' if str(r.get("language") or "") == "hi" else ""
+                turn = "—" if _isna(r["turn"]) else int(r["turn"])
+                h.append(f'<tr><td class="tc">{esc(cid) if i == 0 else ""}</td><td class="n">{turn}</td>'
+                         f'<td class="prose"><a href="#q-{esc(r["tc_no"])}">{esc(r["tc_no"])}</a> · {esc(str(r.get("question", ""))[:120])}{lang_note}</td>'
+                         f'<td class="n">{_mark(r.get("ragas_score"), HI, LO)}</td><td class="n">{_mark(r.get("brief_score"), HI, LO)}</td>'
+                         f'<td class="n">{fu_cell}</td></tr>')
+        h.append('</tbody></table></div><div class="note pad">Each window is one chat: every turn was sent with the whole '
+                 'thread so far, as the UI does, and no "Get detailed answer" call was made. Answer is the judge\'s five criteria on '
+                 'that turn\'s reply; Follow-up (0–5, turns 2 on) is whether the reply read the follow-up in the light of the '
+                 'conversation (BRD FR-LCF-002). RAGAS scores each turn against the follow-up\'s standalone meaning.</div></div></div>')
+
     # ---- row 3: retrieval · weaker · divergence -------------------------------
     h.append('<div class="grid">')
     if "n_contexts" in df.columns:
@@ -1066,7 +1102,19 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
             h.append(f'<div class="ev disagree"><div class="hd"><span>RAGAS and the judge disagree: {esc(flag)}</span></div>'
                      f'<div class="bd">{esc(r.get("divergence_reason", ""))}</div></div>')
         ba, da = p.get("brief_answer") or "", p.get("answer") or ""
-        if ba or da:
+        if p.get("conversation"):
+            # one turn of a chat window: the thread it was asked in, then the single reply
+            hist = p.get("history") or []
+            if hist:
+                h.append(f'<div class="ev"><div class="hd"><span>Conversation so far · window {esc(p["conversation"])}, '
+                         f'turn {esc(p.get("turn", ""))}</span><span class="len">{len(hist) // 2} earlier turn(s)</span></div><div class="bd">'
+                         + "\n\n".join(("USER: " if m.get("role") == "user" else "CHATBOT: ") + md(m.get("content", "")) for m in hist)
+                         + '</div></div>')
+            if p.get("question_standalone"):
+                h.append(f'<div class="note" style="padding:6px 0 8px">Meaning in context: {esc(p["question_standalone"])}</div>')
+            h.append(f'<div class="pair"><div class="ev brief"><div class="hd"><span>Reply, turn {esc(p.get("turn", ""))}</span>'
+                     f'<span class="len">{len(da):,} characters</span></div><div class="bd">{md(da)}</div></div></div>')
+        elif ba or da:
             h.append('<div class="pair">')
             if ba:
                 h.append(f'<div class="ev brief"><div class="hd"><span>Brief answer</span><span class="len">{len(ba):,} characters</span></div><div class="bd">{md(ba)}</div></div>')
@@ -1097,6 +1145,9 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
             lv, lj = j.get("layering_value"), str(j.get("layering_value_justification", "") or "")
             if lj.strip() or not _isna(lv):
                 rows_j.append(f'<tr><td><b>layering value</b></td><td>both</td><td class="n">{_mark(lv, HI, LO, 5.0, "{:.0f}")}</td><td class="prose">{esc(lj)}</td></tr>')
+            fv, fj = j.get("followup_resolution"), str(j.get("followup_resolution_justification", "") or "")
+            if not _isna(fv) or (fj.strip() and fj.lower() != "nan"):
+                rows_j.append(f'<tr><td><b>follow-up resolution</b></td><td>turn</td><td class="n">{_mark(fv, HI, LO, 5.0, "{:.0f}")}</td><td class="prose">{esc(fj)}</td></tr>')
             if rows_j:
                 h.append('<h3>Judge reasoning</h3><table><thead><tr><th>Criterion</th><th>Answer</th><th class="n">Score</th><th>Why</th></tr></thead><tbody>'
                          + "".join(rows_j) + '</tbody></table>')
@@ -1116,6 +1167,10 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
             src_tc = str(r.get("derived_from", "") or p.get("derived_from", "") or "").strip()
             link = f' · English original <a href="#q-{esc(src_tc)}">{esc(src_tc)}</a>' if src_tc and src_tc != "nan" else ""
             chips.append(f'<span class="chip">{"Hindi" if lang_v == "hi" else esc(lang_v)}{link}</span>')
+        conv_v = str(r.get("conversation", "") or p.get("conversation", "") or "").strip()
+        if conv_v and conv_v != "nan":
+            turn_v = str(r.get("turn", "") or p.get("turn", "") or "").split(".")[0]
+            chips.append(f'<span class="chip">conversation {esc(conv_v)} · turn {esc(turn_v)} · one chat window, no detailed call</span>')
         beh_v = str(r.get("expected_behaviour", "") or p.get("expected_behaviour", "") or "").strip()
         if beh_v and beh_v.lower() != "nan" and beh_v != "answer":
             chips.append(f'<span class="chip warn">expected behaviour: {esc(beh_v.replace("_", " "))}</span>')

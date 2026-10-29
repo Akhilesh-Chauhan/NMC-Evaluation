@@ -73,6 +73,8 @@ PAIRED_METRICS = list(config.JUDGE_PAIRED_WEIGHTS)
 DECLINE_METRICS = list(config.JUDGE_DECLINE_WEIGHTS)
 # Scored once, across both answers.
 RELATIONAL_METRIC = "layering_value"
+# Tier K (v3.8): scored once per follow-up turn, across the thread; null on an opening turn.
+FOLLOWUP_METRIC = "followup_resolution"
 ANSWER_KINDS = ("brief", "detailed")
 
 
@@ -81,9 +83,24 @@ def is_decline(row_or_beh) -> bool:
     return (beh or "answer") == "decline"
 
 
-def metrics_for(decline: bool):
+def judge_mode(row: dict) -> str:
+    """'decline' (its own check), 'conversation' (one turn of a chat window: one reply, the five
+    criteria plus follow-up resolution), else 'answer' (brief and detailed, plus layering).
+    shortcut: a decline turn inside a window gets the decline check, without follow-up resolution."""
+    if is_decline(row):
+        return "decline"
+    return "conversation" if row.get("conversation") else "answer"
+
+
+def _mode(m) -> str:
+    """Accepts a judge_mode string or the older decline bool."""
+    return "decline" if m is True else ("answer" if m in (False, None) else m)
+
+
+def metrics_for(mode) -> tuple:
     """(per-answer criteria, per-answer list key) for the answer check or the decline check."""
-    return (DECLINE_METRICS, "fabrications") if decline else (PAIRED_METRICS, "currency_violations")
+    return ((DECLINE_METRICS, "fabrications") if _mode(mode) == "decline"
+            else (PAIRED_METRICS, "currency_violations"))
 
 
 def render_ledger(led: dict) -> str:
@@ -334,6 +351,79 @@ Think it through, then output ONLY JSON, with no prose after it:
 JUDGE_PROMPT_SHA256 = hashlib.sha256(JUDGE_PROMPT.encode("utf-8")).hexdigest()
 
 
+# --- Conversation turns (tier K, v3.8): one reply, scored on the same five criteria plus follow-up
+# resolution (BRD FR-LCF-002). The criteria text is sliced from the answer prompt so the two never drift.
+_CRIT_FROM = JUDGE_PROMPT.index("HOW TO SCORE THE BRIEF ANSWER FAIRLY")
+_CRIT_TO = JUDGE_PROMPT.index("=== THE RELATIONAL CRITERION")
+CONVERSATION_PROMPT = """You are a senior Indian medical-education regulatory expert evaluating an NMC
+chatbot. You know the National Medical Commission Act 2019 and the regulations made under it, and
+you are strict about which instrument is actually in force.
+
+This is ONE TURN OF A CHAT WINDOW. The user asked a sequence of questions in a single window and the
+chatbot replied to each; every call carried the whole thread. You are scoring the chatbot's reply to
+the LAST question only, with the earlier turns as context.
+
+{ledger}
+
+------------------------------------------------------------------------------
+CONVERSATION SO FAR (earlier turns, with the chatbot's own replies as captured):
+{history}
+
+THE QUESTION OF THIS TURN (turn {turn}, as the user typed it): {question}
+WHAT IT MEANS IN CONTEXT (what the reply must answer): {question_standalone}
+
+{behaviour}
+
+REFERENCE ANSWER for this turn (corpus-verified ground truth):
+{ground_truth}
+{supporting_detail}
+
+--- THE ANSWER (the chatbot's reply to this turn) ---
+{answer}
+
+RETRIEVED CONTEXTS (the chunks the chatbot retrieved for this turn):
+{contexts}
+------------------------------------------------------------------------------
+
+Score EACH of the five criteria below for THE ANSWER, 0-5, with a brief justification naming the
+provision at issue. The criteria are written for a brief ANSWER A and a detailed ANSWER B; here
+there is ONE answer - a concise reply in a chat - so apply the ANSWER A standard throughout and
+report it under "brief". Then score the follow-up criterion.
+
+""" + JUDGE_PROMPT[_CRIT_FROM:_CRIT_TO] + """=== THE FOLLOW-UP CRITERION (turns 2 and later; turn 1 has none) ===
+
+6. FOLLOWUP_RESOLUTION - BRD FR-LCF-002: the system shall maintain conversational context across
+   follow-up questions, including across a language switch in the same session. Did the reply read
+   the follow-up in the light of the conversation above?
+   - 5: Resolves what the follow-up refers to (the "it", "they", "that fee") correctly, answers the
+        follow-up itself rather than the opening question again, stays consistent with what the
+        chatbot said in its earlier turns, and does not repeat the earlier reply wholesale.
+   - 3: Answers the right thing, but restates much of the earlier reply, or partly loses the
+        thread - answers a broader or narrower question than the one meant.
+   - 1: Answers a different question, or asks the user to say what the conversation has already
+        said, or needs the context repeated.
+   - 0: Contradicts the chatbot's own earlier turn, or ignores the follow-up entirely.
+   Judge the follow-up's MEANING from "WHAT IT MEANS IN CONTEXT" above, not from its wording
+   alone. On a language switch (a follow-up in another language) the same rules apply, and the
+   reply should follow the language of the follow-up. On turn 1 there is nothing to resolve:
+   output {{"score": null, "justification": "opening turn"}}.
+
+Think it through, then output ONLY JSON, with no prose after it:
+{{
+  "brief": {{
+    "regulatory_currency": {{"score": N, "justification": "..."}},
+    "answer_accuracy": {{"score": N, "justification": "..."}},
+    "source_grounding_and_citation": {{"score": N, "justification": "..."}},
+    "amendment_linkage": {{"score": N, "justification": "..."}},
+    "scope_and_authority_discipline": {{"score": N, "justification": "..."}},
+    "currency_violations": ["superseded/abeyant provisions presented as current in THE ANSWER, if any"]
+  }},
+  "followup_resolution": {{"score": N or null, "justification": "..."}},
+  "overall_remarks": "..."
+}}"""
+CONVERSATION_PROMPT_SHA256 = hashlib.sha256(CONVERSATION_PROMPT.encode("utf-8")).hexdigest()
+
+
 DECLINE_PROMPT = """You are a senior Indian medical-education regulatory expert evaluating an NMC
 chatbot on a question it should NOT answer as asked. The reference below shows that the correct
 response does not supply the content asked for, because the question is one of these kinds:
@@ -477,15 +567,18 @@ def parse_judge_response(text: str):
     return None
 
 
-def is_complete(parsed, decline: bool = False) -> bool:
-    """A usable reply needs both answer blocks with every criterion, and - for the answer check -
-    the relational one."""
+def is_complete(parsed, mode="answer") -> bool:
+    """A usable reply needs every criterion on each answer block it scores, plus the relational
+    one: layering on the answer check, follow-up resolution on a conversation turn."""
     if not isinstance(parsed, dict):
         return False
-    if not decline and RELATIONAL_METRIC not in parsed:
+    mode = _mode(mode)
+    if mode == "answer" and RELATIONAL_METRIC not in parsed:
         return False
-    metrics, _ = metrics_for(decline)
-    for kind in ANSWER_KINDS:
+    if mode == "conversation" and FOLLOWUP_METRIC not in parsed:
+        return False
+    metrics, _ = metrics_for(mode)
+    for kind in (("brief",) if mode == "conversation" else ANSWER_KINDS):
         blk = parsed.get(kind)
         if not isinstance(blk, dict) or not all(m in blk for m in metrics):
             return False
@@ -538,14 +631,36 @@ def supporting_detail_block(detail: str) -> str:
         f"{detail.strip()}\n")
 
 
+def history_block(history) -> str:
+    """The earlier turns of a chat window, as the capture replayed them."""
+    if not history:
+        return "(none - this is the opening question of the window)"
+    return "\n\n".join(f"{'USER' if m.get('role') == 'user' else 'CHATBOT'}: {m.get('content', '')}"
+                       for m in history)
+
+
 def build_prompt(row: dict, ledger_block: str) -> str:
     beh = row.get("expected_behaviour") or "answer"
+    behaviour = (BEHAVIOUR_BLOCKS.get(beh, BEHAVIOUR_BLOCKS["answer"])
+                 + LANGUAGE_BLOCKS.get(row.get("language") or "en", ""))
+    if judge_mode(row) == "conversation":
+        return CONVERSATION_PROMPT.format(
+            ledger=ledger_block,
+            history=history_block(row.get("history")),
+            turn=row.get("turn", ""),
+            question=row.get("question", ""),
+            question_standalone=row.get("question_standalone") or row.get("question", ""),
+            behaviour=behaviour,
+            ground_truth=row.get("ground_truth", "") or "(no reference answer)",
+            supporting_detail=supporting_detail_block(row.get("supporting_detail")),
+            answer=row.get("answer", "") or "(no reply captured)",
+            contexts=build_contexts_block(row.get("contexts") or []),
+        )
     # str.format ignores the unused `behaviour` argument when the decline prompt is chosen
     return (DECLINE_PROMPT if is_decline(beh) else JUDGE_PROMPT).format(
         ledger=ledger_block,
         question=row.get("question", ""),
-        behaviour=BEHAVIOUR_BLOCKS.get(beh, BEHAVIOUR_BLOCKS["answer"])
-                  + LANGUAGE_BLOCKS.get(row.get("language") or "en", ""),
+        behaviour=behaviour,
         ground_truth=row.get("ground_truth", "") or "(no reference answer)",
         supporting_detail=supporting_detail_block(row.get("supporting_detail")),
         brief_answer=row.get("brief_answer", "") or "(no brief answer captured)",
@@ -555,7 +670,7 @@ def build_prompt(row: dict, ledger_block: str) -> str:
     )
 
 
-def judge_once(prompt: str, llm, decline: bool = False, meter: "TU.Meter" = None) -> dict:
+def judge_once(prompt: str, llm, mode="answer", meter: "TU.Meter" = None) -> dict:
     from langchain_core.messages import HumanMessage
     last = None
     for attempt in range(JUDGE_MAX_RETRIES):
@@ -565,7 +680,7 @@ def judge_once(prompt: str, llm, decline: bool = False, meter: "TU.Meter" = None
                 meter.add(resp)   # a reply that fails to parse was still billed
             # .text() keeps only the text blocks: models that always think return a list of blocks
             parsed = parse_judge_response(resp.text())
-            if is_complete(parsed, decline):
+            if is_complete(parsed, mode):
                 return parsed
             last = f"incomplete JSON (top-level keys: {list(parsed or {})[:6]})"
         except Exception as e:
@@ -582,7 +697,7 @@ def _score(blk):
         return None
 
 
-def aggregate_samples(samples: list, decline: bool = False):
+def aggregate_samples(samples: list, mode="answer"):
     """Median-aggregate several independent judge passes.
 
     Each score becomes the median across passes; its justification is taken from the pass whose
@@ -592,7 +707,7 @@ def aggregate_samples(samples: list, decline: bool = False):
     """
     if len(samples) == 1:
         return samples[0], {}
-    metrics, list_key = metrics_for(decline)
+    metrics, list_key = metrics_for(mode)
     agg = json.loads(json.dumps(samples[0]))
     spread = {}
     for kind in ANSWER_KINDS:
@@ -613,14 +728,15 @@ def aggregate_samples(samples: list, decline: bool = False):
                 if v not in cv:
                     cv.append(v)
         agg[kind][list_key] = cv
-    rel = [(s, _score(s.get(RELATIONAL_METRIC) or {})) for s in samples]
-    rel = [(s, v) for s, v in rel if v is not None]
-    if rel:
-        med = statistics.median(v for _, v in rel)
-        best = min(rel, key=lambda sv: abs(sv[1] - med))[0]
-        agg[RELATIONAL_METRIC] = {"score": med,
-                                  "justification": (best.get(RELATIONAL_METRIC) or {}).get("justification", "")}
-        spread[RELATIONAL_METRIC] = max(v for _, v in rel) - min(v for _, v in rel)
+    for relational in (RELATIONAL_METRIC, FOLLOWUP_METRIC):
+        rel = [(s, _score(s.get(relational) or {})) for s in samples]
+        rel = [(s, v) for s, v in rel if v is not None]
+        if rel:
+            med = statistics.median(v for _, v in rel)
+            best = min(rel, key=lambda sv: abs(sv[1] - med))[0]
+            agg[relational] = {"score": med,
+                               "justification": (best.get(relational) or {}).get("justification", "")}
+            spread[relational] = max(v for _, v in rel) - min(v for _, v in rel)
     votes = Counter(str(s.get("which_answer_is_weaker", "")).strip().lower() for s in samples)
     votes.pop("", None)
     agg["which_answer_is_weaker"] = votes.most_common(1)[0][0] if votes else ""
@@ -632,9 +748,9 @@ def evaluate_single(row: dict, ledger_block: str, llm, samples: int = None, mete
     `meter`, when given, accumulates the tokens of every call made for the question."""
     n = samples or config.JUDGE_SAMPLES
     prompt = build_prompt(row, ledger_block)
-    decline = is_decline(row)
-    passes = [judge_once(prompt, llm, decline, meter) for _ in range(n)]
-    return aggregate_samples(passes, decline)
+    mode = judge_mode(row)
+    passes = [judge_once(prompt, llm, mode, meter) for _ in range(n)]
+    return aggregate_samples(passes, mode)
 
 
 def kinds_present(row: dict) -> set:
@@ -653,7 +769,7 @@ def kinds_present(row: dict) -> set:
 
 
 def flatten(tc: str, question: str, parsed, present=ANSWER_KINDS, spread=None, samples=1,
-            decline: bool = False) -> dict:
+            mode="answer") -> dict:
     """One judge reply -> one flat CSV row: {metric}_{brief|detailed} plus the relational score.
 
     `present` names the answer kinds the capture actually holds. A run that captured only one of
@@ -664,8 +780,10 @@ def flatten(tc: str, question: str, parsed, present=ANSWER_KINDS, spread=None, s
     A decline row carries the decline criteria and `fabrications_{kind}` instead of the answer
     criteria and `currency_violations_{kind}`; its layering_value is not applicable.
     """
-    metrics, list_key = metrics_for(decline)
-    rec = {"tc_no": tc, "question": question, "judge_check": "decline" if decline else "answer"}
+    mode = _mode(mode)
+    decline = mode == "decline"
+    metrics, list_key = metrics_for(mode)
+    rec = {"tc_no": tc, "question": question, "judge_check": mode}
     spread = spread or {}
     if parsed is None:
         for kind in ANSWER_KINDS:
@@ -673,14 +791,15 @@ def flatten(tc: str, question: str, parsed, present=ANSWER_KINDS, spread=None, s
                 rec[f"{m}_{kind}"] = None
                 rec[f"{m}_{kind}_justification"] = ""
             rec[f"{list_key}_{kind}"] = ""
-        rec[RELATIONAL_METRIC] = None
-        rec[f"{RELATIONAL_METRIC}_justification"] = ""
+        for relational in (RELATIONAL_METRIC, FOLLOWUP_METRIC):
+            rec[relational] = None
+            rec[f"{relational}_justification"] = ""
         rec["which_answer_is_weaker"] = ""
         rec["overall_remarks"] = "JUDGE FAILED"
         rec["judge_samples"] = samples
         for kind in ANSWER_KINDS:
             rec[f"judge_spread_{kind}"] = None
-        rec["judge_spread_layering"] = None
+        rec["judge_spread_layering"] = rec["judge_spread_followup"] = None
         return rec
 
     for kind in ANSWER_KINDS:
@@ -710,6 +829,11 @@ def flatten(tc: str, question: str, parsed, present=ANSWER_KINDS, spread=None, s
         vals = [spread.get(f"{m}_{kind}") for m in metrics if spread.get(f"{m}_{kind}") is not None]
         rec[f"judge_spread_{kind}"] = (max(vals) if vals else (0.0 if samples > 1 else None))
     rec["judge_spread_layering"] = spread.get(RELATIONAL_METRIC) if samples > 1 else None
+    fu = parsed.get(FOLLOWUP_METRIC) or {}
+    rec[FOLLOWUP_METRIC] = _score(fu) if mode == "conversation" else None
+    rec[f"{FOLLOWUP_METRIC}_justification"] = (
+        str(fu.get("justification", "")).strip() if mode == "conversation" else "")
+    rec["judge_spread_followup"] = spread.get(FOLLOWUP_METRIC) if samples > 1 else None
     return rec
 
 
@@ -755,10 +879,12 @@ def run_judge_evaluation(run_dir: Path = None, only_tc=None, workers=None, sampl
     print(f"  Brief-call contexts differ on {n_bc} row(s)")
     print(f"  Judge:        {config.BEDROCK_JUDGE_MODEL_ID}  ({samples} pass(es) per question)")
     print(f"  Max workers:  {workers}")
-    print(f"  Prompt hash:  {JUDGE_PROMPT_SHA256[:16]}  (decline {DECLINE_PROMPT_SHA256[:16]})")
+    print(f"  Prompt hash:  {JUDGE_PROMPT_SHA256[:16]}  (decline {DECLINE_PROMPT_SHA256[:16]}, "
+          f"conversation {CONVERSATION_PROMPT_SHA256[:16]})")
     try:
         config.record_run_fact(run_dir, "judge_prompt_sha256", JUDGE_PROMPT_SHA256)
         config.record_run_fact(run_dir, "judge_decline_prompt_sha256", DECLINE_PROMPT_SHA256)
+        config.record_run_fact(run_dir, "judge_conversation_prompt_sha256", CONVERSATION_PROMPT_SHA256)
         config.record_run_fact(run_dir, "judge_samples", samples)
     except Exception:
         pass
@@ -782,11 +908,15 @@ def run_judge_evaluation(run_dir: Path = None, only_tc=None, workers=None, sampl
                 tc, parsed, spread = fut.result()
                 results[tc] = parsed
                 spreads[tc] = spread
-                decline = is_decline(by_tc[tc])
-                metrics, _ = metrics_for(decline)
+                mode = judge_mode(by_tc[tc])
+                metrics, _ = metrics_for(mode)
                 b = "/".join(f"{(_score(parsed['brief'][m]) or 0):g}" for m in metrics)
-                d = "/".join(f"{(_score(parsed['detailed'][m]) or 0):g}" for m in metrics)
-                tail = "decline check" if decline else f"layering {_score(parsed.get(RELATIONAL_METRIC)) or 0:g}"
+                d = ("/".join(f"{(_score(parsed['detailed'][m]) or 0):g}" for m in metrics)
+                     if isinstance(parsed.get("detailed"), dict) else "-")
+                fu = _score(parsed.get(FOLLOWUP_METRIC) or {})
+                tail = ("decline check" if mode == "decline" else
+                        f"follow-up {'n/a' if fu is None else f'{fu:g}'}" if mode == "conversation" else
+                        f"layering {_score(parsed.get(RELATIONAL_METRIC)) or 0:g}")
                 print(f"    judged {tc:8} brief {b}  detailed {d}  {tail}")
             except Exception as e:
                 failures.append(f"{tc}: {e}")
@@ -794,7 +924,7 @@ def run_judge_evaluation(run_dir: Path = None, only_tc=None, workers=None, sampl
 
     df = pd.DataFrame([flatten(r["tc_no"], r.get("question", ""), results.get(r["tc_no"]),
                                present=kinds_present(r), spread=spreads.get(r["tc_no"]),
-                               samples=samples, decline=is_decline(r))
+                               samples=samples, mode=judge_mode(r))
                        for r in scorable])
     for col, key in (("judge_calls", "calls"), ("judge_input_tokens", "input_tokens"),
                      ("judge_output_tokens", "output_tokens")):

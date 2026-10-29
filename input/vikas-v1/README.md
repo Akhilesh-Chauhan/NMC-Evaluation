@@ -58,6 +58,7 @@ questions.
 routing brief + detailed on every row, **READY** (TC-Q137's empty retrieval is exempt as a decline
 row since the decline check was added on 26 Oct). Evaluated 27 Oct: `runs/2026-10-27_vikas-v1_run1`.
 
-Predates ground truth **v3.7** (29 Oct): the 20 Hindi and Hinglish rows TC-Q155–Q174 are not in this
-capture, so against v3.7 the readiness check reports 154 of 174. They need their own capture, which
-the fetcher makes with the Hindi toggle for the `hi` rows.
+Predates ground truth **v3.7 and v3.8** (29 Oct): the 20 Hindi and Hinglish rows TC-Q155–Q174 and the
+15 conversation turns TC-Q175–Q189 are not in this capture, so against v3.8 the readiness check reports
+154 of 189. They need their own capture (`vikas-v2`), which the fetcher makes with the Hindi toggle for
+the `hi` rows and as one chat window per conversation.

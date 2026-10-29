@@ -44,16 +44,22 @@ weights recall of the reference (beta 2) instead of penalising the detailed answ
 FRAMEWORK_REFERENCE "Aligned to this chatbot". Not comparable with run1 on those two metrics.
 (3) **Capture per language**: the fetcher sends the UI toggle's `language` field from each row (`hi`
 for Hindi rows, `en` otherwise) and records it as `api_language`; the judge is told the expected
-language (BRD FR-KRC-006) and scores a wrong-language answer down on scope. `input/vikas-v1` predates
-v3.7 (154 of 174), so the 20 new rows need a capture before the next run.
+language (BRD FR-KRC-006) and scores a wrong-language answer down on scope. (4) **Conversations,
+ground truth v3.8**: tier K, TC-Q175–Q189 — five chat windows of three turns (NExT, studying
+abroad, setting up a college, professional conduct, RTI with a switch to Hindi on the last turn),
+where the user asks follow-ups instead of "Get detailed answer". The fetcher replays each window
+whole with the thread; the judge scores each reply on the five criteria plus a separate
+`followup_resolution` (0–5, BRD FR-LCF-002) from turn 2; RAGAS scores a turn against its standalone
+meaning; the report has a Conversations panel. `input/vikas-v1` predates both (154 of 189), so the
+35 new rows need a capture before the next run.
 
 | Item | State |
 |---|---|
-| Ground truth **v3.7** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 174 entries (154 + tier J: 10 Hindi, 10 Hinglish), 72,532 scored words, 1,303 citations, longest core 799 words, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
+| Ground truth **v3.8** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 79,777 scored words, 1,488 citations, longest core 799 words, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
 | Ground truth v2 (frozen at v2.1) / v1 (frozen at v1.2) | untouched |
 | Status ledger | `input/regulatory_status_ledger.json` — 68 facts; the 1916 Act recorded as repealed (Act 23 of 2016); CBME Guidelines 2024 recorded as superseding the 2023 Guidelines |
 | Client-claims register | 75 entries; every entry typed; four April-2026 entries withdrawn with resolutions; TC-Q20 confirmed real |
-| Custom judge | five paired criteria (`regulatory_currency` 0.30, `answer_accuracy` 0.25, `source_grounding_and_citation` 0.20, `amendment_linkage` 0.15, `scope_and_authority_discipline` 0.10) + `layering_value`; told the expected behaviour; sees the brief call's own chunks; `JUDGE_SAMPLES` for median-of-N |
+| Custom judge | five paired criteria (`regulatory_currency` 0.30, `answer_accuracy` 0.25, `source_grounding_and_citation` 0.20, `amendment_linkage` 0.15, `scope_and_authority_discipline` 0.10) + `layering_value`; told the expected behaviour and (tier J) the language; sees the brief call's own chunks; `JUDGE_SAMPLES` for median-of-N; a tier-K conversation turn gets its own prompt — one reply, the five criteria + `followup_resolution` (BRD FR-LCF-002) |
 | RAGAS | five metrics on the detailed answer; not run on decline questions (they have the decline check); NaN rows re-run; from 29 Oct `answer_relevancy` treats only a whole-answer evasion as noncommittal and `answer_correctness` uses F-beta 2 (recall of the reference), so those two are not comparable with run1 |
 | Gates | `scripts/ground_truth/validate_ground_truth.py --manifest`, `scripts/ground_truth/audit_reference_tokens.py`, `scripts/tools/check_input_ready.py`, `scripts/tools/check_bedrock.py`, `scripts/tools/check_new_documents.py` |
 | Script layout (5 Oct) | `scripts/pipeline/` (Steps 1–5), `scripts/tools/`, `scripts/ground_truth/`, `scripts/common/` — same shape as the MoSJE and DoE evaluations; `scripts/README.md` lists every script; `main.py` now writes `logs/pipeline_<input>.log` and `./watch_run.sh 30` follows a run |
@@ -101,10 +107,12 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 
 ## Still to do, in order
 
-0. **Capture the 20 language rows, then run.** `fetch_chatbot_responses.py` on the v3.7 set makes
-   the Hindi rows with the Hindi toggle on its own; name the capture for whoever produced the build
-   (`vikas-v2` if it is Vikas's multilingual build). Then `check_input_ready.py` and `main.py`.
-   Read tier J against the ten English originals (`derived_from`), and note that RAGAS
+0. **Capture the 35 new rows (20 language, 15 conversation turns), then run.**
+   `fetch_chatbot_responses.py` on the v3.8 set makes the Hindi rows with the Hindi toggle and
+   replays each conversation window whole on its own; the capture is `vikas-v2` (started 29 Oct,
+   paused by the user before any row was saved). Then `check_input_ready.py` and `main.py`.
+   Read tier J against the ten English originals (`derived_from`), tier K window by window in the
+   report's Conversations panel, and note that RAGAS
    answer_relevancy and answer_correctness changed on 29 Oct, so compare those two with run1 only
    in direction. The judge model in `.env` must be one of the account's inference profiles.
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or

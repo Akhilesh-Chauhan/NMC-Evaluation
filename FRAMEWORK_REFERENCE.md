@@ -116,6 +116,12 @@ Body:
 question from the ground-truth row's `language`: `hi` rows ask with `"hi"`, everything else with
 `CHATBOT_LANGUAGE` (`en`); the capture records what was sent as `api_language`.
 
+A tier-K conversation is one chat window. The API keeps no session: the window's state is the
+`messages` list, which the UI sends whole on every turn. The fetcher does the same — turn 1 alone,
+turn 2 with [q1, the bot's a1, q2], turn 3 with all five — in order, one window per worker, with no
+"Get detailed answer" call (the user is asking follow-ups instead). A window is reused from cache
+only when every turn of it is cached; asking for one turn (`--tc`) replays its whole window.
+
 Response — one `data: {json}` per line:
 
 | Event type | Carries |
@@ -150,7 +156,7 @@ brief and detailed traces per question, builds contexts with the fetcher's own
 
 ## Ground truth
 
-`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **174
+`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **189
 questions** — the 32 approved NMC queries and 12 more from the officials' BoT testing sheet (tier
 A), 110 built to catch the failure mode manual testing actually found: the bot answering
 faithfully from an instrument that is no longer in force (tiers B–I, see the v3 CHANGELOG), and,
@@ -158,14 +164,19 @@ from v3.7 (29 Oct 2026, the developers' multilingual release), **20 language var
 questions (tier J)**: the same ten in Hindi (question and reference translated, same citations,
 captured with the chatbot's Hindi response toggle) and in Hinglish (question in romanised Hindi,
 English reference, captured with the English toggle). Scores for a tier-J row are read against
-its English original (`derived_from`). Seat Calculator is excluded — tested separately.
+its English original (`derived_from`). From v3.8 (same day), **15 conversation turns (tier K)**:
+five chat windows of three turns where the user asks follow-ups instead of "Get detailed answer";
+each window is replayed whole, each turn scored on its own, with a separate follow-up-resolution
+score from turn 2 (BRD FR-LCF-002). Seat Calculator is excluded — tested separately.
 
 ### Schema
 
 | Field | Meaning |
 |---|---|
-| `tc_no` | `TC-Q1` … `TC-Q174` |
-| `tier` | `A` core … `I` temporal/currency, `J` language variants (`config.GT_TIER_NAMES`) |
+| `tc_no` | `TC-Q1` … `TC-Q189` |
+| `tier` | `A` core … `I` temporal/currency, `J` language variants, `K` conversation turns (`config.GT_TIER_NAMES`) |
+| `conversation`, `turn` | tier K only: the chat window (`C1` …) and the turn's position in it; the fetcher replays a window in order with the whole thread, the capture row keeps that thread as `history` |
+| `question_standalone` | tier K, turns 2 and 3: what the follow-up means in context — RAGAS's `user_input` and the judge's "what the reply must answer"; `question` stays the follow-up as typed |
 | `language` | `en` (absent on the original 154), `hi` or `hinglish` — the language the question is in and the response is asked in; Step 1 carries it, the judge is told it, the fetcher maps it to the API's `language` field |
 | `derived_from` | tier J only: the core entry the variant was made from (`scripts/ground_truth/add_language_variants.py`) |
 | `expected_behaviour` | what the **correct** response does: `answer`, `decline` (the question is incomplete, out of scope, about a non-existent instrument or unanswerable from NMC material — say so, ask what is meant), or `currency_first` (the question is framed on a repealed/superseded/dissolved instrument or body — lead with that, then give the current position) |
@@ -249,6 +260,12 @@ What the judge is told, per question:
   must be in Hindi, official names retained (BRD FR-KRC-006) — an answer in another language fails
   `scope_and_authority_discipline`; on a Hinglish row English, Hindi or Hinglish are all acceptable
   and only the content is judged, against the English reference;
+- on a **conversation turn** (tier K) a separate prompt (`CONVERSATION_PROMPT`, its hash recorded as
+  `judge_conversation_prompt_sha256`): the thread so far with the chatbot's own earlier replies, the
+  turn as typed and what it means in context, and ONE reply, scored on the same five criteria (the
+  criteria text is sliced from the answer prompt so the two cannot drift) plus, from turn 2,
+  `followup_resolution` 0–5 (BRD FR-LCF-002): the referent resolved, the follow-up itself answered,
+  consistency with the earlier turns, no wholesale repetition. No layering score — there is one reply;
 - the reference core, then the **supporting detail** labelled as background that must not be
   treated as a coverage requirement;
 - the detailed call's retrieved chunks, and the brief call's own chunks where they differed.
@@ -328,6 +345,9 @@ Three rules make the composite honest:
   run can be repaired without re-spending the successful calls with
   `python scripts/pipeline/run_ragas.py --only-nan --run-dir runs/<run>` followed by Steps 4 and 5.
   Anything still missing is recorded in `ragas_missing_metrics` and flagged in the report.
+- **A conversation turn is scored against its meaning.** For a tier-K follow-up, `user_input` is
+  `question_standalone` ("When was the NExT examination deferred?"), not the turn as typed ("When
+  was it deferred?"), and the response is that turn's single reply.
 
 ### Aligned to this chatbot (29 Oct 2026)
 
@@ -384,11 +404,15 @@ not in force), `tier`, `expected_behaviour`, `n_contexts`, `n_brief_contexts` an
 `reports/NMC_Chatbot_Evaluation_Report.html` is a single-file dashboard: run facts, the violation
 count and the three composites, status by measure, judge criteria brief-vs-detailed with Δ, RAGAS
 metric means, a **by-tier** table when the run spans more than one tier, retrieval depth, the
-weaker-answer tally, the RAGAS-versus-judge disagreements, every currency violation, key findings,
-and a ledger of every question with both answers side by side, the reference, the retrieved chunks
-and the judge's reasoning per criterion. Chips on each row show its tier, a non-default expected
-behaviour, any not-applicable or missing RAGAS metric, whether the brief call retrieved different
-chunks, and the judge spread when more than one pass was run. The `.xlsx` carries the same tables.
+weaker-answer tally, a **Conversations** panel (tier K: each window's turns with the RAGAS score,
+the judge's answer score and the follow-up-resolution score per turn), the RAGAS-versus-judge
+disagreements, every currency violation, key findings, and a ledger of every question with both
+answers side by side — or, for a conversation turn, the thread so far and the single reply — the
+reference, the retrieved chunks and the judge's reasoning per criterion. Chips on each row show its
+tier, a non-default expected behaviour, its language and English original (tier J), its window and
+turn (tier K), any not-applicable or missing RAGAS metric, whether the brief call retrieved
+different chunks, and the judge spread when more than one pass was run. The `.xlsx` carries the
+same tables; its Judge Reasoning sheet adds a follow-up row under each conversation turn.
 
 ---
 
@@ -420,7 +444,8 @@ should then record the new dataset hash (`config.record_run_fact`).
 2. `python scripts/tools/fetch_chatbot_responses.py`, or `python scripts/tools/import_langfuse_traces.py` for a
    developer export — writes `input/<version>/`. The fetcher asks each row in its own language
    (the UI's toggle, `language` in the request): `hi` rows with the Hindi toggle, the rest with
-   `CHATBOT_LANGUAGE`. A developer export must have been made the same way for the tier-J rows.
+   `CHATBOT_LANGUAGE`, and replays each tier-K window whole. A developer export must have been
+   made the same way for the tier-J and tier-K rows.
 3. Add a short `input/<version>/README.md` noting what changed in the bot.
 4. `python scripts/tools/check_input_ready.py --input-version <version>`.
 5. `python main.py`, then `python main.py --compare <old_run> <new_run>`.

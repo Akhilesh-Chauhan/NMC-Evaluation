@@ -120,13 +120,18 @@ WEIGHT_COLUMN_MAP = {
 #   'en' when absent, 'hi' (Hindi question, Hindi reference, asked with the Hindi response toggle),
 #   'hinglish' (romanised-Hindi question, English reference, asked with the English toggle).
 #   derived_from names the core entry a language variant was made from.
-GT_TIERS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J")
+# conversation / turn / question_standalone (v3.8, tier K): one row per turn of a chat window. The
+#   fetcher replays the window turn by turn with the whole thread; `question` is the follow-up as
+#   typed ("When was it deferred?"), `question_standalone` what it means in context (what RAGAS and
+#   the judge score against); the judge adds followup_resolution on turns 2 and later.
+GT_TIERS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K")
 GT_TIER_NAMES = {
     "A": "Core - approved NMC and client query sets", "B": "Supersession pairs",
     "C": "Orphaned superseded instruments", "D": "Abeyance, deleted clauses, drafts",
     "E": "Numeric and thresholds", "F": "Multi-hop", "G": "UG versus PG",
     "H": "Ambiguity and refusal", "I": "Temporal and currency",
     "J": "Language - Hindi and Hinglish variants of core questions",
+    "K": "Conversation - follow-up turns in one chat window",
 }
 GT_LANGUAGES = ("en", "hi", "hinglish")
 EXPECTED_BEHAVIOURS = ("answer", "decline", "currency_first")

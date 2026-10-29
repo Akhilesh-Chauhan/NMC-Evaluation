@@ -34,7 +34,8 @@ from scripts.ground_truth import validate_ground_truth as V
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 NUMBER = re.compile(r"\d[\d,./-]*\d|\d")     # 3,54,000  13.7.2023  2024-25  6(1) -> 6, 1
 CSV_FIELDS = ["tc_no", "tier", "expected_behaviour", "question", "ground_truth", "source_pages",
-              "client_sl", "supporting_detail", "language", "derived_from"]
+              "client_sl", "supporting_detail", "language", "derived_from",
+              "conversation", "turn", "question_standalone"]
 
 HINDI_RULES = """Rules:
 1. Formal Hindi in Devanagari, of the register used in Government of India notifications. Say exactly what the English says: nothing added, nothing dropped, nothing reordered, no commentary.
