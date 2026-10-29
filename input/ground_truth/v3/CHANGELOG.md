@@ -83,7 +83,7 @@ eligibility-reference procedure — went into the core only where the question i
 Q89) and otherwise into the detail of entries that have one; the ledger carries the draft and the
 advertising guidelines for the judge. Longest core stays 799 words.
 
-Totals: 189 entries, 79,777 → **87,899 scored words**, 1,488 → **1,942 citations**, 170 → **187
+Totals: 189 entries, 79,777 → **87,899 scored words**, 1,488 → **1,983 citations**, 170 → **187
 cited corpus files**; validator PASS. Token audit: 2,625 hard tokens checked against the cited
 pages, none missing from the corpus. The audit's uncited-file flags were used to add the
 citations the new sentences needed (the 3 February 2026 extension, the February draft gazette,

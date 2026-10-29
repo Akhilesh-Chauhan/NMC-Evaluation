@@ -55,7 +55,7 @@ meaning; the report has a Conversations panel. `input/vikas-v1` predates both (1
 
 | Item | State |
 |---|---|
-| Ground truth **v3.9** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 87,899 scored words, 1,942 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
+| Ground truth **v3.9** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 87,899 scored words, 1,983 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
 | Ground truth v2 (frozen at v2.1) / v1 (frozen at v1.2) | untouched |
 | Status ledger | `input/regulatory_status_ledger.json` — 68 facts; the 1916 Act recorded as repealed (Act 23 of 2016); CBME Guidelines 2024 recorded as superseding the 2023 Guidelines |
 | Client-claims register | 75 entries; every entry typed; four April-2026 entries withdrawn with resolutions; TC-Q20 confirmed real |

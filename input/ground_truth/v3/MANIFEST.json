@@ -1,7 +1,7 @@
 {
   "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
   "label": "v3.9",
-  "frozen_at": "2026-10-29T12:40:06+00:00",
+  "frozen_at": "2026-10-29T12:40:24+00:00",
   "entries": 189,
   "scored_words": 87899,
   "supporting_words": 106498,
@@ -29,7 +29,7 @@
   "files": {
     "input/ground_truth/v3/ground_truth_dataset.json": "cf43160cde98406296c193b5617e185df0a09f9452cac10b87a1d2c6ea0333ff",
     "input/ground_truth/v3/ground_truth_dataset.csv": "e86407b9de8d8ae0e7ae4b1a8cf9a9a4a236cb9e7739cf3f44375fe8a4ac8274",
-    "input/ground_truth/v3/CHANGELOG.md": "007775f3f449ea479b4c3031be11def43ba2d991a57517839dd19936c001ac18",
+    "input/ground_truth/v3/CHANGELOG.md": "db7f858f2efd827f0b4149c3e51f71c82e7d75aa21fa1970e48b94f8dd4530f6",
     "input/regulatory_status_ledger.json": "d2162cfc034e3c3f8dd20df87a055478cf89d24392b4418a914ab6588add64cc"
   },
   "cited_corpus_files": {
