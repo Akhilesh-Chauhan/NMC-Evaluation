@@ -1,12 +1,66 @@
 # Ground Truth v3 — Changelog
 
-v3 is the full evaluation set: **154 questions**, built on the documents the bot has actually
-ingested, current to **25 September 2026**. It carries v2.1's 44 entries forward unchanged and adds
-110 new ones across eight edge-case tiers.
+v3 is the full evaluation set: **174 questions**, built on the documents the bot has actually
+ingested, current to **25 September 2026**. It carries v2.1's 44 entries forward unchanged, adds
+110 new ones across eight edge-case tiers, and from v3.7 (29 October 2026) 20 Hindi and Hinglish
+variants of ten core questions (tier J).
 
 **v1 is frozen at v1.2** (32 questions, the manual-round reference) and **v2 at v2.1** (44 questions,
 the client-query set). Neither is edited in place, so a score movement can always be attributed to
 either the bot or the reference.
+
+---
+
+## v3.7 (2026-10-29) — multilingual: Hindi and Hinglish variants of ten core questions, 154 → 174
+
+The developers deployed the chatbot's multilingual features on 29 October: a "Response language"
+control beside the input (BRD scope item 3; FR-KRC-006: the system shall respond in the language of
+the query, retaining official terms and proper nouns where no accurate Hindi equivalent exists).
+Hindi had been excluded from the set until now. This version adds tier **J**, 20 entries
+TC-Q155–Q174: the same ten core questions in Hindi and in Hinglish, so the bot's answer in each
+language can be read beside its English answer to the identical question.
+
+| Core entry | Question | Hindi | Hinglish |
+|---|---|---|---|
+| TC-Q13 | When was NExT examination deferred? | TC-Q155 | TC-Q165 |
+| TC-Q26 | How do I get eligibility certificate | TC-Q156 | TC-Q166 |
+| TC-Q28 | How do I submit my grievance | TC-Q157 | TC-Q167 |
+| TC-Q30 | Stipend rules for foreign medical graduates | TC-Q158 | TC-Q168 |
+| TC-Q32 | Official email id of the Secretary of NMC | TC-Q159 | TC-Q169 |
+| TC-Q42 | RTI application fee; charges for copies and inspection | TC-Q160 | TC-Q170 |
+| TC-Q10 | Regulations currently in use for ethical conduct | TC-Q161 | TC-Q171 |
+| TC-Q27 | Clearances required to start an MBBS college | TC-Q162 | TC-Q172 |
+| TC-Q34 | Procedure to renew a Letter of Permission | TC-Q163 | TC-Q173 |
+| TC-Q39 | Qualifications and conditions for a medical teacher | TC-Q164 | TC-Q174 |
+
+The ten were chosen for the spread of users they serve — students, foreign graduates, the public,
+practitioners, institutions, faculty — and for references short enough to stay under the 800-word
+ceiling once translated (the Hindi runs 10–30% more words than the English).
+
+**Hindi rows** (`language: hi`). The question and the scored reference are translations of the
+English, made by `scripts/ground_truth/add_language_variants.py` with `global.anthropic.claude-opus-5-5`
+(run1's judge model; the judge was moved to `in.anthropic.claude-opus-5` later the same day) under
+fixed rules: formal Government-of-India register in Devanagari; every number, date, amount, clause
+and file number kept exactly as written; the official English name of every Act, Regulation, notice,
+body, portal, email and URL retained — as FR-KRC-006 requires of the bot — with a Hindi gloss on
+first mention; paragraphs and bullets in the same order. Each translation was read against its
+original, and checked mechanically: the set of numbers in the Hindi must equal the set in the
+English, and the paragraph and bullet counts match. One correction: TC-Q157 had rendered "dated
+08-07-2025" as "8 जुलाई 2025" and was put back to the written form. Citations are the originals'.
+Where the original carries `supporting_detail` it is carried in English — the judge reads both; it is
+background, not a coverage requirement. A Hindi row is captured with the chatbot's Hindi response
+toggle and scored against the Hindi reference; the judge is told the expected language and fails
+`scope_and_authority_discipline` on an answer that is not in Hindi.
+
+**Hinglish rows** (`language: hinglish`). The question is rewritten the way a user types Hindi in
+Roman script mixed with English ("eligibility certificate kaise milega?"), acronyms and instrument
+names in English; the reference is the English original, unchanged. A Hinglish row is captured with
+the English toggle and scored against the English reference; the judge accepts an answer in English,
+Hindi or Hinglish and judges the content only.
+
+Every new row carries `derived_from`, its core entry, so a tier-J score is always read beside the
+English one. Totals: 174 entries, 72,532 scored words (was 63,687), 1,303 citations (was 1,105),
+longest core 799 words (unchanged). Frozen as v3.7.
 
 ---
 

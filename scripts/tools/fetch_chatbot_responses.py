@@ -19,7 +19,8 @@ citations in the answer text.
 
 --- API shape (discovered from the production curl) --------------------------------------
 POST {CHATBOT_API_URL}   headers: x-api-key, content-type, origin, referer
-body: {"query": ..., "max_results": N, "language": "en", "messages": [...]}
+body: {"query": ..., "max_results": N, "language": "en"|"hi" (the UI's response-language
+      toggle, taken from each ground-truth row's `language`), "messages": [...]}
 response: text/event-stream, one `data: {json}` per line, with types:
     content              answer text chunk  -> concatenated in order
     resources            retrieved chunks   -> contexts + citations
@@ -77,13 +78,19 @@ def api_headers() -> dict:
     return headers
 
 
-def build_payload(question: str, history: list[dict] | None = None) -> dict:
+# The UI's "Response language" control beside the input is this `language` field: codes hi, en, as,
+# bn, ... (chatbot-uat.nmc.org.in page bundle, 29 Oct 2026). A ground-truth row carries the language
+# it is asked in; Hinglish rows are asked with the English toggle and scored against the English reference.
+API_LANGUAGE = {"hi": "hi"}
+
+
+def build_payload(question: str, history: list[dict] | None = None, language: str | None = None) -> dict:
     """Request body. `history` carries the brief turn when asking for the detailed answer."""
     messages = list(history or []) + [{"role": "user", "content": question}]
     return {
         "query": question,
         "max_results": config.CHATBOT_MAX_RESULTS,
-        "language": config.CHATBOT_LANGUAGE,
+        "language": language or config.CHATBOT_LANGUAGE,
         "messages": messages,
     }
 
@@ -126,11 +133,11 @@ def parse_stream(resp) -> dict:
     }
 
 
-def call_api(question: str, history: list[dict] | None = None) -> dict:
+def call_api(question: str, history: list[dict] | None = None, language: str | None = None) -> dict:
     """One streaming call, with retries and exponential back-off."""
     if not config.CHATBOT_API_URL:
         raise SystemExit("CHATBOT_API_URL is not set - add it to .env")
-    payload = build_payload(question, history)
+    payload = build_payload(question, history, language)
     last = None
     for attempt in range(config.CHATBOT_MAX_RETRIES):
         try:
@@ -150,11 +157,13 @@ def call_api(question: str, history: list[dict] | None = None) -> dict:
     raise RuntimeError(f"API failed after {config.CHATBOT_MAX_RETRIES} attempts: {last}")
 
 
-def ask(question: str, kind: str) -> dict:
-    """Ask one question. 'brief' = one call; 'detailed' = brief, then the follow-up call."""
-    brief = call_api(question)
+def ask(question: str, kind: str, language: str | None = None) -> dict:
+    """Ask one question. 'brief' = one call; 'detailed' = brief, then the follow-up call.
+    `language` is the API code the response is asked in - the UI's language toggle."""
+    language = language or config.CHATBOT_LANGUAGE
+    brief = call_api(question, language=language)
     if kind != "detailed":
-        return {"kind": "brief", "brief": brief, "detailed": None}
+        return {"kind": "brief", "brief": brief, "detailed": None, "language": language}
 
     history = [
         {"role": "user", "content": question},
@@ -162,8 +171,9 @@ def ask(question: str, kind: str) -> dict:
     ]
     fu = brief.get("suggested_follow_up")
     detail_q = (fu.get("detail_question") if isinstance(fu, dict) else None) or DETAIL_PREFIX + question
-    detailed = call_api(detail_q, history)
-    return {"kind": "detailed", "brief": brief, "detailed": detailed, "detail_question": detail_q}
+    detailed = call_api(detail_q, history, language)
+    return {"kind": "detailed", "brief": brief, "detailed": detailed, "detail_question": detail_q,
+            "language": language}
 
 
 def _page_label(page_range) -> str:
@@ -235,6 +245,8 @@ def build_row(item: dict, raw: dict, kind: str) -> dict:
         "retrieval_attempts": md.get("retrieval_attempts"),
         "strategies_used": md.get("strategies_used") or [],
         "run_name": config.CHATBOT_VERSION,
+        "language": item.get("language") or "en",                        # the question's language
+        "api_language": raw.get("language", config.CHATBOT_LANGUAGE),    # the toggle it was asked with
     }
     # Same rule as import_langfuse_traces.py: the brief call retrieves on its own, so keep its
     # chunks for the judge whenever they differ from the scored call's.
@@ -268,12 +280,13 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
 
     def one(item):
         tc = item["tc_no"]
+        lang = API_LANGUAGE.get(item.get("language") or "en", config.CHATBOT_LANGUAGE)
         cache = raw_dir / f"{tc}.json"
         if cache.exists():
             cached = json.loads(cache.read_text(encoding="utf-8"))
-            if cached.get("kind") == kind:
+            if cached.get("kind") == kind and cached.get("language", config.CHATBOT_LANGUAGE) == lang:
                 return tc, cached, True
-        raw = ask(item["question"], kind)
+        raw = ask(item["question"], kind, lang)
         cache.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
         return tc, raw, False
 
@@ -329,6 +342,8 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
         "answer_kind": kind,
         "max_results": config.CHATBOT_MAX_RESULTS,
         "questions": len(rows),
+        "api_languages": {l: sum(r.get("api_language") == l for r in rows)
+                          for l in sorted({r.get("api_language") for r in rows}, key=str)},
         "contexts_per_question": {
             "min": min(n_ctx), "max": max(n_ctx), "mean": round(sum(n_ctx) / len(n_ctx), 1)},
         "context_chars_per_question": {

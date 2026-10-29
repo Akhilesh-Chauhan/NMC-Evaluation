@@ -32,8 +32,9 @@ Code's saved file versions, the session log of every edit and command since 25 A
 
 ## Not recovered
 
-- `source_documents/NMC BRD_v1.2_approved.docx`, `source_documents/NMC BoT Testing Sheet.xlsx`,
-  the seat-calculator draft, `seat_calculator_testing/`, `previous_testing/Previous Manula Testing and Remarks.xlsx`
+- `source_documents/NMC BoT Testing Sheet.xlsx`, the seat-calculator draft, `seat_calculator_testing/`,
+  `previous_testing/Previous Manula Testing and Remarks.xlsx`
+  (`source_documents/NMC BRD_v1.2_approved.docx` was supplied again by the user on 29 Oct)
 - `dev inputs/Rohit/` trace exports, so `input/rohit-v1` and the September runs
 - `dashboard.html` (Abhinav's), `NMC_Chatbot_Query_Set_v3.xlsx`
 - `input/ground_truth/v3/MANIFEST.json`, `build_plan.json`, `client_claims_recheck_register.json`;

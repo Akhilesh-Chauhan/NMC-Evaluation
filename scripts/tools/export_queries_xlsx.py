@@ -32,6 +32,7 @@ TIERS = {
     "G": ("UG vs PG", "Parallel instruments where applying the wrong one is an authority error."),
     "H": ("Ambiguity & refusal", "Out of scope, unanswerable, and false-premise questions."),
     "I": ("Temporal & currency", "'Latest', 'as of today', 'has X changed'."),
+    "J": ("Language", "The same ten core questions in Hindi (Hindi reference) and Hinglish (English reference)."),
 }
 
 HDR_FILL = PatternFill("solid", fgColor="1F3864")

@@ -86,6 +86,11 @@ def prepare(run_dir: Path = None) -> Path:
             problems.append(f"{tc}: unknown expected_behaviour {beh!r} in the ground truth - treated as 'answer'")
             beh = "answer"
         row["expected_behaviour"] = beh
+        # v3.7: the language the question is in and the bot was asked to answer in ('en' when unset);
+        # the judge is told it. A language variant names the core entry it was made from.
+        row["language"] = gt.get("language") or "en"
+        if gt.get("derived_from"):
+            row["derived_from"] = gt["derived_from"]
         prepared.append(row)
 
     missing = sorted(set(gt_map) - {r["tc_no"] for r in prepared})
@@ -104,6 +109,9 @@ def prepare(run_dir: Path = None) -> Path:
         behs = {b: sum(1 for r in prepared if r["expected_behaviour"] == b) for b in config.EXPECTED_BEHAVIOURS}
         print(f"  Tiers present:         {', '.join(tiers)}")
         print(f"  Expected behaviour:    " + ", ".join(f"{k} {v}" for k, v in behs.items() if v))
+        langs = {l: sum(1 for r in prepared if r["language"] == l) for l in config.GT_LANGUAGES}
+        if any(v for l, v in langs.items() if l != "en"):
+            print(f"  Languages:             " + ", ".join(f"{k} {v}" for k, v in langs.items() if v))
         nb = sum(1 for r in prepared if r.get("brief_contexts"))
         if nb:
             print(f"  Brief-call retrieval differed on {nb} row(s) - kept as brief_contexts for the judge")

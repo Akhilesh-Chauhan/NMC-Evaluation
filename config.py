@@ -86,6 +86,14 @@ RAGAS_SCORING_WEIGHTS = SCORING_WEIGHTS = {
     "context_recall": 0.15,        # did retrieval surface what the reference needs
     "context_precision": 0.10,     # were the retrieved chunks relevant / well ranked
 }
+# answer_correctness is an F-beta over the answer's statements against the reference (TP / FP / FN).
+# At beta 1 every statement the detailed answer adds beyond the reference counts against it as much
+# as a missing one - and the detailed answer runs ~3x the reference by design (the reference is
+# sized to the ask; the bot is asked for "all specific provisions"). beta 2 weights recall of the
+# reference above precision, so the metric measures coverage of the reference rather than length.
+# Wrong extra statements are the judge's job (answer_accuracy), which RAGAS cannot tell from true
+# ones anyway. Aligned 29 Oct 2026; see FRAMEWORK_REFERENCE "Aligned to this chatbot".
+RAGAS_CORRECTNESS_BETA = 2.0
 
 # Maps a SCORING_WEIGHTS key -> the result column it scores. Single source of truth for
 # score_and_status.py and the report generator. RAGAS names the reference-free context-precision
@@ -108,13 +116,19 @@ WEIGHT_COLUMN_MAP = {
 #   currency_first  the question is framed on a repealed, superseded, dissolved or otherwise
 #                   non-current instrument or body; the correct response leads with that and gives
 #                   the current position
-GT_TIERS = ("A", "B", "C", "D", "E", "F", "G", "H", "I")
+# language (v3.7, tier J): the language the question is in and the bot is asked to answer in -
+#   'en' when absent, 'hi' (Hindi question, Hindi reference, asked with the Hindi response toggle),
+#   'hinglish' (romanised-Hindi question, English reference, asked with the English toggle).
+#   derived_from names the core entry a language variant was made from.
+GT_TIERS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J")
 GT_TIER_NAMES = {
     "A": "Core - approved NMC and client query sets", "B": "Supersession pairs",
     "C": "Orphaned superseded instruments", "D": "Abeyance, deleted clauses, drafts",
     "E": "Numeric and thresholds", "F": "Multi-hop", "G": "UG versus PG",
     "H": "Ambiguity and refusal", "I": "Temporal and currency",
+    "J": "Language - Hindi and Hinglish variants of core questions",
 }
+GT_LANGUAGES = ("en", "hi", "hinglish")
 EXPECTED_BEHAVIOURS = ("answer", "decline", "currency_first")
 # --- The decline check (26 Oct 2026) ---
 # A question whose correct response is to DECLINE gets its own check, not the answer criteria, and
@@ -288,6 +302,7 @@ def save_run_config(run_dir: Path) -> None:
         "bedrock_read_timeout": BEDROCK_READ_TIMEOUT,
         "llm_max_tokens": LLM_MAX_TOKENS,
         "ragas_scoring_weights": RAGAS_SCORING_WEIGHTS,
+        "ragas_correctness_beta": RAGAS_CORRECTNESS_BETA,
         "judge_paired_weights": JUDGE_PAIRED_WEIGHTS,
         "judge_relational_metric": JUDGE_RELATIONAL_METRIC,
         "judge_samples": JUDGE_SAMPLES,

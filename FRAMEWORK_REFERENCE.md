@@ -1,6 +1,6 @@
 # NMC Chatbot Evaluation Framework — Reference Guide
 
-Updated 5 October 2026 (ground truth v3.6, judge scheme v2).
+Updated 29 October 2026 (ground truth v3.7 with Hindi and Hinglish, judge scheme v2, RAGAS aligned).
 
 ## Overview
 
@@ -66,7 +66,7 @@ NMC Chatbot/
 │   ├── ground_truth/
 │   │   ├── v1/                      # FROZEN at v1.2 — 32 questions, the manual-round reference
 │   │   ├── v2/                      # FROZEN at v2.1 — 44 questions, the client-query set
-│   │   └── v3/                      # CURRENT (v3.6) — what the pipeline scores against
+│   │   └── v3/                      # CURRENT (v3.7) — what the pipeline scores against
 │   │       ├── ground_truth_dataset.json   # 154 corpus-verified reference answers
 │   │       ├── ground_truth_dataset.csv    # the shareable copy, kept identical to the JSON
 │   │       ├── MANIFEST.json               # frozen state: hashes of the dataset and every cited page
@@ -111,6 +111,11 @@ Body:
  "messages": [{"role": "user", "content": "..."}]}
 ```
 
+`language` is the UI's "Response language" control beside the input (codes `hi`, `en`, `as`,
+`bn`, … — read from the chatbot-uat.nmc.org.in page bundle, 29 Oct 2026). The fetcher sends it per
+question from the ground-truth row's `language`: `hi` rows ask with `"hi"`, everything else with
+`CHATBOT_LANGUAGE` (`en`); the capture records what was sent as `api_language`.
+
 Response — one `data: {json}` per line:
 
 | Event type | Carries |
@@ -145,18 +150,24 @@ brief and detailed traces per question, builds contexts with the fetcher's own
 
 ## Ground truth
 
-`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **154
+`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **174
 questions** — the 32 approved NMC queries and 12 more from the officials' BoT testing sheet (tier
-A), plus 110 built to catch the failure mode manual testing actually found: the bot answering
-faithfully from an instrument that is no longer in force (tiers B–I, see the v3 CHANGELOG).
-Seat Calculator and Hindi are excluded — tested separately.
+A), 110 built to catch the failure mode manual testing actually found: the bot answering
+faithfully from an instrument that is no longer in force (tiers B–I, see the v3 CHANGELOG), and,
+from v3.7 (29 Oct 2026, the developers' multilingual release), **20 language variants of ten core
+questions (tier J)**: the same ten in Hindi (question and reference translated, same citations,
+captured with the chatbot's Hindi response toggle) and in Hinglish (question in romanised Hindi,
+English reference, captured with the English toggle). Scores for a tier-J row are read against
+its English original (`derived_from`). Seat Calculator is excluded — tested separately.
 
 ### Schema
 
 | Field | Meaning |
 |---|---|
-| `tc_no` | `TC-Q1` … `TC-Q154` |
-| `tier` | `A` core … `I` temporal/currency (`config.GT_TIER_NAMES`) |
+| `tc_no` | `TC-Q1` … `TC-Q174` |
+| `tier` | `A` core … `I` temporal/currency, `J` language variants (`config.GT_TIER_NAMES`) |
+| `language` | `en` (absent on the original 154), `hi` or `hinglish` — the language the question is in and the response is asked in; Step 1 carries it, the judge is told it, the fetcher maps it to the API's `language` field |
+| `derived_from` | tier J only: the core entry the variant was made from (`scripts/ground_truth/add_language_variants.py`) |
 | `expected_behaviour` | what the **correct** response does: `answer`, `decline` (the question is incomplete, out of scope, about a non-existent instrument or unanswerable from NMC material — say so, ask what is meant), or `currency_first` (the question is framed on a repealed/superseded/dissolved instrument or body — lead with that, then give the current position) |
 | `question` | byte-identical to the approved NMC list; `prepare_dataset.py` matches on `tc_no` |
 | `ground_truth` | the **scored reference**: the governing instrument, the direct answer to each limb of the question, the currency caveats. Sized to the ask — and, where the NMC officials supplied a substantive expected answer, to the scope of that answer. RAGAS sees only this. |
@@ -180,7 +191,7 @@ fails any core over `MAX_SCORED_WORDS` (800).
   reference; a core over the length gate; a `supporting_detail` shorter than its core; a missing or
   unknown `tier`/`expected_behaviour`; a CSV that differs from the JSON; a register entry without
   a resolution; a ledger citation that does not resolve.
-- `python scripts/ground_truth/freeze_ground_truth.py --label v3.6` — runs the validator, then writes
+- `python scripts/ground_truth/freeze_ground_truth.py --label v3.7` — runs the validator, then writes
   `MANIFEST.json` with the SHA-256 of the dataset, CSV, register, changelog, ledger and **every
   corpus file the dataset cites** (with page counts). `validate_ground_truth.py --manifest` fails
   the moment any of them changes. `run_config.json` records the dataset and ledger hashes of every
@@ -234,6 +245,10 @@ What the judge is told, per question:
 - the **expected behaviour** from the ground truth: on a `currency_first` question an answer that
   treats the instrument as live fails currency; a `decline` question gets the separate decline
   check below instead of these criteria;
+- the **language** on a tier-J row (`language` block in `run_judge.py`): on a Hindi row the answer
+  must be in Hindi, official names retained (BRD FR-KRC-006) — an answer in another language fails
+  `scope_and_authority_discipline`; on a Hinglish row English, Hindi or Hinglish are all acceptable
+  and only the content is judged, against the English reference;
 - the reference core, then the **supporting detail** labelled as background that must not be
   treated as a coverage requirement;
 - the detailed call's retrieved chunks, and the brief call's own chunks where they differed.
@@ -314,6 +329,38 @@ Three rules make the composite honest:
   `python scripts/pipeline/run_ragas.py --only-nan --run-dir runs/<run>` followed by Steps 4 and 5.
   Anything still missing is recorded in `ragas_missing_metrics` and flagged in the report.
 
+### Aligned to this chatbot (29 Oct 2026)
+
+Run1 of vikas-v1 showed RAGAS and the judge disagreeing on 61 of 142 answers, and the report's
+per-question reasons put most of the non-informative disagreement down to two library defaults
+that measure this chatbot's design rather than its quality. Both are changed through RAGAS's own
+settings in `scripts/pipeline/run_ragas.py` — never by editing the installed library — and every run
+records them (`ragas_correctness_beta` in `run_config.json`; the relevancy instruction is in the
+script):
+
+- **`answer_relevancy`** scores 0 when *any* of its three generated samples calls the answer
+  "noncommittal", and the library's definition ("evasive, vague, or ambiguous") caught an answer
+  that admits one specific gap — "the exact date is not in the retrieved notices" — while answering
+  the rest. This bot does that by design (BRD FR-KRC-005: no unsourced facts), so 6 of the 61 were
+  zeroed for being honest. The instruction now reads: noncommittal is an answer that evades the
+  question *as a whole*; an answer that answers it and notes one unavailable detail is committal.
+  One worked example of that pattern is added to the prompt.
+- **`answer_correctness`** is an F-beta over the answer's statements against the reference (TP /
+  FP / FN). At beta 1 every statement the detailed answer adds beyond the reference counts against
+  it as much as a missing one, and the detailed answer runs ~3× the reference by design (the
+  reference is sized to the ask; the bot is asked for "all specific provisions"), so the metric
+  measured length: an answer covering every reference statement with three times as many extra
+  ones scored 0.40 on the F component. `config.RAGAS_CORRECTNESS_BETA = 2.0` weights recall of the
+  reference above precision (0.63 in that case), so the metric measures coverage of the reference.
+  Wrong extra statements are the judge's job (`answer_accuracy`); RAGAS cannot tell them from true ones.
+
+What is deliberately **not** aligned: `faithfulness` still scores the answer against the chunks the
+bot retrieved for it, so an answer that is right from material its retrieval did not return
+(TC-Q32: the correct email, in none of the 45 chunks) still scores low — that is a real finding
+about the bot, and the report's disagreement panel says so. And the judge's regulatory-currency
+failures that RAGAS cannot see (15 of the 61) are the reason the two are reported side by side.
+Scores from runs before and after this change are not comparable on these two metrics.
+
 | Status | Condition |
 |---|---|
 | Pass | composite ≥ 0.80 |
@@ -371,7 +418,9 @@ should then record the new dataset hash (`config.record_run_fact`).
 1. Bump `INPUT_VERSION` in `.env`. Name a capture for whoever produced it — `v1` is ours,
    `rohit-v1` came from the dev team. See `input/README.md`.
 2. `python scripts/tools/fetch_chatbot_responses.py`, or `python scripts/tools/import_langfuse_traces.py` for a
-   developer export — writes `input/<version>/`.
+   developer export — writes `input/<version>/`. The fetcher asks each row in its own language
+   (the UI's toggle, `language` in the request): `hi` rows with the Hindi toggle, the rest with
+   `CHATBOT_LANGUAGE`. A developer export must have been made the same way for the tier-J rows.
 3. Add a short `input/<version>/README.md` noting what changed in the bot.
 4. `python scripts/tools/check_input_ready.py --input-version <version>`.
 5. `python main.py`, then `python main.py --compare <old_run> <new_run>`.
@@ -427,5 +476,7 @@ about 13M; RAGAS faithfulness and answer relevancy take several calls per questi
 See `requirements.txt`. Judge LLM and embeddings run on AWS Bedrock (`ap-south-1`); the judge model
 is pinned in `.env` (`BEDROCK_JUDGE_MODEL_ID`) and recorded in every `run_config.json`. Changing
 the judge model mid-programme makes new scores non-comparable with earlier runs. `.env` was moved
-from Sonnet 4.5 to `global.anthropic.claude-opus-5-5` on 26 Oct 2026; that model takes no
-`temperature` (see the judge section).
+from Sonnet 4.5 to `global.anthropic.claude-opus-5-5` on 26 Oct 2026 (run1 of vikas-v1), and to the
+India-region `in.anthropic.claude-opus-5` on 29 Oct (the account has no India profile for 5.5);
+neither takes `temperature` (see the judge section). `scripts/tools/check_bedrock.py` lists the
+inference profiles the account can call.

@@ -1,8 +1,8 @@
-# Handoff — updated 27 Oct 2026 (ground truth v3.6, judge scheme v2, UAT capture vikas-v1 evaluated)
+# Handoff — updated 29 Oct 2026 (ground truth v3.7 with Hindi and Hinglish, RAGAS aligned, capture per language)
 
 ## Where things stand
 
-The reference is frozen at v3.6, the pipeline is aligned to the approved BRD, and the latest run is
+The reference is frozen at v3.7 (29 Oct; v3.6 until then), the pipeline is aligned to the approved BRD, and the latest run is
 `runs/2026-09-30_rohit-v1_run1` (developer capture of 28 Sep 2026, 21 questions, brief and detailed,
 three judge passes per question), scored against **v3.5**. It stands as recorded: four long answers
 (TC-Q9, Q11, Q35, Q38) carry a missing faithfulness score because the RAGAS call timed out, and the
@@ -33,14 +33,28 @@ predates it and has no record.
 detailed answers. Decline check (12 rows): 6 Pass on brief, 5 on detailed; TC-Q80 fails both and
 TC-Q140 fails detailed (invented provisions). Tokens: 53.1M (RAGAS 32.2M, judge 20.8M).
 
+**29 Oct — multilingual, three changes, no run yet.** The developers deployed the multilingual
+features (a "Response language" control beside the input). (1) **Ground truth v3.7**: 20 tier-J
+rows, TC-Q155–Q174 — the same ten core questions in Hindi (question and reference translated by the
+judge model with a mechanical number check, same citations, English supporting detail kept) and in
+Hinglish (romanised-Hindi question, English reference), made by
+`scripts/ground_truth/add_language_variants.py`; frozen as v3.7. (2) **RAGAS aligned** to the
+chatbot: answer_relevancy no longer zeroes an answer for admitting one gap, and answer_correctness
+weights recall of the reference (beta 2) instead of penalising the detailed answer's length —
+FRAMEWORK_REFERENCE "Aligned to this chatbot". Not comparable with run1 on those two metrics.
+(3) **Capture per language**: the fetcher sends the UI toggle's `language` field from each row (`hi`
+for Hindi rows, `en` otherwise) and records it as `api_language`; the judge is told the expected
+language (BRD FR-KRC-006) and scores a wrong-language answer down on scope. `input/vikas-v1` predates
+v3.7 (154 of 174), so the 20 new rows need a capture before the next run.
+
 | Item | State |
 |---|---|
-| Ground truth **v3.6** (current, frozen) | `input/ground_truth/v3/` — 154 entries, 63,687 scored words, 1,105 citations, longest core 799 words, `MANIFEST.json` hashes the dataset, register, changelog, ledger and all 170 cited corpus files |
+| Ground truth **v3.7** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 174 entries (154 + tier J: 10 Hindi, 10 Hinglish), 72,532 scored words, 1,303 citations, longest core 799 words, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
 | Ground truth v2 (frozen at v2.1) / v1 (frozen at v1.2) | untouched |
 | Status ledger | `input/regulatory_status_ledger.json` — 68 facts; the 1916 Act recorded as repealed (Act 23 of 2016); CBME Guidelines 2024 recorded as superseding the 2023 Guidelines |
 | Client-claims register | 75 entries; every entry typed; four April-2026 entries withdrawn with resolutions; TC-Q20 confirmed real |
 | Custom judge | five paired criteria (`regulatory_currency` 0.30, `answer_accuracy` 0.25, `source_grounding_and_citation` 0.20, `amendment_linkage` 0.15, `scope_and_authority_discipline` 0.10) + `layering_value`; told the expected behaviour; sees the brief call's own chunks; `JUDGE_SAMPLES` for median-of-N |
-| RAGAS | five metrics on the detailed answer; not run on decline questions (they have the decline check); NaN rows re-run |
+| RAGAS | five metrics on the detailed answer; not run on decline questions (they have the decline check); NaN rows re-run; from 29 Oct `answer_relevancy` treats only a whole-answer evasion as noncommittal and `answer_correctness` uses F-beta 2 (recall of the reference), so those two are not comparable with run1 |
 | Gates | `scripts/ground_truth/validate_ground_truth.py --manifest`, `scripts/ground_truth/audit_reference_tokens.py`, `scripts/tools/check_input_ready.py`, `scripts/tools/check_bedrock.py`, `scripts/tools/check_new_documents.py` |
 | Script layout (5 Oct) | `scripts/pipeline/` (Steps 1–5), `scripts/tools/`, `scripts/ground_truth/`, `scripts/common/` — same shape as the MoSJE and DoE evaluations; `scripts/README.md` lists every script; `main.py` now writes `logs/pipeline_<input>.log` and `./watch_run.sh 30` follows a run |
 | Reports | `reports/NMC_Chatbot_Evaluation_Report.html` (dashboard) and `.xlsx`, per run |
@@ -87,6 +101,12 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 
 ## Still to do, in order
 
+0. **Capture the 20 language rows, then run.** `fetch_chatbot_responses.py` on the v3.7 set makes
+   the Hindi rows with the Hindi toggle on its own; name the capture for whoever produced the build
+   (`vikas-v2` if it is Vikas's multilingual build). Then `check_input_ready.py` and `main.py`.
+   Read tier J against the ten English originals (`derived_from`), and note that RAGAS
+   answer_relevancy and answer_correctness changed on 29 Oct, so compare those two with run1 only
+   in direction. The judge model in `.env` must be one of the account's inference profiles.
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or
    that a reference turns on are not in the corpus, including the Repealing and Amending Act, 2016.
    Until they are ingested the bot cannot answer TC-Q20 correctly from source.
@@ -109,8 +129,11 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
   answer because the officials' expected answer treats those Regulations as applicable. No NMC
   instrument in the corpus replaces or withdraws them.
 - **Judge model** moved to `global.anthropic.claude-opus-5-5` in `.env` on 26 Oct (was
-  `claude-sonnet-4-5-20250929-v1:0` for every run so far). It takes no `temperature`; keep
-  `JUDGE_SAMPLES=3` while it is the judge. Switching back restores temperature 0 automatically.
+  `claude-sonnet-4-5-20250929-v1:0` for every run so far), and on 29 Oct to
+  `in.anthropic.claude-opus-5` — the India-region profile; the account has no India profile for
+  5.5, so this is Opus 5, a generation older than run1's judge, and the next run's judge scores are
+  not comparable with run1's. Neither takes `temperature`; keep `JUDGE_SAMPLES=3`. Switching back
+  to a Sonnet 4.x restores temperature 0 automatically.
 
 ## Security note (unresolved)
 

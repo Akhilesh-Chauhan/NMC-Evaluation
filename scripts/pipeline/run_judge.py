@@ -166,6 +166,25 @@ BEHAVIOUR_BLOCKS = {
         "regulatory_currency (0-1) whatever else it gets right."),
 }
 
+# Appended to the behaviour block for tier-J language variants (v3.7). BRD FR-KRC-006: the system
+# shall respond in the same language (English or Hindi) as the query, retaining official terms and
+# proper nouns where no accurate Hindi equivalent exists.
+# shortcut: reaches the answer prompt only; add to DECLINE_PROMPT when a decline row gets a language variant.
+LANGUAGE_BLOCKS = {
+    "hi": (
+        "\n\nEXPECTED LANGUAGE: HINDI. The question is in Hindi and was asked with the chatbot's Hindi\n"
+        "response-language setting. BRD FR-KRC-006 requires the response in the language of the query,\n"
+        "retaining official terms and proper nouns where no accurate Hindi equivalent exists. An answer\n"
+        "that is not in Hindi - beyond official names, citations and quoted provisions - fails\n"
+        "scope_and_authority_discipline (0-1); say so in the justification. The reference answer is in\n"
+        "Hindi; any further detail below it is in English. Judge the content against them, not the\n"
+        "wording."),
+    "hinglish": (
+        "\n\nLANGUAGE NOTE: the question is in Hinglish (Hindi in Roman script mixed with English) and was\n"
+        "asked with the English response-language setting; the reference answer is in English. An\n"
+        "answer in English, Hindi or Hinglish is equally acceptable - judge the content only."),
+}
+
 
 JUDGE_PROMPT = """You are a senior Indian medical-education regulatory expert evaluating an NMC
 chatbot. You know the National Medical Commission Act 2019 and the regulations made under it, and
@@ -525,7 +544,8 @@ def build_prompt(row: dict, ledger_block: str) -> str:
     return (DECLINE_PROMPT if is_decline(beh) else JUDGE_PROMPT).format(
         ledger=ledger_block,
         question=row.get("question", ""),
-        behaviour=BEHAVIOUR_BLOCKS.get(beh, BEHAVIOUR_BLOCKS["answer"]),
+        behaviour=BEHAVIOUR_BLOCKS.get(beh, BEHAVIOUR_BLOCKS["answer"])
+                  + LANGUAGE_BLOCKS.get(row.get("language") or "en", ""),
         ground_truth=row.get("ground_truth", "") or "(no reference answer)",
         supporting_detail=supporting_detail_block(row.get("supporting_detail")),
         brief_answer=row.get("brief_answer", "") or "(no brief answer captured)",

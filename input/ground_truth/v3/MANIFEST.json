@@ -1,0 +1,716 @@
+{
+  "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
+  "label": "v3.7",
+  "frozen_at": "2026-10-29T02:45:21+00:00",
+  "entries": 174,
+  "scored_words": 72532,
+  "supporting_words": 80675,
+  "citations": 1303,
+  "longest_core_words": 799,
+  "tiers": {
+    "A": 44,
+    "B": 24,
+    "C": 16,
+    "D": 14,
+    "E": 16,
+    "F": 12,
+    "G": 10,
+    "H": 9,
+    "I": 9,
+    "J": 20
+  },
+  "expected_behaviour": {
+    "answer": 147,
+    "decline": 12,
+    "currency_first": 15
+  },
+  "validator": "PASS",
+  "files": {
+    "input/ground_truth/v3/ground_truth_dataset.json": "63bae6a1b6e36c0a08eb20b63be13cb958cf5538e1f0853e928734498fae3d78",
+    "input/ground_truth/v3/ground_truth_dataset.csv": "2927ecafb1448b4e6a0e7951680c9bcca83e91a72dc1fe48b8c359506f577d1b",
+    "input/ground_truth/v3/CHANGELOG.md": "5ce0ec5de7549b7a45b7ab17e6d56a0091c0356d3ffc2ede8437d6cc42b04c49",
+    "input/regulatory_status_ledger.json": "1a86c57e4c4563229ebfaa82acdd5d0156b56abe8b56d098fbd7b8905d54aab4"
+  },
+  "cited_corpus_files": {
+    "source_documents/extracted-text/18-8-2023.md": {
+      "sha256": "6cdddf00e8e64afa2f05e0cf5881f2aad5752b1144e62d4681eb8dabf663c5d5",
+      "pages": 64
+    },
+    "source_documents/extracted-text/19-1 PGMSR_merged.md": {
+      "sha256": "e91a2ab8326d2ca5230365bdd90df1cd12860b0f0ba9adcff42a6293c00b9d8e",
+      "pages": 13
+    },
+    "source_documents/extracted-text/20220218150630.md": {
+      "sha256": "0e1b65e55974af66c9f12608675fae80c7a61c492d8ff34ecedcc7f163f2b09d",
+      "pages": 1
+    },
+    "source_documents/extracted-text/20220428064252.md": {
+      "sha256": "5a3f0d63436a4ca9eb92fd5a799364439e00d002111144d592f182767f878f26",
+      "pages": 1
+    },
+    "source_documents/extracted-text/210357_NMC_Act.md": {
+      "sha256": "344bfea6a8934f7bd3f6081023692a99386b379b74d44cc6e4977379e04bdac8",
+      "pages": 28
+    },
+    "source_documents/extracted-text/231275.md": {
+      "sha256": "bad0067ecea10f130c435c775670b6ce996025a27207992a2b62b4f6d0fd43bd",
+      "pages": 5
+    },
+    "source_documents/extracted-text/231280.md": {
+      "sha256": "29c497517ddc3e296ad016954d19ecfd2e3027824ac9f3521e1f19fdd05546f0",
+      "pages": 44
+    },
+    "source_documents/extracted-text/231281.md": {
+      "sha256": "af9a433cf5dc99d0dd5a4c31249447a6e33663f9b2cc177d14491e250615b40f",
+      "pages": 36
+    },
+    "source_documents/extracted-text/246253.md": {
+      "sha256": "4d8b4d4086131571a7a4403789f5a9805172d7b8d2dafe9a8b7beece9a8ff972",
+      "pages": 13
+    },
+    "source_documents/extracted-text/246254.md": {
+      "sha256": "3816b839920127cdf3cb63d51021b4cae1a2a02606648cf906c42052a57f1e5b",
+      "pages": 9
+    },
+    "source_documents/extracted-text/248297.md": {
+      "sha256": "18f3d566f18b3305edaabacea5309020d68803639eb2875980e5211631aa5ee3",
+      "pages": 2
+    },
+    "source_documents/extracted-text/264399.md": {
+      "sha256": "4b4dd759c1102cd0ab0360b3795b5d34bed84e7c6dd5d380115d139d26b0921a",
+      "pages": 41
+    },
+    "source_documents/extracted-text/27--1.md": {
+      "sha256": "0aaee106de7fb00d258639c9b3bebfad49745b5fee0284a2ecd817c08885ab23",
+      "pages": 8
+    },
+    "source_documents/extracted-text/27_1.md": {
+      "sha256": "f161824afd94f9b130b008d4d5a9a71c281745e1aaccdd68a3ce17149d03479b",
+      "pages": 8
+    },
+    "source_documents/extracted-text/38 Letter dtd 27-09-2024.md": {
+      "sha256": "7e159c090aefbae9cb67878953dfd9ce899a91d1ab0555dd82e07e80a55a7d80",
+      "pages": 4
+    },
+    "source_documents/extracted-text/50 UGMEB Public Notice dt 05-11-2024 (annual declaration).md": {
+      "sha256": "9ab36ea34ec4ec94d7063a3f73dd2d05d783489164c7b3e2e72900ba25821cd4",
+      "pages": 3
+    },
+    "source_documents/extracted-text/61 UGMEB notice dtd 20-02-2025.md": {
+      "sha256": "466f2fd1422342461efd8039993be51bbb63c3a5117de2dc8c241cc8afeabd32",
+      "pages": 4
+    },
+    "source_documents/extracted-text/64 Notice dt 280225 reg. UGMEB.md": {
+      "sha256": "c3ac4dc37371932837b5dedf0d7a05ee5d0fd1dbdaab67aac93ef0ae27242190",
+      "pages": 2
+    },
+    "source_documents/extracted-text/AEBAS latest Notice.md": {
+      "sha256": "9d6ac4766ec77b5d6888fbe4ffc87fa8e95e18ec65cb02bd82040d9e86fa2942",
+      "pages": 2
+    },
+    "source_documents/extracted-text/APPROVED PUBLIC NOTICE -07.12.2023.md": {
+      "sha256": "8d17d4739ceff7c5a9da631c0b247887b4d8e4beb68cf8825487a71dd93dffca",
+      "pages": 6
+    },
+    "source_documents/extracted-text/AddendumBoard_merged.md": {
+      "sha256": "dc0f809f52df689bf53d98bcdd73880a900c268d32d2bd0c36267c571300cf39",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Adivsory in connection to implementatin of AEBAS module.md": {
+      "sha256": "2dbecd6b2e06d1f5a30ec4a52a755f0ffd39166170fdda39530cb005bbaf2935",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Advisory final.md": {
+      "sha256": "47093a2ba04787fb8c1c2e0dbc762b8bc05f0beca2e4d9dc0f3e63195c275ae2",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Aebas New Notice.md": {
+      "sha256": "ff36dce416469f42b549d58168800769f8a8a425fba7f337cc3543790622be7d",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Amendment Notification 02-07-2025.md": {
+      "sha256": "9bb050ff8eda6700dc6b8a0fda907a546346098d2fee2f78c394cdea3399aa35",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Amendment Notification_02-07-2025.md": {
+      "sha256": "8a707ad156462842d105a4c7341f306315fe3c655fb86124a216658a11bc41d4",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Anti-Ragging-Regulation-1.md": {
+      "sha256": "1b0a54952bd4d3d644825ef926f1b623069bb2f070a9f52011fceb723f1dc352",
+      "pages": 14
+    },
+    "source_documents/extracted-text/Anti-Ragging.md": {
+      "sha256": "4d817b118550931e8800de104514aeda6bb08b4547fc4da5f16113675cce3eb8",
+      "pages": 2
+    },
+    "source_documents/extracted-text/BoardPubNotice_FMG_merged.md": {
+      "sha256": "5b1085ae7f4113499a67159e334242fbf8ba814938d17eacfd927b4f5de920e9",
+      "pages": 11
+    },
+    "source_documents/extracted-text/CBME NEW FILE.md": {
+      "sha256": "8883c4be22bdfb83a151526b684d4dbb6786a23b3bc6582fe195b1963b95efa1",
+      "pages": 98
+    },
+    "source_documents/extracted-text/Complete-Act-1.md": {
+      "sha256": "beff9ada8a93d4210d7ac6b63b7fe23d26b33ccbe1f825086e9893e674bca59b",
+      "pages": 167
+    },
+    "source_documents/extracted-text/DOC-20230514-WA0038_230514_120545.md": {
+      "sha256": "3e0068040cf18df2b1b5e98ca52fad9696e78592538eafbfbb833490d6a422bf",
+      "pages": 14
+    },
+    "source_documents/extracted-text/EC public notice (1).md": {
+      "sha256": "0f4ff7d9ac0748890bfbbc03d787272f27eed2275300b1b43f81a0b791f3e6a8",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Eligibility-Certificate-Regulations.md": {
+      "sha256": "a52f63e0f17b803cb77d6a8306e6f220f76519c6520658a417a46d8e27da58d8",
+      "pages": 7
+    },
+    "source_documents/extracted-text/Estt-of-New-Med-Coll-Regulations-1999-2.md": {
+      "sha256": "a2e490eb5fa61fbbdaea86114f8331e17f2b98e301fbe2d71705ebd94ad32a93",
+      "pages": 39
+    },
+    "source_documents/extracted-text/Ethics-Regulations-2002.md": {
+      "sha256": "42ce54018512451ecfe1c887d59d5c534b1c9395fa8b47b15f635309cffc647f",
+      "pages": 20
+    },
+    "source_documents/extracted-text/FAQ for MSR.md": {
+      "sha256": "e87572578ab5ccbab9f36b9f41cff380be200786b64c491f3175ae1bd9565ff9",
+      "pages": 3
+    },
+    "source_documents/extracted-text/FAQ on MSMER, 2023.md": {
+      "sha256": "95aa8356205ab78ce508105286d64c517a42ff764b22cf2b2c776b16479cbd54",
+      "pages": 3
+    },
+    "source_documents/extracted-text/FAQs on PGMER-2023.md": {
+      "sha256": "faa382d4726484c34401bcf27719a7d1cbf979df7ef3c99cbf8c1aa226380231",
+      "pages": 3
+    },
+    "source_documents/extracted-text/FAQs on Recognition Regulation 2023.md": {
+      "sha256": "90d41bf440fcb0cb541055038025eadf436e56ef83cc4ab975a7118ba410c34a",
+      "pages": 2
+    },
+    "source_documents/extracted-text/FeeCostRTI_16sep2005.md": {
+      "sha256": "cfec756f40872e228328c85d0638f42b2b87a99ee6707864e820c97191c7a785",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Form-No-I.md": {
+      "sha256": "eee1fe1b38a2a458e77e826c31d136d5a3cbe3ccaa44e51f68d131f5a322fd00",
+      "pages": 1
+    },
+    "source_documents/extracted-text/GMER-Amendment-Notification.md": {
+      "sha256": "fd6fccab5d44128e1939cc0c9ab27253d2a84415b9dc7aa130fe5dfd7bc2c34a",
+      "pages": 2
+    },
+    "source_documents/extracted-text/GMER2023_compressed.md": {
+      "sha256": "ffb41aa879b687071b61ad610d1a3b29aa31eaff994456b58712885604892b67",
+      "pages": 83
+    },
+    "source_documents/extracted-text/GME_REGULATIONS-1.md": {
+      "sha256": "19ef66b010c0388092e504bdcafc97844032bc06a34f86d4c07cc613c9d30ddc",
+      "pages": 114
+    },
+    "source_documents/extracted-text/Gazette Notification (draft Amendment).md": {
+      "sha256": "26b03ee44123b1c44214101c54aa928f0f955c7ee35d629877b8b9d23a820828",
+      "pages": 6
+    },
+    "source_documents/extracted-text/Internship.md": {
+      "sha256": "5c122513e774db3e897dd98e66b121cfbd4c7c140b2e0054c586b3cfa16861f9",
+      "pages": 2
+    },
+    "source_documents/extracted-text/LOILOPRenewal.md": {
+      "sha256": "b538b281486876d8c663d55314b1eccaefcd41e07a1bed004a486e1cb0c446d7",
+      "pages": 41
+    },
+    "source_documents/extracted-text/Latest documents/1021_20260917120915-circular-dated-03092026-sr-advisor_extracted/1021_20260917120915-circular-dated-03092026-sr-advisor_extracted.md": {
+      "sha256": "3634dc21e3ce06e1c8e04ea1636d7c08fdac1fc2b95b79be0d06dd8c1275a098",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Latest documents/1022_20260917120809-public-notice_extracted/1022_20260917120809-public-notice_extracted.md": {
+      "sha256": "e18002b98fa1e05022c2936a87efa6d980b97d58e591461bfb54be5a97533e8e",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/1024_20260917120627-seatmatrixpublicnotice-on-1-9-26-merged_extracted/1024_20260917120627-seatmatrixpublicnotice-on-1-9-26-merged_extracted.md": {
+      "sha256": "45ce8a234215a3831a4cfc87a5e07d73423c770e270f7cc83fe94d39ce1d802f",
+      "pages": 33
+    },
+    "source_documents/extracted-text/Latest documents/1797_20260917123651-onlineapplication-ec-merged-uploading_extracted/1797_20260917123651-onlineapplication-ec-merged-uploading_extracted.md": {
+      "sha256": "a8cf90a7326b9c66d4023cfccfe64336d16dfacdc277557259ec2cf14bf4e381",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/1799_20260917124132-pre-published-draft-of-registration-of-medical-practitioners-and-licence-to-practice-medicine-amendment-regulations-2026-1-1_extracted/1799_20260917124132-pre-published-draft-of-registration-of-medical-practitioners-and-licence-to-practice-medicine-amendment-regulations-2026-1-1_extracted.md": {
+      "sha256": "1636a97268d0986f634301e8b29d4a0345a28a658abb86877e99048836385429",
+      "pages": 15
+    },
+    "source_documents/extracted-text/Latest documents/1803_20260917124822-addendum-1-050826_extracted/1803_20260917124822-addendum-1-050826_extracted.md": {
+      "sha256": "3147e62f3cf9e9e364a1d82b1a8871d49df2523a03ff452fb36041a183198a12",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted/1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted.md": {
+      "sha256": "b8d08c49d7b45e75a6ea4503f396813ddd66c16ca73ef6c77a809c3e6a33dadd",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/1805_20260917124940-guidelines-on-assessment-of-persons-with-benchmark-disabilities-pwbd-for-admission-to-the-mbbs-course-2026-compressed_extracted/1805_20260917124940-guidelines-on-assessment-of-persons-with-benchmark-disabilities-pwbd-for-admission-to-the-mbbs-course-2026-compressed_extracted.md": {
+      "sha256": "dccc1e93e0cc989a3d693a7f5daa8e840b02c6425007de0baa2ac3b0535576e0",
+      "pages": 30
+    },
+    "source_documents/extracted-text/Latest documents/1807_20260917125134-publicnotice-onlineethicsappeal_extracted/1807_20260917125134-publicnotice-onlineethicsappeal_extracted.md": {
+      "sha256": "d1f9e421e9cc6159744c60f909551c84cee1c0752f2b9a4d0376af08a2314ead",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/1814_20260917125607-pubnotice-june-9_extracted/1814_20260917125607-pubnotice-june-9_extracted.md": {
+      "sha256": "26cbd4d6cbd8ffd5a293c9c5f9c988e242802b11a82bfdd9d983ff3d61a43701",
+      "pages": 11
+    },
+    "source_documents/extracted-text/Latest documents/1817_20260917125754-appealmodule-publicnotice-merged_extracted/1817_20260917125754-appealmodule-publicnotice-merged_extracted.md": {
+      "sha256": "205bcf4e324f91878c3e1f78a786ac9093ed08c887fab6a75af922e08a61e414",
+      "pages": 15
+    },
+    "source_documents/extracted-text/Latest documents/1818_20260917125826-extension-pg-adr-mergednotice_extracted/1818_20260917125826-extension-pg-adr-mergednotice_extracted.md": {
+      "sha256": "90ec10e60b8f5394260c2b5a90c61e5b3636a0b4395663abab593bf690c56a34",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/1822_20260917130048-publicnoticedated18062026_extracted/1822_20260917130048-publicnoticedated18062026_extracted.md": {
+      "sha256": "94d88a0b7c4bb07ea7a5fee549d1a27abab0543ef7506bc9ce4f7c04d3aff0f7",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/1824_20260917130215-circular-advertisement_extracted/1824_20260917130215-circular-advertisement_extracted.md": {
+      "sha256": "bbd17a9a58cf8f77c711925f8b885c407dbdc139d3fddcbf7a2910f04f10bde2",
+      "pages": 6
+    },
+    "source_documents/extracted-text/Latest documents/1826_20260917130318-nmc-ugmeb-public-notice-dated-30-05-2026_extracted/1826_20260917130318-nmc-ugmeb-public-notice-dated-30-05-2026_extracted.md": {
+      "sha256": "af60ab58be45caa444aeeff4c1cc26810219332e3af966705d7a9322c5a433bc",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Latest documents/1827_20260917130353-adr-pg-2025-pgmeb-publicnotice-merged_extracted/1827_20260917130353-adr-pg-2025-pgmeb-publicnotice-merged_extracted.md": {
+      "sha256": "c8353898b3af3af53c77f38f7fae24f9b4ea70c4b002182f85bf97bcdc2586a7",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Latest documents/1828_20260917130422-notification-gmer-amendment-2026-1_extracted/1828_20260917130422-notification-gmer-amendment-2026-1_extracted.md": {
+      "sha256": "7f1670e18a6873acaea76aa85bd90c240db7d1addbe01903b2ca01be9ad6ca90",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Latest documents/48_20260917090022-pg-final-rpwd-guidleines-compressed_extracted/48_20260917090022-pg-final-rpwd-guidleines-compressed_extracted.md": {
+      "sha256": "8d64b96b3fa214d35b28b747fca2a0d17b333ec954d1216d01901d87b24cac7a",
+      "pages": 39
+    },
+    "source_documents/extracted-text/Latest documents/51_20260917131632-adveisry-merged-admninforeignuniv_extracted/51_20260917131632-adveisry-merged-admninforeignuniv_extracted.md": {
+      "sha256": "dbd2d8f7e25b30f1f8f04209611b20d52cc6943f9259af9f47122bc6f2c2a0a5",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Latest documents/970_20260917131503-strayround-pg-merged_extracted/970_20260917131503-strayround-pg-merged_extracted.md": {
+      "sha256": "a2cb63edcae737adf291f38c6bcf7322cebb5ca2c4e54fce6134ecdd44be5dd4",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/971_20260917131434-neet-merged_extracted/971_20260917131434-neet-merged_extracted.md": {
+      "sha256": "615e75d0814694ac95a6a48ba603af4af3e90f53b758eccee22a4f30b6f4bcf1",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/975_20260917131210-publicnotice-higherfee_extracted/975_20260917131210-publicnotice-higherfee_extracted.md": {
+      "sha256": "164592863778e54ef96966cd0ccbca2e9ea6549aa36ff1b3bc94732def0d0340",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/977_20260917131106-public-notice-meged-neet-pg-ss-seats-2-4-26_extracted/977_20260917131106-public-notice-meged-neet-pg-ss-seats-2-4-26_extracted.md": {
+      "sha256": "d139ad3b03f1e02c6718696a5f264c3ebc2a280f1d8784673391385e6f7cec13",
+      "pages": 70
+    },
+    "source_documents/extracted-text/Latest documents/978_20260917131016-advisory-pgteaching-merged_extracted/978_20260917131016-advisory-pgteaching-merged_extracted.md": {
+      "sha256": "ecbbb8a4c7674cde24ee970d94d336d9ff3f268253f8661ce3a56b0b11a88cf7",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/979_20260917130919-gazette-notification-dated-07042026_extracted/979_20260917130919-gazette-notification-dated-07042026_extracted.md": {
+      "sha256": "aeabf5c9d9e7b78708318eebc6308d274f85082ada73de916f3649e997c9da9b",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Latest documents/980_20260917130835-pubnotice-neet-ug-merged_extracted/980_20260917130835-pubnotice-neet-ug-merged_extracted.md": {
+      "sha256": "c863da62e24d80991042ef8e7324d30199505dd1d2a5d6290381ddf9e6293032",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Latest documents/983_20260917130549-publicnotice-adr-26-27-merged_extracted/983_20260917130549-publicnotice-adr-26-27-merged_extracted.md": {
+      "sha256": "399f43f065e402b78a77f06f1e0abde45b402fdfae9e69d93ddf7495769f5519",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Latest documents/AMR Module for Prescribers_extracted/AMR Module for Prescribers_extracted.md": {
+      "sha256": "e3cf05cd41762b244a30aefe935a0c06f6737dc02d4298ace05fd73838235e1a",
+      "pages": 175
+    },
+    "source_documents/extracted-text/Latest documents/UG-MSR_Amendment_Notification_23-04-2026.md": {
+      "sha256": "b4878d386c0651863ac87b4faf8a9a1479830c8efca00066d16bb397aa509780",
+      "pages": 2
+    },
+    "source_documents/extracted-text/MARB Guidelines AY 2024-2025-1.md": {
+      "sha256": "4ab67ad69061c975dc06e8b522b2c9a4b102f2af29c26632f3233b9f089a57d0",
+      "pages": 32
+    },
+    "source_documents/extracted-text/MARB Notice dtd 19-12-2024.md": {
+      "sha256": "e2b5b07e2e3d1b70bfd19ff9055bab9441b123614f2d5d0440ed38e81c9da7a5",
+      "pages": 14
+    },
+    "source_documents/extracted-text/MARB regulation.md": {
+      "sha256": "8a199265c5ed903a5c1c2d09ebd117e929240789fa941e903f1ec73d9d627ce4",
+      "pages": 12
+    },
+    "source_documents/extracted-text/MARB_PublicNotice_OnlineApplications.md": {
+      "sha256": "4b511994d262a53f8484283c694afb46380591e09d9bc677920314b23440ddc8",
+      "pages": 19
+    },
+    "source_documents/extracted-text/MCI-RTI-hand-Book.md": {
+      "sha256": "c551d87f816f5d0614d861687158b3abcf09545b84b259d82671a29c7a868d97",
+      "pages": 37
+    },
+    "source_documents/extracted-text/Medical_College_MSR_regulations_2020.md": {
+      "sha256": "389f6ebbfbb701b64af1d75bfc70727d99ee6d81c45e28984b9424815b7344ea",
+      "pages": 104
+    },
+    "source_documents/extracted-text/Merged Extension UG Apply.md": {
+      "sha256": "c85963150f4b6b3dbe1854de4b83bf7cc96623953f5894a7191c94cf0578c46c",
+      "pages": 2
+    },
+    "source_documents/extracted-text/MergedPublicNotice_FMG_18_3_26.md": {
+      "sha256": "bc8ae2d182e24e9b6f01fb93b1abcd69f6df6ea03181a3855a1b74809e21a695",
+      "pages": 11
+    },
+    "source_documents/extracted-text/Minimum-Standard-Requirements-for-100-Admissions.md": {
+      "sha256": "a16658df57a346e2d76d3be9a367abe4c455e9bbbe23a6906e14cc198a9b1923",
+      "pages": 143
+    },
+    "source_documents/extracted-text/Minimum-Standard-Requirements-for-150-Admissions.md": {
+      "sha256": "030fa939be5004b16b88fdd34cf4c5c3b40deda019afbe45c21fa4ec45271a9d",
+      "pages": 134
+    },
+    "source_documents/extracted-text/Minimum-Standard-Requirements-for-50-Admissions.md": {
+      "sha256": "6738e47888ebab57ca5186eca1f30c2d517a8b8507b08e9a86ef3354913bf9fb",
+      "pages": 140
+    },
+    "source_documents/extracted-text/NEXT gaztee.md": {
+      "sha256": "25733530a820a4cdc53ade736c436da345564a3c05de932c24af59fe1db10a53",
+      "pages": 17
+    },
+    "source_documents/extracted-text/NExT Comments Circular.md": {
+      "sha256": "5cbf5df06ec630add4e5214ad43b986b90e20b594418471bfd9d315d87f610d1",
+      "pages": 1
+    },
+    "source_documents/extracted-text/NExT circular corrigendum.md": {
+      "sha256": "c8a7420b0734889ab6d9982b63d524f1d4080e230994631193088e21789374a5",
+      "pages": 1
+    },
+    "source_documents/extracted-text/NMC_RMP_Conduct_Regulations_2023.md": {
+      "sha256": "8ffb0e02be28f16ae9e833d58b0634eb51dde63876711630a8c78332e6f2e6f5",
+      "pages": 124
+    },
+    "source_documents/extracted-text/NOdal for RTI.md": {
+      "sha256": "13ff71a72f44ea3d0d951bddba01d2510b044c5922f0ee3482ec2f85bf22d66c",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Notification of draft amendment.md": {
+      "sha256": "ca747277e3fb3283195fb2cd0ec42febfa8032306d5b2727c0b831714799f189",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Notification_RegulationOfFeeAndCost_17may2006.md": {
+      "sha256": "efa02c9b63332602cc4e251e87bf55bda79235023b6534b49beddcee76b865d6",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Notified Medical Institutions Qualifications of Faculty Regulations 2025.md": {
+      "sha256": "e2882df76fde37324b1690e6840b64160ad4edf095f8aa696d507d15a08fc24f",
+      "pages": 41
+    },
+    "source_documents/extracted-text/OM Grievance Redressal.md": {
+      "sha256": "8d8c63873bc69010857637408bb5c3741bdc2b37e1d477bae78408fa9fe8ca2a",
+      "pages": 3
+    },
+    "source_documents/extracted-text/One.md": {
+      "sha256": "1f6c6553e7b67ab48153c389e8c2e09dcac5b1f255af6a622776b15afce715a7",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Opening_New_Higher_Course_of_Study_Regulation-1.md": {
+      "sha256": "6e050285b8769ba9c2803787c4dc9ab44b4ef46c38d7bb956a7534b761265087",
+      "pages": 28
+    },
+    "source_documents/extracted-text/PGMEB.md": {
+      "sha256": "3f0d4e1410a8fc93b9a18ba9e257e3f2cd9803c03ddebe89a022c996aac2b0c2",
+      "pages": 3
+    },
+    "source_documents/extracted-text/PGMER 2023.md": {
+      "sha256": "9e4a8d76bdc1b3c9ec4978c824f4b7f1e7b6b1258fc21713282f86ef693f0690",
+      "pages": 52
+    },
+    "source_documents/extracted-text/PGMSR-2023 FOR WEBSITE WITH E-SIGN.md": {
+      "sha256": "42a8679bd54181619f9c8773544e9d2c798773f21afec9ca3ec9cfb19178d344",
+      "pages": 11
+    },
+    "source_documents/extracted-text/PN 10 lac 100 seat.md": {
+      "sha256": "fe03357061ae2051960320521bad85060dfae8667c2804c145f5ffd5949afb13",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Postgraduate-Medical-Education-Regulations-2000.md": {
+      "sha256": "4532c9821a5a7f586db31f9aff4cde52dc9e498d29d2f66145c044b157d3176e",
+      "pages": 64
+    },
+    "source_documents/extracted-text/Press note on Medical Institution (Qualifications of Faculty) Regulations 2025.md": {
+      "sha256": "de0c662e0942c019181065e1e0fd431f6308563ef118ba90688e8a596df55431",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Pub Notice - AEBAS FACE - dated 16-04-2025.md": {
+      "sha256": "006c52d52ec42c0a7de28ff9ab65c7490813248fc74b90aed3829d3d3913de52",
+      "pages": 16
+    },
+    "source_documents/extracted-text/PubNotice_FAQ_merged.md": {
+      "sha256": "bce01ef08dcff34b9267656d1660391a091460c940f0eb237416accd816daa10",
+      "pages": 6
+    },
+    "source_documents/extracted-text/Public Notice 05.09.2024 (S).md": {
+      "sha256": "0cb52f82fc35e6ec8b066db9b9457a96305a2c7b97c5c3ab66bd3c27a3d60ead",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Public Notice dated 09.11.2023.md": {
+      "sha256": "2ea83868c19b6a5cc52b94f164366f71f8e6f11d6d24d6cf39b7a36c36cc968f",
+      "pages": 7
+    },
+    "source_documents/extracted-text/Public Notice dt 06-08-2025 Anti Ragging Day.md": {
+      "sha256": "038827b04797eacfd872b9450b52315a0109cfe47c2b8dfd76d20b0357e05e22",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Public Notice dt 26-09-2025 reg AEBAS.md": {
+      "sha256": "1ed8bd24dea5c70a4600d8e2f96378fa6b0155c98bb6b20f30f569d7cfb52ba7",
+      "pages": 18
+    },
+    "source_documents/extracted-text/Public Notice dt 31-08-2025.md": {
+      "sha256": "01616d12376d0aad44d5fd69ee564e60c700d37a8b59dbfd1b7fe05a918dd889",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Public Notice for Advance declaration of holidays on AEBAS .md": {
+      "sha256": "8c92602b9a8e05a6ab78b4fd26bf5f15f4033a0525e9297e59dc15ef4ca15983",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Public Notice for EC dt 09.08.2023.md": {
+      "sha256": "046b0e2d190e07076a37632d2f769aaaf91aec7421d084ca55eb7c068bcf40e1",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Public Notice regarding Pending with Initiator dated 06.02.2024.md": {
+      "sha256": "e85c0ec70f1da575ae1cfda65a255000032702e02f3be5e77809d6b35dd732ee",
+      "pages": 8
+    },
+    "source_documents/extracted-text/Public Notice regarding Pending with Initiator dated 07.01.2024.md": {
+      "sha256": "f83c7d29941909cd37064b14cc39ec4e729d0d449778528dd7a8c21708f7188c",
+      "pages": 25
+    },
+    "source_documents/extracted-text/Public Notice13-Jul-2023.md": {
+      "sha256": "333ceedb94db7d745fac37e6cd9b334fdca291738b76a95e7cc5ec3f0780e41f",
+      "pages": 1
+    },
+    "source_documents/extracted-text/Public notice.md": {
+      "sha256": "6d0a087c93ae1141468d303fafff9adab17d83c0aa170bf7ea117f0769cc8e70",
+      "pages": 1
+    },
+    "source_documents/extracted-text/PublicNotice_ATF_withAnnex.md": {
+      "sha256": "6b8d7168b7169e2e8cc989f7a69329a1583eb1fd1d6b41475b1183d7abd31732",
+      "pages": 8
+    },
+    "source_documents/extracted-text/PublicNotice_OnlineApplicationforEC.md": {
+      "sha256": "17fc0b2bfe5cfaddab3a8f692c3c02665aca5a1e3c77b9117b932d8f2d003665",
+      "pages": 3
+    },
+    "source_documents/extracted-text/PublicNotice_inclusionofPGqualification_20-12-24withSecycovering1_1_25.md": {
+      "sha256": "c8fcd9740925bdf787f293943e8b0e44c44ecd1302b96c43523dc23ebd5937b0",
+      "pages": 7
+    },
+    "source_documents/extracted-text/PublicNotice_merged_Onlineinfor_mbbs.md": {
+      "sha256": "8f3d67c7ae380bb249c88f944007efde96c13e667757a562cd3c2f721ab4c290",
+      "pages": 6
+    },
+    "source_documents/extracted-text/Public_Notice_26.03.2026-1.md": {
+      "sha256": "3ec9fa0ebc901c3d7a9a8f7cd34de14d395edccb955143f845dbdb1f32fb9340",
+      "pages": 17
+    },
+    "source_documents/extracted-text/RTI-2012.md": {
+      "sha256": "c9dec8535641b6efed2092771afae17e87fef7d89382b5c353b0845ab1b4f0d1",
+      "pages": 8
+    },
+    "source_documents/extracted-text/Regonition regulation.md": {
+      "sha256": "8c28dbe487e703d97f008406f090d8d19b7f16c3bb0d7c765349bd39954586a8",
+      "pages": 8
+    },
+    "source_documents/extracted-text/STANDARD-FOR-200.md": {
+      "sha256": "0de1bf823ada6e9dc46bc068d172d30c8208e0c959f9489130286f050f496856",
+      "pages": 136
+    },
+    "source_documents/extracted-text/STANDARD-FOR-250.md": {
+      "sha256": "8d21fd846628d4ad046463a4b00dd8c26d71f05081c5e318c7f16a0255c8f62c",
+      "pages": 130
+    },
+    "source_documents/extracted-text/Screen-Test-Regulations-1.md": {
+      "sha256": "184f582b5aef715831a0126f81a5e81c2db3e7093f2466c6ed2dcb825f8c630d",
+      "pages": 6
+    },
+    "source_documents/extracted-text/Secretary's Message.md": {
+      "sha256": "7019c28d74c810525120c5fb2c0fcb2c1bed33277e6d99b9ee4346569c976690",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Secy_corri_merged.md": {
+      "sha256": "915360ce4657a4a2ece34aba18f3935eea1aa94ef071512d3bcfcfc192943b0d",
+      "pages": 3
+    },
+    "source_documents/extracted-text/TEACHERS ELIGIBILITY QUALIFICATIONS.md": {
+      "sha256": "c25fb5193b767cfe9884d51d4bb2907b268556971b3470b455c5ebb8b7c1c754",
+      "pages": 49
+    },
+    "source_documents/extracted-text/Teachers-Eligibility-Qualifications-Rgulations-1998.md": {
+      "sha256": "ce1816aaadcb76f33da7bd76439872c849ab9577d5871ec07b51ee9565d768d8",
+      "pages": 401
+    },
+    "source_documents/extracted-text/Third-schedule.md": {
+      "sha256": "e7b6ca4fea055645262d0111e1b815f06d8de6a9c988559ef1f0b1020f678446",
+      "pages": 18
+    },
+    "source_documents/extracted-text/UG Application.md": {
+      "sha256": "32bcdbe7e65672d1d09f128ce773ebe75c82ec9b36321a81420eac3cfb2d8efc",
+      "pages": 30
+    },
+    "source_documents/extracted-text/UGMEB 25-04-25.md": {
+      "sha256": "dae6a6fca46af1b560ad681121e4ea370157eeea4c607ca99c4b5df0272e74b6",
+      "pages": 3
+    },
+    "source_documents/extracted-text/UGMEB Circular dtd 08-11-2024.md": {
+      "sha256": "ab50a2ba7fbac62a429c9a340ffd33ddc46b8ada25d55e66f5d83fc575584952",
+      "pages": 3
+    },
+    "source_documents/extracted-text/Upload.md": {
+      "sha256": "4231406e506d8209537fcc24c55e6206769a9cfb567c94b200e65dcfe8e731f7",
+      "pages": 3
+    },
+    "source_documents/extracted-text/amendment-to-the-act.md": {
+      "sha256": "e729334c801a78822397e247662673f7c6fec1be092ec6bf9a19cd7de48351ac",
+      "pages": 6
+    },
+    "source_documents/extracted-text/code-of-medical-ethics-regulations-2002.md": {
+      "sha256": "ca2708b8188164fa2f8b0ef01034836e068953e27b630cafb3ea721c869b9c48",
+      "pages": 11
+    },
+    "source_documents/extracted-text/details_of_officers.md": {
+      "sha256": "68c9a4e2185e5c9fb8b1ac28da0de65e1fd5bd482f93e9977925e9c03cd91db3",
+      "pages": 1
+    },
+    "source_documents/extracted-text/document (12).md": {
+      "sha256": "b7fb244901116cc6d16bc4b60bfa4ceb47eb1ab82199c90a91f84056559723ad",
+      "pages": 3
+    },
+    "source_documents/extracted-text/document (62).md": {
+      "sha256": "3390a05864de7d428f699018443f914b4dacfad272cafacd317136b73ae26ae9",
+      "pages": 2
+    },
+    "source_documents/extracted-text/document (76).md": {
+      "sha256": "16fbbbcf87b7460f3de5ed561f9019fad61ad0b25a0d6dd18aa4b73d1e7dbfa6",
+      "pages": 3
+    },
+    "source_documents/extracted-text/document - 2024-01-25T132743.724.md": {
+      "sha256": "7c0f166a093d02aedbeacfd1519e959f45bead39079e4012d14c9f659b25e10a",
+      "pages": 2
+    },
+    "source_documents/extracted-text/document - 2024-02-08T204523.445.md": {
+      "sha256": "9c8cea33a09daae884722dbbce637f8354a91450375cdef3a770cae42ad09d57",
+      "pages": 1
+    },
+    "source_documents/extracted-text/document - 2024-08-14T161526.311.md": {
+      "sha256": "e9bda2b86a5935eaa144c9f0db4cfa2c66b17031bef872e43ad95eacdf4188a2",
+      "pages": 153
+    },
+    "source_documents/extracted-text/document-113_merged.md": {
+      "sha256": "aa65b406eda4a4f2857bb5f9b3545584bea586f5fe52c95d13d86575610af66b",
+      "pages": 3
+    },
+    "source_documents/extracted-text/document-129_merged.md": {
+      "sha256": "04902a901947f2b20b59798efbd2e8532a6e878ea41e8f3dc642f7a75d3b5da5",
+      "pages": 3
+    },
+    "source_documents/extracted-text/document-64.md": {
+      "sha256": "09c02adca1b6163c358aabc0b2b14ee526a40541351f602d339fa5f7f565c571",
+      "pages": 1
+    },
+    "source_documents/extracted-text/election-of-students-union-regulations-2009.md": {
+      "sha256": "c1be23284b25dbb497d55f2c03a658e41bf3f4e60bb0f834c638c0c329680918",
+      "pages": 5
+    },
+    "source_documents/extracted-text/eligibility-certificate-regulations-2002.md": {
+      "sha256": "02d30f8d13b5814a6082ca3f3b8a584b06adbf2a4029a2057830f4d618463700",
+      "pages": 3
+    },
+    "source_documents/extracted-text/ilovepdf_merged (3).md": {
+      "sha256": "2add370c0b6b3dad4be91365e49d2d92bc52ba827877685eaf3fe1ab45dc7a25",
+      "pages": 38
+    },
+    "source_documents/extracted-text/indian-medical-council-rules-1957.md": {
+      "sha256": "74c38cfcbb21622c9a16883c1072f36cd488289b7d2c315fdc7e3667e6cd0572",
+      "pages": 5
+    },
+    "source_documents/extracted-text/mci-regulations-2000.md": {
+      "sha256": "1b45488e70d9fab74c68814399462a4869759428ebfa5da1d84e21ec9cfb9af1",
+      "pages": 14
+    },
+    "source_documents/extracted-text/nmc_members.md": {
+      "sha256": "452a6724f0fead9d432927eb281ae69d2bf25927a8d80b148b073e3925899b24",
+      "pages": 1
+    },
+    "source_documents/extracted-text/notice.md": {
+      "sha256": "16d990e9ef2f9d5bfe0d59f85e188273d66fdb23bf0bb590e8b2156dbde12c3f",
+      "pages": 64
+    },
+    "source_documents/extracted-text/notification-feerules_27oct2005.md": {
+      "sha256": "3c1e41adf43d9474fd3c8288a0c624cdd410a4865c3d5c5ea602a389f54744e2",
+      "pages": 2
+    },
+    "source_documents/extracted-text/opening-of-a-new-or-higher-course-of-study-2000.md": {
+      "sha256": "5e5412866733839658f523320245475a3f5e4e684a7a0959466c97082b6b09d3",
+      "pages": 1
+    },
+    "source_documents/extracted-text/organized_compressed.md": {
+      "sha256": "a4716bc8fceb545fdd3fbb286c0cdd722b5b4f954c73526748cbd6cfbe9a884d",
+      "pages": 467
+    },
+    "source_documents/extracted-text/post-graduate-committee-rules-1961.md": {
+      "sha256": "e3256cdce44980b63b5256192762a5a56cc16734684dd7cfdd10fe6cb860be9b",
+      "pages": 2
+    },
+    "source_documents/extracted-text/public notice 5.md": {
+      "sha256": "26d221db661bf4ec22752a4e8e5bbfdb151f8906b2ce1a362bb791e2c575d735",
+      "pages": 22
+    },
+    "source_documents/extracted-text/publicnotice_merged.md": {
+      "sha256": "cbccb3477852a5eb345f16edba5e61eeb2c9f2ee90234e695905e00c5be410fb",
+      "pages": 3
+    },
+    "source_documents/extracted-text/rti-act_21jun2005.md": {
+      "sha256": "3dd9093f8faa063088965c48c011d720565a1620bd79551e6c5a7bec16495cb2",
+      "pages": 23
+    },
+    "source_documents/extracted-text/screening-test-regulations-2002.md": {
+      "sha256": "4e8ac9f5da5389960908ccd4cf7579cedb98b287f9705405e2447d9554b8df12",
+      "pages": 6
+    },
+    "source_documents/extracted-text/students-admitted-in-excess-regulations-1997.md": {
+      "sha256": "aee3bd298d045c97b98a8f18f2d3f599095f7e507a87386a711b6c7ac8d81614",
+      "pages": 2
+    },
+    "source_documents/extracted-text/teachers_eligibility_qualifications_2023.md": {
+      "sha256": "1df86ece00d38c745ee91e086721a78ad1ca6bd61a1e8067e7525143d08eab3e",
+      "pages": 2
+    },
+    "source_documents/extracted-text/the-indian-medical-degree-act-1916.md": {
+      "sha256": "211f80dee9761b6cd2198182ea2086ecac03d7e85f7c80be78c224b89e58cadd",
+      "pages": 5
+    },
+    "source_documents/extracted-text/the-mci-conduct-of-election-regulations-1998.md": {
+      "sha256": "83dd9cc322421fd4ff6cf93cb1ec4ca2852768f57ad2e4724bd4f977bc4acb85",
+      "pages": 4
+    },
+    "source_documents/extracted-text/the-second-schedule-of-imc-act.md": {
+      "sha256": "8d46aa68448cb23f3e7961834dd41dfc7b0d44a3d2a93dab0c07864b9bb2ef2a",
+      "pages": 14
+    },
+    "source_documents/extracted-text/the-third-schedule-of-imc-act.md": {
+      "sha256": "6e1eae5fe6781c0cd28b7464a485473e331d05a3824ba9cb803ef62c1cda4e54",
+      "pages": 23
+    }
+  }
+}

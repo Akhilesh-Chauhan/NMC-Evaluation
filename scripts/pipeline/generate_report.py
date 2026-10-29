@@ -1111,6 +1111,11 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
         tier_v = str(r.get("tier", "") or p.get("tier", "") or "").strip()
         if tier_v and tier_v.lower() != "nan":
             chips.append(f'<span class="chip">tier {esc(tier_v)} · {esc(config.GT_TIER_NAMES.get(tier_v, ""))}</span>')
+        lang_v = str(r.get("language", "") or p.get("language", "") or "").strip()
+        if lang_v and lang_v not in ("nan", "en"):
+            src_tc = str(r.get("derived_from", "") or p.get("derived_from", "") or "").strip()
+            link = f' · English original <a href="#q-{esc(src_tc)}">{esc(src_tc)}</a>' if src_tc and src_tc != "nan" else ""
+            chips.append(f'<span class="chip">{"Hindi" if lang_v == "hi" else esc(lang_v)}{link}</span>')
         beh_v = str(r.get("expected_behaviour", "") or p.get("expected_behaviour", "") or "").strip()
         if beh_v and beh_v.lower() != "nan" and beh_v != "answer":
             chips.append(f'<span class="chip warn">expected behaviour: {esc(beh_v.replace("_", " "))}</span>')

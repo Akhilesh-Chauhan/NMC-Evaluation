@@ -65,7 +65,7 @@ RAGAS_SHORTFALL = {
         "passages the bot retrieved back each statement. A correct answer its own retrieval does not "
         "support is a grounding problem: check where the facts came from."),
     "answer_correctness": (
-        "it shares few statements with the reference answer ({s:.2f}); RAGAS counts every statement the "
+        "it shares few statements with the reference answer ({s:.2f}); RAGAS counts statements the "
         "reference does not make against it, and this answer is {ratio:.1f} times the reference's length",
         "This is mostly length, not error: the judge's accuracy score is the better guide to whether it is right."),
     "answer_correctness_short": (
@@ -85,9 +85,9 @@ RAGAS_SHORTFALL = {
         "Read the answer: RAGAS rebuilds the question from the answer, so one that covers neighbouring "
         "rules scores low here even when it is right."),
     "answer_relevancy_zero": (
-        "relevance was scored 0, which RAGAS gives whenever it judges an answer noncommittal; admitting one "
-        "gap anywhere (\"I don't have specific information about ...\") is enough",
-        "Read the answer: one admitted gap zeroes this metric however much of the question the rest answers."),
+        "relevance was scored 0, which RAGAS gives an answer it reads as noncommittal (until the 29 Oct 2026 "
+        "alignment, admitting one gap anywhere was enough)",
+        "Read the answer: RAGAS zeroes this metric for an answer it reads as evasive as a whole."),
 }
 
 
@@ -329,6 +329,9 @@ def combine_scores(run_dir: Path = None) -> Path:
     merged["n_contexts"] = merged["tc_no"].map(lambda t: len(meta.get(t, {}).get("contexts", [])))
     merged["n_brief_contexts"] = merged["tc_no"].map(lambda t: len(meta.get(t, {}).get("brief_contexts") or []))
     merged["bot_confidence"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("confidence"))
+    # v3.7 tier J: the question's language, and the English entry a variant was made from
+    merged["language"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("language") or "en")
+    merged["derived_from"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("derived_from") or "")
 
     # RAGAS is scored on the detailed answer, so compare it against detailed_score.
     if "ragas_score" in merged and "detailed_score" in merged:
@@ -346,7 +349,7 @@ def combine_scores(run_dir: Path = None) -> Path:
         merged["divergence_reason"] = ""
 
 
-    front = ["tc_no", "tier", "expected_behaviour", "question", "ragas_score", "ragas_status",
+    front = ["tc_no", "tier", "expected_behaviour", "language", "derived_from", "question", "ragas_score", "ragas_status",
              "brief_score", "brief_status", "detailed_score", "detailed_status",
              "decline_brief_score", "decline_brief_status", "decline_detailed_score",
              "decline_detailed_status", "brief_detailed_gap", "tier_flag", config.JUDGE_RELATIONAL_METRIC,

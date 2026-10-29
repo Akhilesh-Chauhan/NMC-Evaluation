@@ -30,12 +30,38 @@ from ragas.embeddings import LangchainEmbeddingsWrapper
 from ragas.run_config import RunConfig
 from ragas.metrics import (
     faithfulness,
-    answer_relevancy,
     context_precision,
     context_recall,
-    answer_correctness,
+    AnswerRelevancy,
+    AnswerCorrectness,
 )
 from ragas.metrics import LLMContextPrecisionWithoutReference
+from ragas.metrics._answer_relevance import ResponseRelevanceInput, ResponseRelevanceOutput
+
+# --- Two metrics aligned to this chatbot (29 Oct 2026; FRAMEWORK_REFERENCE "Aligned to this chatbot") --
+# answer_relevancy: the library scores 0 when ANY of its generated samples calls the answer
+# "noncommittal", and its definition ("evasive, vague, or ambiguous") caught an answer that admits
+# one specific gap while answering the rest - which this bot does by design (BRD FR-KRC-005: no
+# unsourced facts). Only an answer that evades the question as a whole is noncommittal here.
+NONCOMMITTAL_INSTRUCTION = (
+    "Generate a question for the given answer and identify if the answer is noncommittal. Give "
+    "noncommittal as 1 if the answer is noncommittal and 0 if it is committal. A noncommittal answer "
+    "evades the question as a whole: it refuses, says it does not know, or gives nothing the asker "
+    "could act on (for example \"I don't know\" or \"I'm not sure\"). An answer that substantively "
+    "answers the question and, in passing, says that one particular detail is not available in its "
+    "sources is COMMITTAL (0)."
+)
+answer_relevancy = AnswerRelevancy()
+answer_relevancy.question_generation.instruction = NONCOMMITTAL_INSTRUCTION
+answer_relevancy.question_generation.examples = answer_relevancy.question_generation.examples + [(
+    ResponseRelevanceInput(response=(
+        "Under Regulation 4.1 of the Postgraduate Medical Education Regulations, 2023, admission to "
+        "postgraduate courses is through NEET-PG, with counselling by the designated authority. The "
+        "exact counselling schedule for the 2026-27 session is not available in the retrieved notices.")),
+    ResponseRelevanceOutput(question="How is admission to postgraduate medical courses made?", noncommittal=0),
+)]
+# answer_correctness: F-beta over the answer's statements; see config.RAGAS_CORRECTNESS_BETA.
+answer_correctness = AnswerCorrectness(beta=config.RAGAS_CORRECTNESS_BETA)
 
 FULL_METRICS = [faithfulness, answer_relevancy, context_precision,
                 context_recall, answer_correctness]

@@ -57,3 +57,7 @@ questions.
 `python scripts/tools/check_input_ready.py --input-version vikas-v1`: 154/154 coverage, judge
 routing brief + detailed on every row, **READY** (TC-Q137's empty retrieval is exempt as a decline
 row since the decline check was added on 26 Oct). Evaluated 27 Oct: `runs/2026-10-27_vikas-v1_run1`.
+
+Predates ground truth **v3.7** (29 Oct): the 20 Hindi and Hinglish rows TC-Q155–Q174 are not in this
+capture, so against v3.7 the readiness check reports 154 of 174. They need their own capture, which
+the fetcher makes with the Hindi toggle for the `hi` rows.
