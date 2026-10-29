@@ -2,3 +2,5 @@
 artifacts/
 __pycache__/
 *.pyc
+# per-question API cache of a capture (~200 MB); chatbot_responses.json holds what Steps 1-5 read
+input/*/raw/

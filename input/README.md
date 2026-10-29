@@ -21,6 +21,7 @@ after them, so it is never mistaken for one we took ourselves.
 | `v1` | us — live fetch | 2 Sep 2026 | `scripts/tools/fetch_chatbot_responses.py` against `devapi…/rag/stream` | detailed (UI two-call replay) | 32 |
 | `rohit-v1` | Rohit (dev team) | 28 Sep 2026 | Langfuse export | brief + detailed | 21 |
 | `vikas-v1` | Vikas (dev team) — endpoint; fetched by us | 26 Oct 2026 | `scripts/tools/fetch_chatbot_responses.py` against UAT `chatbot-uat-api.nmc.org.in/…/rag/stream` | brief + detailed (UI two-call replay) | 154 |
+| `vikas-v2` | Vikas (dev team) — endpoint; fetched by us | 29 Oct 2026 | the same, on the multilingual build; Hindi rows with the Hindi toggle, conversation windows replayed whole | brief + detailed; one reply per conversation turn | 189 |
 
 `v1` is ours, not a developer's, so the convention still holds. It is the 2 September live fetch
 against ground truth v1 and is kept as a frozen baseline; nothing in `runs/` depends on it any

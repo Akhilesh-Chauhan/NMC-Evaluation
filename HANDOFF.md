@@ -107,12 +107,13 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 
 ## Still to do, in order
 
-0. **Capture the 35 new rows (20 language, 15 conversation turns), then run.**
-   `fetch_chatbot_responses.py` on the v3.8 set makes the Hindi rows with the Hindi toggle and
-   replays each conversation window whole on its own; the capture is `vikas-v2` (started 29 Oct,
-   paused by the user before any row was saved). Then `check_input_ready.py` and `main.py`.
-   Read tier J against the ten English originals (`derived_from`), tier K window by window in the
-   report's Conversations panel, and note that RAGAS
+0. **Run the evaluation on `vikas-v2` when the user says so.** Captured 29 Oct, 09:14–10:51 IST:
+   all 189 questions on the multilingual build (Hindi rows with the Hindi toggle, each conversation
+   window replayed whole), 0 failures, READY. `python main.py --input-version vikas-v2` (`.env`
+   still names vikas-v1). Its detailed answers are half as long as on 26 Oct
+   (`input/vikas-v2/README.md`), so read layering and the detailed composite against run1 with
+   that in mind. Read tier J against the ten English originals (`derived_from`), tier K window by
+   window in the report's Conversations panel, and note that RAGAS
    answer_relevancy and answer_correctness changed on 29 Oct, so compare those two with run1 only
    in direction. The judge model in `.env` must be one of the account's inference profiles.
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or
