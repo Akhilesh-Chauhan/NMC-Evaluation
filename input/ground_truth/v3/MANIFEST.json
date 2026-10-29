@@ -1,11 +1,11 @@
 {
   "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
   "label": "v3.9",
-  "frozen_at": "2026-10-29T12:36:24+00:00",
+  "frozen_at": "2026-10-29T12:40:06+00:00",
   "entries": 189,
   "scored_words": 87899,
   "supporting_words": 106498,
-  "citations": 1942,
+  "citations": 1983,
   "longest_core_words": 799,
   "tiers": {
     "A": 44,
@@ -27,9 +27,9 @@
   },
   "validator": "PASS",
   "files": {
-    "input/ground_truth/v3/ground_truth_dataset.json": "f1077718d0610ac613b5f040144865b0426baac125ee586139a8c10814616767",
-    "input/ground_truth/v3/ground_truth_dataset.csv": "8c0216b0f641969d37d01ae63e524bf8364c60534427e72551919de435a2254a",
-    "input/ground_truth/v3/CHANGELOG.md": "1cec574dace40774d09e3156b1a1792f6056f65cdbeeed4db5aaa801306f2bab",
+    "input/ground_truth/v3/ground_truth_dataset.json": "cf43160cde98406296c193b5617e185df0a09f9452cac10b87a1d2c6ea0333ff",
+    "input/ground_truth/v3/ground_truth_dataset.csv": "e86407b9de8d8ae0e7ae4b1a8cf9a9a4a236cb9e7739cf3f44375fe8a4ac8274",
+    "input/ground_truth/v3/CHANGELOG.md": "007775f3f449ea479b4c3031be11def43ba2d991a57517839dd19936c001ac18",
     "input/regulatory_status_ledger.json": "d2162cfc034e3c3f8dd20df87a055478cf89d24392b4418a914ab6588add64cc"
   },
   "cited_corpus_files": {
@@ -228,6 +228,10 @@
     "source_documents/extracted-text/Drop 2026-10-27/Office-order-CPIO-transfer-2_extracted.md": {
       "sha256": "cc9e56a516e642760154e1410906a9f607211cda335b07099c4d0563b76a6226",
       "pages": 3
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/Order-reg-CPIOs-and-FAAs-in-NMC_0001-2_extracted.md": {
+      "sha256": "d6bc8a2e1f8ee0bc7d4f21d276cc8e409da263b48c2a71df2aa3524b6c2dd631",
+      "pages": 4
     },
     "source_documents/extracted-text/EC public notice (1).md": {
       "sha256": "0f4ff7d9ac0748890bfbbc03d787272f27eed2275300b1b43f81a0b791f3e6a8",

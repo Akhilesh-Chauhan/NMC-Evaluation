@@ -85,8 +85,11 @@ advertising guidelines for the judge. Longest core stays 799 words.
 
 Totals: 189 entries, 79,777 → **87,899 scored words**, 1,488 → **1,942 citations**, 170 → **187
 cited corpus files**; validator PASS. Token audit: 2,625 hard tokens checked against the cited
-pages, none missing from the corpus; 46 verified only in a file the entry does not cite (14 in
-v3.8). Frozen as v3.9.
+pages, none missing from the corpus. The audit's uncited-file flags were used to add the
+citations the new sentences needed (the 3 February 2026 extension, the February draft gazette,
+the 23 April amendment on Q71–Q72, the 2024 CPIO orders, the 27 February EC notice); what remains
+flagged is the long-standing word-unit set and the draft's notification date of 8 July 2026,
+which the gazette file carries only in Hindi. Frozen as v3.9.
 
 ---
 

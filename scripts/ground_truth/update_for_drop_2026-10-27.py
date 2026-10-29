@@ -444,6 +444,10 @@ HINDI_APPEND = {   # row -> (hindi paragraph, english it must carry the numbers 
 
 # --- the edits, by source entry -------------------------------------------------------------------
 INV_CITES = c(INV, 1, 3, 15, 18, 19, 23, 34)
+EXT_CITES = c("Merged Extension UG Apply", 1, 2)                       # the 3 February 2026 extension of the AY 2026-27 window
+FEB_DRAFT = ["Gazette Notification (draft Amendment) p.1"]            # the 17 February 2026 pre-publication
+APR_AMEND = ["UG-MSR_Amendment_Notification_23-04-2026 p.2", "UG-MSR_Amendment_Notification_23-04-2026 p.1"]
+OLD_CPIO = c("Order-reg-CPIOs-and-FAAs-in-NMC_0001-2_extracted", 1, 2, 3)   # the 2024 orders the 5 Aug 2026 order supersedes
 ETH_CITES = c(ETH, 1, 3, 4, 8, 9, 10, 11, 12)
 TEQ_CITES = c(TEQ, 1, 3, 4, 5, 6)
 MERCY_CITES = c(MERCY, 1, 3, 4)
@@ -469,7 +473,7 @@ EDITS = {
              "AY 2027-28 the undertaking is submitted with the application)."),
         ],
         "append": [INV_TINY], "sd_append": [INV_FULL, INV_CHANGES, DRAFT_SD, GAZ_SD],
-        "cites": INV_CITES + c(INV, 4, 9, 10) + DRAFT_CITES + c(GAZ, 1, 2)},
+        "cites": INV_CITES + c(INV, 4, 9, 10) + DRAFT_CITES + c(GAZ, 1, 2) + EXT_CITES},
     "TC-Q6": {
         "replace": [
             ("No - the application window for AY 2026-27 has closed. The portal opened on 29 December 2025 and closed "
@@ -489,10 +493,10 @@ EDITS = {
              "documents MARB prescribes in its invitation for the cycle."),
         ],
         "append": [INV_Q7], "sd_append": [INV_FULL, INV_CHANGES, DRAFT_SD, GAZ_SD],
-        "cites": INV_CITES + DRAFT_CITES + c(GAZ, 1, 2)},
+        "cites": INV_CITES + DRAFT_CITES + c(GAZ, 1, 2) + EXT_CITES},
     "TC-Q25": {"append": [inv_mini(100, 15, 12.5, 20)], "sd_append": [GAZ_SD], "cites": c(INV, 1, 3, 15, 19, 34) + c(GAZ, 1, 2)},
     "TC-Q27": {"append": [INV_Q27], "sd_append": [DRAFT_SD, GAZ_SD],
-               "cites": c(INV, 1, 3, 4, 5, 6, 7, 8, 9, 15, 23, 34) + DRAFT_CITES + c(GAZ, 1, 2)},
+               "cites": c(INV, 1, 3, 4, 5, 6, 7, 8, 9, 15, 23, 34) + DRAFT_CITES + c(GAZ, 1, 2) + FEB_DRAFT},
     "TC-Q33": {"append": [INV_SHORT], "sd_append": [GAZ_SD], "cites": INV_CITES + c(GAZ, 1, 2)},
     "TC-Q56": {
         "replace": [
@@ -514,8 +518,8 @@ EDITS = {
     "TC-Q63": {"append": [inv_mini(50, 7.5, 6.25, 15)], "cites": c(INV, 1, 3, 15, 19, 34)},
     "TC-Q69": {"append": [inv_mini(100, 15, 12.5, 20)], "cites": c(INV, 1, 3, 15, 19, 34)},
     "TC-Q70": {"append": [inv_mini(150, 22.5, 18.75, 25)], "cites": c(INV, 1, 3, 15, 19, 34)},
-    "TC-Q71": {"append": [INV_200_250], "cites": c(INV, 1, 3, 15, 19, 22, 34)},
-    "TC-Q72": {"append": [INV_200_250], "cites": c(INV, 1, 3, 15, 19, 22, 34)},
+    "TC-Q71": {"append": [INV_200_250], "cites": c(INV, 1, 3, 15, 19, 22, 34) + APR_AMEND},
+    "TC-Q72": {"append": [INV_200_250], "cites": c(INV, 1, 3, 15, 19, 22, 34) + APR_AMEND},
     "TC-Q74": {
         "replace": [
             ("First, the 2023 Regulations are themselves the subject of a draft amendment published on 17 February 2026 "
@@ -576,7 +580,7 @@ EDITS = {
              "2026; for AY 2027-28 the invitation of 8 October 2026 opens Part A from 8 October 2026 (to 30 November 2026 "
              "by the notice, 31 December 2026 by the covering letter) and Part B from 1 November to 31 December 2026."),
         ],
-        "append": [INV_Q122], "cites": c(INV, 1, 3, 15, 19, 34) + c(GAZ, 1, 2)},
+        "append": [INV_Q122], "cites": c(INV, 1, 3, 15, 19, 34) + c(GAZ, 1, 2) + EXT_CITES},
     "TC-Q146": {"cites": c(GAZ, 1, 2)},
     "TC-Q153": {"cites": c(GAZ, 1, 2)},
     "TC-Q65": {
@@ -692,7 +696,7 @@ EDITS = {
     "TC-Q36": {"sd_append": ["Application windows for the certificate in 2026: 2 to 31 March (notice of 27 February 2026), "
                              "to 30 September (EMRB notice of 28 August 2026) and 1 to 7 October 2026 (EMRB notice of "
                              "30 September 2026, for candidates who could not submit earlier), at "
-                             "https://application.nmc.org.in/register."], "cites": c(EC, 1, 2)},
+                             "https://application.nmc.org.in/register."], "cites": c(EC, 1, 2) + ["EC public notice (1) p.1"]},
     "TC-Q76": {
         "replace": [
             ("and the Commission has issued public notices in 2026 on the online application for the eligibility "
@@ -734,9 +738,9 @@ EDITS = {
         "append": [SEC_TRAP], "cites": c(INV, 1) + c(REMOTE, 1) + c(MERCY, 1) + c(AR2425, 56, 90) + c(AR2324, 49) + c(AR2223, 28)},
     "TC-Q32": {"append": [SEC_MINI], "cites": c(INV, 1) + c(MERCY, 1) + c(AR2425, 56, 90) + c(AR2324, 49) + c(AR2223, 28)},
     # --- RTI ---
-    "TC-Q42": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3)},
-    "TC-Q43": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3)},
-    "TC-Q44": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3)},
+    "TC-Q42": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3) + OLD_CPIO},
+    "TC-Q43": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3) + OLD_CPIO},
+    "TC-Q44": {"sd_append": [CPIO_SD], "cites": c(CPIO, 1, 2, 3) + OLD_CPIO},
     "TC-Q46": {"append": [CPIO_GT], "cites": c(CPIO, 1, 2, 3)},
     "TC-Q123": {"append": [CPIO_GT], "cites": c(CPIO, 1, 2, 3)},
     # --- AEBAS, PG diplomas ---
