@@ -1,11 +1,11 @@
 {
   "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
-  "label": "v3.8",
-  "frozen_at": "2026-10-29T03:17:21+00:00",
+  "label": "v3.9",
+  "frozen_at": "2026-10-29T12:36:24+00:00",
   "entries": 189,
-  "scored_words": 79777,
-  "supporting_words": 99559,
-  "citations": 1488,
+  "scored_words": 87899,
+  "supporting_words": 106498,
+  "citations": 1942,
   "longest_core_words": 799,
   "tiers": {
     "A": 44,
@@ -27,10 +27,10 @@
   },
   "validator": "PASS",
   "files": {
-    "input/ground_truth/v3/ground_truth_dataset.json": "4422fdf9a7b7f18f03f567c0f4abc367a4d6493885b8835696509fce8d176a0d",
-    "input/ground_truth/v3/ground_truth_dataset.csv": "a061da2a2a3cf749ad8a4d4a98b93262178cc44c5cc440756de62e9cc5acef08",
-    "input/ground_truth/v3/CHANGELOG.md": "ac4ebe0344230744aec8c22a69c4876491139c8f66223d3799a5af88f9dfeaaa",
-    "input/regulatory_status_ledger.json": "1a86c57e4c4563229ebfaa82acdd5d0156b56abe8b56d098fbd7b8905d54aab4"
+    "input/ground_truth/v3/ground_truth_dataset.json": "f1077718d0610ac613b5f040144865b0426baac125ee586139a8c10814616767",
+    "input/ground_truth/v3/ground_truth_dataset.csv": "8c0216b0f641969d37d01ae63e524bf8364c60534427e72551919de435a2254a",
+    "input/ground_truth/v3/CHANGELOG.md": "1cec574dace40774d09e3156b1a1792f6056f65cdbeeed4db5aaa801306f2bab",
+    "input/regulatory_status_ledger.json": "d2162cfc034e3c3f8dd20df87a055478cf89d24392b4418a914ab6588add64cc"
   },
   "cited_corpus_files": {
     "source_documents/extracted-text/18-8-2023.md": {
@@ -160,6 +160,74 @@
     "source_documents/extracted-text/DOC-20230514-WA0038_230514_120545.md": {
       "sha256": "3e0068040cf18df2b1b5e98ca52fad9696e78592538eafbfbb833490d6a422bf",
       "pages": 14
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1809_20261007074219-publicnotice-merged-pgmeb-teq-17-7-2026_extracted.md": {
+      "sha256": "85720e0bf3b6ba13bb66de97d324ba51d4876a340db939eed2ab4cb19971a34c",
+      "pages": 7
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1813_20261024161528-pre-published-draft-regulation-establishment-of-new-medical-institutions-assessment-rating-amendment-regulations-2026_extracted.md": {
+      "sha256": "097970b4acfe0b434f495bf165410920c1f9432b145e4b125b6c82f52f96ec85",
+      "pages": 7
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1819_20261024161654-merged-publicnotice-conversion_extracted.md": {
+      "sha256": "f0e40b2a553d00ae26b43887b98c076be85ba59324edc095faaa05a8ca9d7545",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1870_20260922045150-pubnotice-merged-seatmatrix-18-9-26_extracted.md": {
+      "sha256": "5949c3876a4b459a2ddfd8e2d67e703a15337b546821fda835d0c99a0aa7f29d",
+      "pages": 28
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1871_20260929114935-merged-public-notice_extracted.md": {
+      "sha256": "ff45caa0708386b68254947248fc850e2e132ee9d4e3c9f79deb01f6c5ef0741",
+      "pages": 197
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1872_20260930151715-merged-ec-pubnotice_extracted.md": {
+      "sha256": "21393161c15c62b2d96af92656c6c39ce2d6ec5eae6d50630ed2c5a463800e9d",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1873_20261005094459-updationofnmcdtails-mergedpublicnotice_extracted.md": {
+      "sha256": "14a8f7f67d0bd41b7e55a1785a828831d17592b4a240e9315e8e51b0d3531627",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1874_20261006154257-publicnotice-ethics_extracted.md": {
+      "sha256": "8f338ff0693ff1fc7c90252f6c94fdf430d1f9ec702f6e8094e30041cd7c3636",
+      "pages": 13
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1876_20261008162221-invitingapp-pubnotice-merged_extracted.md": {
+      "sha256": "90b9d1b1281096c363fdba81c6c1fad3d73f3fd5914376eb897b1ea0effd5f39",
+      "pages": 34
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1878_20261013065625-pub-notice_extracted.md": {
+      "sha256": "9ca9dc37886b7327d03111a9cbd4c2e72c679b7caceb443cbe5d2254d778967f",
+      "pages": 5
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/1879_20261015150010-mercy-pubnotice-merged_extracted.md": {
+      "sha256": "ed79be1c1728c347fb725532b18f2b916ed4841bbd69bbc4cab2895a86e1e552",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/973_20261024162211-publicnotice-pg-ss-appeal-merged_extracted.md": {
+      "sha256": "a0933238e9d07e3120bc857c23efff73735e0c74bcac997ec92d100953303582",
+      "pages": 4
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/981_20261024161946-gazette-notification-amendment-27-4-26_extracted.md": {
+      "sha256": "b1210b8a0c0648655b9bb7807002e5290f24ef260ceac99d248641d38f573923",
+      "pages": 2
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/Annual-Report-of-National-Medical-Commision-2024-25-English-version_compressed_compressed_11zon-2_extracted.md": {
+      "sha256": "9ad860cf621b4aabb251a0736946c518788c5bce670c01574aef12a1530c4e89",
+      "pages": 186
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/NMC-ANNUAL-2022-23_ENGLISH_compressed_extracted.md": {
+      "sha256": "dd7d4b602979721293fc3d23d1110e391f0c67a0483ee0c5a0af5046955cefc9",
+      "pages": 99
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/NMC_ANNUAL_2023_24_ENGLISH-2_extracted.md": {
+      "sha256": "b3d09bca53cd815e0a2c16ee2f6bc8d0a47a45f6c783d2a8d500bb7e7dba13ed",
+      "pages": 171
+    },
+    "source_documents/extracted-text/Drop 2026-10-27/Office-order-CPIO-transfer-2_extracted.md": {
+      "sha256": "cc9e56a516e642760154e1410906a9f607211cda335b07099c4d0563b76a6226",
+      "pages": 3
     },
     "source_documents/extracted-text/EC public notice (1).md": {
       "sha256": "0f4ff7d9ac0748890bfbbc03d787272f27eed2275300b1b43f81a0b791f3e6a8",

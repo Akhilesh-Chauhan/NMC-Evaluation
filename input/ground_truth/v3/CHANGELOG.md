@@ -1,14 +1,92 @@
 # Ground Truth v3 — Changelog
 
 v3 is the full evaluation set: **189 questions**, built on the documents the bot has actually
-ingested, current to **25 September 2026**. It carries v2.1's 44 entries forward unchanged, adds
-110 new ones across eight edge-case tiers, and from 29 October 2026 20 Hindi and Hinglish
-variants of ten core questions (tier J, v3.7) and 15 conversation turns in five chat windows
-(tier K, v3.8).
+ingested, current to the developer's drop of **27 October 2026** (v3.9). It carries v2.1's 44
+entries forward unchanged, adds 110 new ones across eight edge-case tiers, and from 29 October 2026
+20 Hindi and Hinglish variants of ten core questions (tier J, v3.7) and 15 conversation turns in
+five chat windows (tier K, v3.8).
 
 **v1 is frozen at v1.2** (32 questions, the manual-round reference) and **v2 at v2.1** (44 questions,
 the client-query set). Neither is edited in place, so a score movement can always be attributed to
 either the bot or the reference.
+
+---
+
+## v3.9 (2026-10-29) — the 27 October 2026 corpus drop folded into the references
+
+The developers ingested 168 documents on 27 October 2026: the NMC notices of July to October 2026,
+three annual reports (2022-23 to 2024-25), the competency-based UG curriculum modules and the PG
+subject guidelines, and the full text of the MCI Establishment of Medical College Regulations, 1999.
+The vikas-v2 capture of 29 October answers from them — 91 of its 189 answers cite a file from the
+drop. Nine of the 168 were already in our corpus; the other 159 are now in
+`source_documents/extracted-text/Drop 2026-10-27/` (markdown only, listed in `DROP_MANIFEST.json`;
+the developer's JSON sidecars stay in their tree), passed by `check_new_documents.py`: 4,997 pages,
+one page-marker style, no stem collisions, no missing pages. The 23 April 2026 amendment that
+`CORPUS_GAPS.md` recorded as absent from the developer's batch is in this drop
+(`981_…gazette-notification-amendment-27-4-26`), so that corpus-completeness finding is closed.
+
+**What changed in the references.** `scripts/ground_truth/update_for_drop_2026-10-27.py` holds
+every edit as data and applied it: 62 source entries edited, the new text carried to the sixteen
+Hinglish and conversation rows that reproduce their source verbatim, Hindi paragraphs
+(number-checked against the English) added to the five Hindi rows whose source changed, and
+supporting detail and citations re-synchronised on every derived row. By instrument:
+
+- **MARB invitation of 8 October 2026 for AY 2027-28**, new colleges and increases alike: the
+  current window (Part A from 8 October 2026 — to 30 November by the notice, 31 December by the
+  Secretary's covering letter of the same date, which differ; Part B 1 November to 31 December
+  2026), the Annexure-F fees and bank guarantees, a Consent of Affiliation post-dating 4 February
+  2026, the corpus-fund undertaking at application, no work-in-progress, assessment for the seats
+  applied for only, faculty on AEBAS within 15 days — TC-Q1, Q6, Q7, Q25, Q27, Q33, Q56, Q63,
+  Q69–Q72, Q74, Q87, Q88, Q104, Q113, Q120, Q122 (and Q162, Q172, Q181, Q182). TC-Q6, which asks
+  whether the AY 2026-27 window is open, still says no and now says the AY 2027-28 one is. The
+  notice lists no Essentiality Certificate and asks for a sub-category "viz Trust, Society,
+  Company"; TC-Q27 and Q93 say so, and say the Regulations have not been amended.
+- **EMRB Guidelines on Ethical Advertising and Public Communication, 6 October 2026**, in force
+  immediately and framed under the 2002 Regulations: TC-Q89 in full; Q9, Q10, Q11, Q85, Q86, Q150,
+  Q186 (and Q161, Q171, Q184, Q185). The ledger's abeyance entry records that citing them confirms,
+  not displaces, the 2002 Regulations.
+- **PGMEB notice of 16 July 2026 on determining faculty eligibility under MIQFR-2025** — the
+  appointing authority decides; PGMEB no longer issues routine eligibility certificates; exceptional
+  references go through the institution at Rs 25,000 plus GST, on 60-day and 30-day timelines:
+  TC-Q38, Q39, Q45, Q67, Q118, Q130, Q147, Q154 (and Q164, Q174).
+- **UGMEB mercy-attempt notice of 15 October 2026**: a one-time fifth attempt at the First
+  Professional examination for students admitted from AY 2019-20, and the overall limit stated as
+  ten years including internship. TC-Q95, Q102 and Q148 now give the notified text (four attempts,
+  nine years), the May 2026 draft (ten) and the October notice side by side, each with its source.
+  No final GMER amendment is in the corpus; `CORPUS_GAPS.md` asks for it.
+- **Eligibility-certificate windows** — the EMRB notices of 28 August and 30 September 2026, the
+  1–7 October 2026 window and the `application.nmc.org.in/register` portal: TC-Q26, Q36, Q76, Q135
+  (and Q156, Q166, Q179).
+- **Seat matrices of 21 September (UG, as on 18 September) and 29 September 2026 (PG)**, with the
+  April 2026 super-speciality appeal seats: TC-Q133; the excess-admission warning both notices
+  carry: TC-Q18, Q59, Q121.
+- **Office Order of 5 August 2026 designating CPIOs and First Appellate Authorities**: TC-Q46,
+  Q123 in the core, Q42–Q44 in the detail (and Q160, Q170, Q187–Q189).
+- **AEBAS memorandum of 5 October 2026** (three more weeks; attendance blocked otherwise): TC-Q5.
+  **PG diploma phase-out** (PGMEB notice of 19 June 2026, AY 2026-27 the last intake): TC-Q49,
+  Q128. **EMRB advisory of 13 October 2026 on remote authentication of records**: TC-Q9 (detail),
+  Q145.
+- **The Secretary.** The annual reports name Dr. Sandhya Bhullar, Dr. Vipul Aggarwal and
+  Prof. (Dr.) B. Srinivas as earlier Secretaries; TC-Q23 and Q32 (and Q159, Q169) now say so and
+  record Dr. Raghav Langer signing through October 2026.
+
+**A correction, found on the way.** The draft amendment to the 2023 Establishment Regulations
+(17 February 2026, re-gazetted 9 July 2026 as `1813_…`) inserts a registered trust as a *further*
+eligible entity in clause 6(h) — and would delete 6(a), the Central Government, and widen 6(g) to
+any company. Six references and the ledger had read it as a *requirement* that applicants be
+trusts. TC-Q1, Q56, Q65, Q74, Q93, Q120 and the ledger's draft entry are corrected; the answer to
+TC-Q93 ("Must an applicant be a registered trust?") is still no, now for the right reason.
+
+**Discipline.** The validator caps a core answer at 800 words and treats `supporting_detail` as the
+long form, so the procedural detail — deadline minutiae, the full fee schedule, the full
+eligibility-reference procedure — went into the core only where the question is about it (TC-Q6,
+Q89) and otherwise into the detail of entries that have one; the ledger carries the draft and the
+advertising guidelines for the judge. Longest core stays 799 words.
+
+Totals: 189 entries, 79,777 → **87,899 scored words**, 1,488 → **1,942 citations**, 170 → **187
+cited corpus files**; validator PASS. Token audit: 2,625 hard tokens checked against the cited
+pages, none missing from the corpus; 46 verified only in a file the entry does not cite (14 in
+v3.8). Frozen as v3.9.
 
 ---
 

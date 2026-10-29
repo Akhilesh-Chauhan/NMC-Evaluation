@@ -1,6 +1,6 @@
 # Corpus gaps — what to look for in the next document drop
 
-Updated 30 September 2026. For the NMC chatbot development team.
+Updated 29 October 2026, after the 27 October drop. For the NMC chatbot development team.
 
 ## Why this list exists
 
@@ -25,6 +25,24 @@ have to be told apart when the scores come in.
 (CG-DL-E-28042026-272112, Gazette No. 287, published 27 April 2026). Its three operative paragraphs
 match the text the NMC official had provided, and it is now the cited source throughout.
 
+**The 27 October 2026 drop** (168 files; 159 new to our corpus, held in
+`source_documents/extracted-text/Drop 2026-10-27/`) closes that gap on the developers' side: it
+contains the same gazette extract (`981_20261024161946-gazette-notification-amendment-27-4-26`), so
+the bot has had the amendment since 27 October. The drop also brings the notices of July–October
+2026 that ground truth v3.9 now reflects — the AY 2027-28 invitation of 8 October, the advertising
+guidelines of 6 October, the faculty-eligibility notice of 16 July, the mercy-attempt notice of
+15 October, the eligibility-certificate windows of 28 August and 30 September, the seat matrices of
+21 and 29 September, the CPIO order of 5 August — plus the full text of the MCI Establishment of
+Medical College Regulations, 1999 (39 pages; the earlier copy had no page markers), three annual
+reports and the UG/PG curricula.
+
+## New since the drop
+
+| Instrument | Why it matters |
+|---|---|
+| **Graduate Medical Education (Amendment) Regulations, 2026 — the final notification, if made** | The UGMEB mercy-attempt notice of 15 October 2026 states the overall MBBS limit as ten years including internship and refers to "the amended regulatory provision concerning the permissible number of attempts". The corpus holds only the *draft* of 18 May 2026 (nine → ten years). If the amendment was notified, the bot and the references are both working from a draft. |
+| **The Essentiality Certificate in the AY 2027-28 cycle** | Regulation 9(a) of the 2023 Establishment Regulations still requires one, and the draft that would delete it (17 February 2026, re-gazetted 9 July 2026) is unmade; yet MARB's 8 October 2026 invitation lists no Essentiality Certificate among the documents, and asks for a sub-category "viz Trust, Society, Company" although a trust is not an eligible entity under clause 6 as notified. Worth asking MARB whether an amendment was made or the notice runs ahead of the Regulations. |
+
 ## Specifically missing
 
 Three instruments the NMC names as **current** in its own current-vs-previous list have never been
@@ -44,9 +62,11 @@ has been removed from this list.*
 
 ## Also worth confirming
 
-- **Any other gazette notification or amendment issued between 1 April and 25 September 2026.** The
-  delivered batch contains three *drafts* from that window (7 April, 18 May, 11 August) but only
-  public notices otherwise — no in-force amendment notifications at all, which now looks incomplete.
+- **Any other gazette notification or amendment issued since 1 April 2026.** Across the September
+  batch and the October drop the only in-force amendment notification is the 23 April 2026 one; the
+  rest are *drafts* (7 April, 18 May, 11 August; the Establishment-Regulations draft re-gazetted
+  9 July) and public notices. Three annual reports and the curricula arrived in October, but nothing
+  else from the Gazette.
 - **The revised PGMSR-2023.** NMC's list refers to a version "amended as on 20.02.20…" and elsewhere
   to "modified as on 23.08.2024". The corpus holds one PGMSR file and it is not clear which version
   it is. The version is invisible in the title, so this is easy to get wrong in both directions.

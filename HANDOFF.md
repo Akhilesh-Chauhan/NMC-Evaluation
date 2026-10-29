@@ -55,7 +55,7 @@ meaning; the report has a Conversations panel. `input/vikas-v1` predates both (1
 
 | Item | State |
 |---|---|
-| Ground truth **v3.8** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 79,777 scored words, 1,488 citations, longest core 799 words, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
+| Ground truth **v3.9** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 87,899 scored words, 1,942 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
 | Ground truth v2 (frozen at v2.1) / v1 (frozen at v1.2) | untouched |
 | Status ledger | `input/regulatory_status_ledger.json` — 68 facts; the 1916 Act recorded as repealed (Act 23 of 2016); CBME Guidelines 2024 recorded as superseding the 2023 Guidelines |
 | Client-claims register | 75 entries; every entry typed; four April-2026 entries withdrawn with resolutions; TC-Q20 confirmed real |
@@ -110,7 +110,8 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 0. **Run the evaluation on `vikas-v2` when the user says so.** Captured 29 Oct, 09:14–10:51 IST:
    all 189 questions on the multilingual build (Hindi rows with the Hindi toggle, each conversation
    window replayed whole), 0 failures, READY. `python main.py --input-version vikas-v2` (`.env`
-   still names vikas-v1). Its detailed answers are half as long as on 26 Oct
+   still names vikas-v1). The build behind vikas-v2 had ingested the 27 Oct 2026 document drop; ground
+   truth v3.9 (same day) folds that drop into the references, so run against v3.9, not v3.8. Its detailed answers are half as long as on 26 Oct
    (`input/vikas-v2/README.md`), so read layering and the detailed composite against run1 with
    that in mind. Read tier J against the ten English originals (`derived_from`), tier K window by
    window in the report's Conversations panel, and note that RAGAS

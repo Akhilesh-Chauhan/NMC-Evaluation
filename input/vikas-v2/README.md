@@ -108,3 +108,12 @@ evaluated yet.
 `raw/` holds one file per question with the full API responses, including the detail question
 used and, for a conversation turn, the thread sent. At 218 MB it stays on disk and out of git;
 `chatbot_responses.json` holds everything Steps 1–5 read.
+
+## The corpus behind this capture
+
+The developers ingested a 168-file drop on 27 October 2026 (July–October 2026 notices, three annual
+reports, the UG/PG curricula; our copy is `source_documents/extracted-text/Drop 2026-10-27/`). The
+answers here cite those files on 91 rows — the annual reports most, then the 8 October invitation
+for AY 2027-28, the 23 April 2026 gazette amendment and the 6 October advertising guidelines.
+Ground truth **v3.9** (29 October) folds the drop into the references; evaluate this capture against
+v3.9, since v3.8 predates the documents the bot is answering from.

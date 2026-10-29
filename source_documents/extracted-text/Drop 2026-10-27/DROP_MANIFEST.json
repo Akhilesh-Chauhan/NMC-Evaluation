@@ -1,0 +1,1037 @@
+{
+ "_about": "Developer corpus drop received 27 Oct 2026 (nmc-dev-data/extracted_data/whats_new, files dated 2026-10-27). Markdown only; the developer's JSON sidecars stay in the dev tree. Stems already present in extracted-text were not copied.",
+ "copied": [
+  {
+   "file": "1798_20261007073604-pgmeb-pub-notice-23-08-2026-compressed_extracted.md",
+   "source_pdf": "1798_20261007073604-pgmeb-pub-notice-23-08-2026-compressed.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "1802_20261024161123-npsc-pubnotice_extracted.md",
+   "source_pdf": "1802_20261024161123-npsc-pubnotice.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "1808_20261007074046-secretary-hmis-om-17-7-2026-merged_extracted.md",
+   "source_pdf": "1808_20261007074046-secretary-hmis-om-17-7-2026-merged.pdf",
+   "pages": 44,
+   "missing_pages": []
+  },
+  {
+   "file": "1809_20261007074219-publicnotice-merged-pgmeb-teq-17-7-2026_extracted.md",
+   "source_pdf": "1809_20261007074219-publicnotice-merged-pgmeb-teq-17-7-2026.pdf",
+   "pages": 7,
+   "missing_pages": []
+  },
+  {
+   "file": "1810_20261007074320-publicnotice-icmr-merged-16-7-2026_extracted.md",
+   "source_pdf": "1810_20261007074320-publicnotice-icmr-merged-16-7-2026.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "1811_20261024161337-publicnotice-awarenessquiz-deafblindness_extracted.md",
+   "source_pdf": "1811_20261024161337-publicnotice-awarenessquiz-deafblindness.pdf",
+   "pages": 1,
+   "missing_pages": []
+  },
+  {
+   "file": "1813_20261024161528-pre-published-draft-regulation-establishment-of-new-medical-institutions-assessment-rating-amendment-regulations-2026_extracted.md",
+   "source_pdf": "1813_20261024161528-pre-published-draft-regulation-establishment-of-new-medical-institutions-assessment-rating-amendment-regulations-2026.pdf",
+   "pages": 7,
+   "missing_pages": []
+  },
+  {
+   "file": "1819_20261024161654-merged-publicnotice-conversion_extracted.md",
+   "source_pdf": "1819_20261024161654-merged-publicnotice-conversion.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "1870_20260922045150-pubnotice-merged-seatmatrix-18-9-26_extracted.md",
+   "source_pdf": "1870_20260922045150-pubnotice-merged-seatmatrix-18-9-26.pdf",
+   "pages": 28,
+   "missing_pages": []
+  },
+  {
+   "file": "1871_20260929114935-merged-public-notice_extracted.md",
+   "source_pdf": "1871_20260929114935-merged-public-notice.pdf",
+   "pages": 197,
+   "missing_pages": []
+  },
+  {
+   "file": "1872_20260930151715-merged-ec-pubnotice_extracted.md",
+   "source_pdf": "1872_20260930151715-merged-ec-pubnotice.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "1873_20261005094459-updationofnmcdtails-mergedpublicnotice_extracted.md",
+   "source_pdf": "1873_20261005094459-updationofnmcdtails-mergedpublicnotice.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "1874_20261006154257-publicnotice-ethics_extracted.md",
+   "source_pdf": "1874_20261006154257-publicnotice-ethics.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "1875_20261007063707-document-37_extracted.md",
+   "source_pdf": "1875_20261007063707-document-37.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "1876_20261008162221-invitingapp-pubnotice-merged_extracted.md",
+   "source_pdf": "1876_20261008162221-invitingapp-pubnotice-merged.pdf",
+   "pages": 34,
+   "missing_pages": []
+  },
+  {
+   "file": "1877_20261012085111-patientsafety-mergedpublicnotice_extracted.md",
+   "source_pdf": "1877_20261012085111-patientsafety-mergedpublicnotice.pdf",
+   "pages": 11,
+   "missing_pages": []
+  },
+  {
+   "file": "1878_20261013065625-pub-notice_extracted.md",
+   "source_pdf": "1878_20261013065625-pub-notice.pdf",
+   "pages": 5,
+   "missing_pages": []
+  },
+  {
+   "file": "1879_20261015150010-mercy-pubnotice-merged_extracted.md",
+   "source_pdf": "1879_20261015150010-mercy-pubnotice-merged.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "1880_20261015165046-secy-kayakalp-merged_extracted.md",
+   "source_pdf": "1880_20261015165046-secy-kayakalp-merged.pdf",
+   "pages": 5,
+   "missing_pages": []
+  },
+  {
+   "file": "7A2tmYN7GN5GVIaTv2EOdcb4jbNpcmp7HBVgAZ0V_extracted.md",
+   "source_pdf": "7A2tmYN7GN5GVIaTv2EOdcb4jbNpcmp7HBVgAZ0V.pdf",
+   "pages": 58,
+   "missing_pages": []
+  },
+  {
+   "file": "7zEOqxvcR5qUMlc5zAmDxu3XSZEFnXJNYWMK0qmz_extracted.md",
+   "source_pdf": "7zEOqxvcR5qUMlc5zAmDxu3XSZEFnXJNYWMK0qmz.pdf",
+   "pages": 92,
+   "missing_pages": []
+  },
+  {
+   "file": "973_20261024162211-publicnotice-pg-ss-appeal-merged_extracted.md",
+   "source_pdf": "973_20261024162211-publicnotice-pg-ss-appeal-merged.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "974_20261024162259-abpmjay-merged_extracted.md",
+   "source_pdf": "974_20261024162259-abpmjay-merged.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "976_20261024162106-neeg-pg-addmission-publicnotice_extracted.md",
+   "source_pdf": "976_20261024162106-neeg-pg-addmission-publicnotice.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "981_20261024161946-gazette-notification-amendment-27-4-26_extracted.md",
+   "source_pdf": "981_20261024161946-gazette-notification-amendment-27-4-26.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "AETCOM_book_extracted.md",
+   "source_pdf": "AETCOM_book.pdf",
+   "pages": 94,
+   "missing_pages": []
+  },
+  {
+   "file": "AMC-of-Kone-Elevators-2020-1_extracted.md",
+   "source_pdf": "AMC-of-Kone-Elevators-2020-1.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "Alignment-and-Integration_03.10.2019_extracted.md",
+   "source_pdf": "Alignment-and-Integration_03.10.2019.pdf",
+   "pages": 34,
+   "missing_pages": []
+  },
+  {
+   "file": "Annual-Report-of-National-Medical-Commision-2024-25-English-version_compressed_compressed_11zon-2_extracted.md",
+   "source_pdf": "Annual-Report-of-National-Medical-Commision-2024-25-English-version_compressed_compressed_11zon-2.pdf",
+   "pages": 186,
+   "missing_pages": [
+    156
+   ]
+  },
+  {
+   "file": "CISP-II-paper-17-05-2021_extracted.md",
+   "source_pdf": "CISP-II-paper-17-05-2021.pdf",
+   "pages": 53,
+   "missing_pages": []
+  },
+  {
+   "file": "CISP_I_First_year_Report_2019_final_for_uploading11.09.2020-converted_extracted.md",
+   "source_pdf": "CISP_I_First_year_Report_2019_final_for_uploading11.09.2020-converted.pdf",
+   "pages": 50,
+   "missing_pages": []
+  },
+  {
+   "file": "Circular-02.12.2019-CISP_extracted.md",
+   "source_pdf": "Circular-02.12.2019-CISP.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "Curriculam_extracted.md",
+   "source_pdf": "Curriculam.pdf",
+   "pages": 33,
+   "missing_pages": []
+  },
+  {
+   "file": "DIPLOMA-CLINICAL-PATHOLOGY_extracted.md",
+   "source_pdf": "DIPLOMA-CLINICAL-PATHOLOGY.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "DIPLOMA-RADIO-DIAGNOSIS_extracted.md",
+   "source_pdf": "DIPLOMA-RADIO-DIAGNOSIS.pdf",
+   "pages": 10,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Critical-Care-Medicine_extracted.md",
+   "source_pdf": "DM-Critical-Care-Medicine.pdf",
+   "pages": 23,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Hepatology_extracted.md",
+   "source_pdf": "DM-Hepatology.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Infectious-Diseases_extracted.md",
+   "source_pdf": "DM-Infectious-Diseases.pdf",
+   "pages": 20,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Neuroanesthesia_extracted.md",
+   "source_pdf": "DM-Neuroanesthesia.pdf",
+   "pages": 24,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Neuroradiology_extracted.md",
+   "source_pdf": "DM-Neuroradiology.pdf",
+   "pages": 25,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-OTACCC_extracted.md",
+   "source_pdf": "DM-OTACCC.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Pediatric-Hepatology_extracted.md",
+   "source_pdf": "DM-Pediatric-Hepatology.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-Virology_extracted.md",
+   "source_pdf": "DM-Virology.pdf",
+   "pages": 10,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-clinical-Immunology-and-Rheumatology_extracted.md",
+   "source_pdf": "DM-clinical-Immunology-and-Rheumatology.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "DM-paediatric-oncology_extracted.md",
+   "source_pdf": "DM-paediatric-oncology.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "DM_Endocrinology_Guidelines_extracted.md",
+   "source_pdf": "DM_Endocrinology_Guidelines.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "DM_in_Clinical Pharmacology_extracted.md",
+   "source_pdf": "DM_in_Clinical Pharmacology.pdf",
+   "pages": 25,
+   "missing_pages": []
+  },
+  {
+   "file": "DM_in_Infectious_diseases_(revised)_extracted.md",
+   "source_pdf": "DM_in_Infectious_diseases_(revised).pdf",
+   "pages": 31,
+   "missing_pages": []
+  },
+  {
+   "file": "DM_in_Neonatology_extracted.md",
+   "source_pdf": "DM_in_Neonatology.pdf",
+   "pages": 30,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Anesthesia_extracted.md",
+   "source_pdf": "Diploma-Anesthesia.pdf",
+   "pages": 20,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Dermatology_extracted.md",
+   "source_pdf": "Diploma-Dermatology.pdf",
+   "pages": 18,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-ENT_extracted.md",
+   "source_pdf": "Diploma-ENT.pdf",
+   "pages": 17,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Health-Education_extracted.md",
+   "source_pdf": "Diploma-Health-Education.pdf",
+   "pages": 27,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Immunohaematology_extracted.md",
+   "source_pdf": "Diploma-Immunohaematology.pdf",
+   "pages": 33,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-OBGY_extracted.md",
+   "source_pdf": "Diploma-OBGY.pdf",
+   "pages": 17,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Occup-Health-done-02-1-18_extracted.md",
+   "source_pdf": "Diploma-Occup-Health-done-02-1-18.pdf",
+   "pages": 18,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Ophthamology_extracted.md",
+   "source_pdf": "Diploma-Ophthamology.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Orthopaedics-1_extracted.md",
+   "source_pdf": "Diploma-Orthopaedics-1.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Paediatrics_extracted.md",
+   "source_pdf": "Diploma-Paediatrics.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Psychiatry_extracted.md",
+   "source_pdf": "Diploma-Psychiatry.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Pulmonary-Medicine-1_extracted.md",
+   "source_pdf": "Diploma-Pulmonary-Medicine-1.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Radiation-Medicine_extracted.md",
+   "source_pdf": "Diploma-Radiation-Medicine.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-SPORTSMEDICINE_extracted.md",
+   "source_pdf": "Diploma-SPORTSMEDICINE.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-Tropical-Medicine_extracted.md",
+   "source_pdf": "Diploma-Tropical-Medicine.pdf",
+   "pages": 11,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma-in-Psychiatry-(revised)_extracted.md",
+   "source_pdf": "Diploma-in-Psychiatry-(revised).pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "Diploma_in_Physical_Medicine_and_rehabilitation_(revised)_extracted.md",
+   "source_pdf": "Diploma_in_Physical_Medicine_and_rehabilitation_(revised).pdf",
+   "pages": 23,
+   "missing_pages": []
+  },
+  {
+   "file": "Dipoma-in-Allergy-Clinical-Immunology_extracted.md",
+   "source_pdf": "Dipoma-in-Allergy-Clinical-Immunology.pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "Dploma-PMR_extracted.md",
+   "source_pdf": "Dploma-PMR.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "Early_Clinical_Exposure-MBBS-07.08.2019_extracted.md",
+   "source_pdf": "Early_Clinical_Exposure-MBBS-07.08.2019.pdf",
+   "pages": 44,
+   "missing_pages": []
+  },
+  {
+   "file": "Electives-Module-20-05-2020_extracted.md",
+   "source_pdf": "Electives-Module-20-05-2020.pdf",
+   "pages": 30,
+   "missing_pages": []
+  },
+  {
+   "file": "Estt-of-New-Med-Coll-Regulations-1999-4_extracted.md",
+   "source_pdf": "Estt-of-New-Med-Coll-Regulations-1999-4.pdf",
+   "pages": 39,
+   "missing_pages": []
+  },
+  {
+   "file": "FDP-initiative-UG-Med-Education_extracted.md",
+   "source_pdf": "FDP-initiative-UG-Med-Education.pdf",
+   "pages": 24,
+   "missing_pages": []
+  },
+  {
+   "file": "FOUNDATION-COURSE-MBBS-17.07.2019_extracted.md",
+   "source_pdf": "FOUNDATION-COURSE-MBBS-17.07.2019.pdf",
+   "pages": 64,
+   "missing_pages": []
+  },
+  {
+   "file": "Final_Guidelines_HPB_surgery-17th_November_1_extracted.md",
+   "source_pdf": "Final_Guidelines_HPB_surgery-17th_November_1.pdf",
+   "pages": 26,
+   "missing_pages": []
+  },
+  {
+   "file": "Final_Guidelines_MCh_Hand_Surgery_12.12.2017_extracted.md",
+   "source_pdf": "Final_Guidelines_MCh_Hand_Surgery_12.12.2017.pdf",
+   "pages": 9,
+   "missing_pages": []
+  },
+  {
+   "file": "Flyer-1-pdf_extracted.md",
+   "source_pdf": "Flyer-1-pdf.pdf",
+   "pages": 1,
+   "missing_pages": []
+  },
+  {
+   "file": "Flyer-2-pdf_extracted.md",
+   "source_pdf": "Flyer-2-pdf.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "Guidelines_DM_Geriatric_Mental_Health_extracted.md",
+   "source_pdf": "Guidelines_DM_Geriatric_Mental_Health.pdf",
+   "pages": 27,
+   "missing_pages": []
+  },
+  {
+   "file": "Guidelines_for_DM_Medical_Genetics_extracted.md",
+   "source_pdf": "Guidelines_for_DM_Medical_Genetics.pdf",
+   "pages": 37,
+   "missing_pages": []
+  },
+  {
+   "file": "Guidelines_for_DM_Pediatric_Nephrology_extracted.md",
+   "source_pdf": "Guidelines_for_DM_Pediatric_Nephrology.pdf",
+   "pages": 37,
+   "missing_pages": []
+  },
+  {
+   "file": "HOW-TO-DOWNLOADVERIFY-YOUR-DIGITALLY-SIGNED-CERTIFICATE_extracted.md",
+   "source_pdf": "HOW-TO-DOWNLOADVERIFY-YOUR-DIGITALLY-SIGNED-CERTIFICATE.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "Logbook-Guidelines_17.01.2020_extracted.md",
+   "source_pdf": "Logbook-Guidelines_17.01.2020.pdf",
+   "pages": 32,
+   "missing_pages": []
+  },
+  {
+   "file": "MCh_Guidelines_in_Vascular_surgery_final_extracted.md",
+   "source_pdf": "MCh_Guidelines_in_Vascular_surgery_final.pdf",
+   "pages": 23,
+   "missing_pages": []
+  },
+  {
+   "file": "MCh_Plastic_and_Reconstructive_Surgery_Guidelines_extracted.md",
+   "source_pdf": "MCh_Plastic_and_Reconstructive_Surgery_Guidelines.pdf",
+   "pages": 45,
+   "missing_pages": []
+  },
+  {
+   "file": "MCh_in_Reproductive_Med_Surgery_final_1st_December_2015_extracted.md",
+   "source_pdf": "MCh_in_Reproductive_Med_Surgery_final_1st_December_2015.pdf",
+   "pages": 39,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Aerospace-medicine_extracted.md",
+   "source_pdf": "MD-Aerospace-medicine.pdf",
+   "pages": 33,
+   "missing_pages": [
+    33
+   ]
+  },
+  {
+   "file": "MD-Anatomy_extracted.md",
+   "source_pdf": "MD-Anatomy.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Anesthesia_extracted.md",
+   "source_pdf": "MD-Anesthesia.pdf",
+   "pages": 24,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Biochemistry-revised-Guidelines_extracted.md",
+   "source_pdf": "MD-Biochemistry-revised-Guidelines.pdf",
+   "pages": 43,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Biochemistry_extracted.md",
+   "source_pdf": "MD-Biochemistry.pdf",
+   "pages": 27,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Community-Medicine_extracted.md",
+   "source_pdf": "MD-Community-Medicine.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Dermatology_extracted.md",
+   "source_pdf": "MD-Dermatology.pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Family-Medicine-1_extracted.md",
+   "source_pdf": "MD-Family-Medicine-1.pdf",
+   "pages": 28,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Family-Medicine_extracted.md",
+   "source_pdf": "MD-Family-Medicine.pdf",
+   "pages": 24,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Forensic-Medicine_extracted.md",
+   "source_pdf": "MD-Forensic-Medicine.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-General-Medicine_extracted.md",
+   "source_pdf": "MD-General-Medicine.pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Geriatrics_extracted.md",
+   "source_pdf": "MD-Geriatrics.pdf",
+   "pages": 24,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-HealthAdm_extracted.md",
+   "source_pdf": "MD-HealthAdm.pdf",
+   "pages": 29,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Hosp-admn_extracted.md",
+   "source_pdf": "MD-Hosp-admn.pdf",
+   "pages": 39,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Immunohaematology_extracted.md",
+   "source_pdf": "MD-Immunohaematology.pdf",
+   "pages": 39,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Marine_Medicine_extracted.md",
+   "source_pdf": "MD-Marine_Medicine.pdf",
+   "pages": 84,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Microbiology-revisedGuidelines_extracted.md",
+   "source_pdf": "MD-Microbiology-revisedGuidelines.pdf",
+   "pages": 43,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Microbiology_extracted.md",
+   "source_pdf": "MD-Microbiology.pdf",
+   "pages": 28,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Nuclear-Medicine_extracted.md",
+   "source_pdf": "MD-Nuclear-Medicine.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-PMR_extracted.md",
+   "source_pdf": "MD-PMR.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Palliative_Medicine_extracted.md",
+   "source_pdf": "MD-Palliative_Medicine.pdf",
+   "pages": 61,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Pathology_extracted.md",
+   "source_pdf": "MD-Pathology.pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Pediatrics_extracted.md",
+   "source_pdf": "MD-Pediatrics.pdf",
+   "pages": 18,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Pharmacology_extracted.md",
+   "source_pdf": "MD-Pharmacology.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Physiology-1_extracted.md",
+   "source_pdf": "MD-Physiology-1.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Psychiatry_extracted.md",
+   "source_pdf": "MD-Psychiatry.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Pulmonary-Medicine_extracted.md",
+   "source_pdf": "MD-Pulmonary-Medicine.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Radiodiagnosis_extracted.md",
+   "source_pdf": "MD-Radiodiagnosis.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Radiotherapy_extracted.md",
+   "source_pdf": "MD-Radiotherapy.pdf",
+   "pages": 34,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-Tropical-Medicine_extracted.md",
+   "source_pdf": "MD-Tropical-Medicine.pdf",
+   "pages": 13,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-in-General-Medicine-(revised)_extracted.md",
+   "source_pdf": "MD-in-General-Medicine-(revised).pdf",
+   "pages": 28,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-in-Pharmacology-(revised)_extracted.md",
+   "source_pdf": "MD-in-Pharmacology-(revised).pdf",
+   "pages": 26,
+   "missing_pages": []
+  },
+  {
+   "file": "MD-sports-medicine_extracted.md",
+   "source_pdf": "MD-sports-medicine.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Human_Anatomy_( revised )_extracted.md",
+   "source_pdf": "MD_Human_Anatomy_( revised ).pdf",
+   "pages": 25,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Nuclear_medicine _( revised )_extracted.md",
+   "source_pdf": "MD_Nuclear_medicine _( revised ).pdf",
+   "pages": 23,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Pathology_(revised)_extracted.md",
+   "source_pdf": "MD_Pathology_(revised).pdf",
+   "pages": 38,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Peadiatrics_( revised )_extracted.md",
+   "source_pdf": "MD_Peadiatrics_( revised ).pdf",
+   "pages": 67,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Physiology_( revised )_extracted.md",
+   "source_pdf": "MD_Physiology_( revised ).pdf",
+   "pages": 28,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_Psychiatry_( revised )_extracted.md",
+   "source_pdf": "MD_Psychiatry_( revised ).pdf",
+   "pages": 19,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_in_Geriatrics-Medicine_extracted.md",
+   "source_pdf": "MD_in_Geriatrics-Medicine.pdf",
+   "pages": 32,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_in_Immunohematology_(revised)_extracted.md",
+   "source_pdf": "MD_in_Immunohematology_(revised).pdf",
+   "pages": 26,
+   "missing_pages": []
+  },
+  {
+   "file": "MD_in_Physical_Medicine_and_Rehabilitation_(revised)_extracted.md",
+   "source_pdf": "MD_in_Physical_Medicine_and_Rehabilitation_(revised).pdf",
+   "pages": 30,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-ENT_extracted.md",
+   "source_pdf": "MS-ENT.pdf",
+   "pages": 14,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-OBGY_extracted.md",
+   "source_pdf": "MS-OBGY.pdf",
+   "pages": 18,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-Ophthamology_extracted.md",
+   "source_pdf": "MS-Ophthamology.pdf",
+   "pages": 18,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-Orthopedics_extracted.md",
+   "source_pdf": "MS-Orthopedics.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-Surgery_extracted.md",
+   "source_pdf": "MS-Surgery.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "MS-Traumatology-surgery_extracted.md",
+   "source_pdf": "MS-Traumatology-surgery.pdf",
+   "pages": 16,
+   "missing_pages": []
+  },
+  {
+   "file": "MS_Orthopedics_( revised )_extracted.md",
+   "source_pdf": "MS_Orthopedics_( revised ).pdf",
+   "pages": 31,
+   "missing_pages": []
+  },
+  {
+   "file": "Module_Competence_based_02.09.2019_extracted.md",
+   "source_pdf": "Module_Competence_based_02.09.2019.pdf",
+   "pages": 36,
+   "missing_pages": []
+  },
+  {
+   "file": "NIT-14.09.2020_extracted.md",
+   "source_pdf": "NIT-14.09.2020.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "NMC MD EM CURRICULUM-V6 with logo revised-1_extracted.md",
+   "source_pdf": "NMC MD EM CURRICULUM-V6 with logo revised-1.pdf",
+   "pages": 34,
+   "missing_pages": []
+  },
+  {
+   "file": "NMC-ANNUAL-2022-23_ENGLISH_compressed_extracted.md",
+   "source_pdf": "NMC-ANNUAL-2022-23_ENGLISH_compressed.pdf",
+   "pages": 99,
+   "missing_pages": []
+  },
+  {
+   "file": "NMC_ANNUAL_2023_24_ENGLISH-2_extracted.md",
+   "source_pdf": "NMC_ANNUAL_2023_24_ENGLISH-2.pdf",
+   "pages": 171,
+   "missing_pages": []
+  },
+  {
+   "file": "NMR_User_Manual_RMP_extracted.md",
+   "source_pdf": "NMR_User_Manual_RMP.pdf",
+   "pages": 12,
+   "missing_pages": []
+  },
+  {
+   "file": "Notice-Quotation-for-replacement-1_extracted.md",
+   "source_pdf": "Notice-Quotation-for-replacement-1.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "Office-order-CPIO-transfer-2_extracted.md",
+   "source_pdf": "Office-order-CPIO-transfer-2.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "Order-reg-CPIOs-and-FAAs-in-NMC_0001-2_extracted.md",
+   "source_pdf": "Order-reg-CPIOs-and-FAAs-in-NMC_0001-2.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "Pandemic-MGT-Module-UG_extracted.md",
+   "source_pdf": "Pandemic-MGT-Module-UG.pdf",
+   "pages": 113,
+   "missing_pages": []
+  },
+  {
+   "file": "Requirement-Chart_extracted.md",
+   "source_pdf": "Requirement-Chart.pdf",
+   "pages": 15,
+   "missing_pages": []
+  },
+  {
+   "file": "Skill-Module_23.12.2019_extracted.md",
+   "source_pdf": "Skill-Module_23.12.2019.pdf",
+   "pages": 56,
+   "missing_pages": []
+  },
+  {
+   "file": "Tender-for-Scrap-20.08.2020_extracted.md",
+   "source_pdf": "Tender-for-Scrap-20.08.2020.pdf",
+   "pages": 6,
+   "missing_pages": []
+  },
+  {
+   "file": "UG-Curriculum-Vol-III_extracted.md",
+   "source_pdf": "UG-Curriculum-Vol-III.pdf",
+   "pages": 180,
+   "missing_pages": []
+  },
+  {
+   "file": "UG-Curriculum-Vol-II_extracted.md",
+   "source_pdf": "UG-Curriculum-Vol-II.pdf",
+   "pages": 247,
+   "missing_pages": []
+  },
+  {
+   "file": "UG-Curriculum-Vol-I_extracted.md",
+   "source_pdf": "UG-Curriculum-Vol-I.pdf",
+   "pages": 263,
+   "missing_pages": []
+  },
+  {
+   "file": "VC Quote Call_extracted.md",
+   "source_pdf": "VC Quote Call.pdf",
+   "pages": 3,
+   "missing_pages": []
+  },
+  {
+   "file": "Workflow_of_Verification_Process_of_RMP_v0.1_extracted.md",
+   "source_pdf": "Workflow_of_Verification_Process_of_RMP_v0.1.pdf",
+   "pages": 1,
+   "missing_pages": []
+  },
+  {
+   "file": "Zx64h0hQjFBWMF3jFKS37eyx9LDLVLx8K9Ilp4p3_extracted.md",
+   "source_pdf": "Zx64h0hQjFBWMF3jFKS37eyx9LDLVLx8K9Ilp4p3.pdf",
+   "pages": 51,
+   "missing_pages": []
+  },
+  {
+   "file": "di3wWpi7YRjBzXqMDrLqASJYgzKzPiJ0dCwvojES_extracted.md",
+   "source_pdf": "di3wWpi7YRjBzXqMDrLqASJYgzKzPiJ0dCwvojES.pdf",
+   "pages": 2,
+   "missing_pages": []
+  },
+  {
+   "file": "hSSDZm0OOdARW4tRBmdhtmJ2uxtNnyBmDtgi0ceu_extracted.md",
+   "source_pdf": "hSSDZm0OOdARW4tRBmdhtmJ2uxtNnyBmDtgi0ceu.pdf",
+   "pages": 218,
+   "missing_pages": []
+  },
+  {
+   "file": "mCMboVaMMdlR8sYWcwwnwPlpzIoRvKHWVomoWGmo_extracted.md",
+   "source_pdf": "mCMboVaMMdlR8sYWcwwnwPlpzIoRvKHWVomoWGmo.pdf",
+   "pages": 4,
+   "missing_pages": []
+  },
+  {
+   "file": "revised_Guidelines_in_Gynae_Oncology_post_Ac_Com_April_26_2016_extracted.md",
+   "source_pdf": "revised_Guidelines_in_Gynae_Oncology_post_Ac_Com_April_26_2016.pdf",
+   "pages": 26,
+   "missing_pages": []
+  },
+  {
+   "file": "rollout-plan-ug_extracted.md",
+   "source_pdf": "rollout-plan-ug.pdf",
+   "pages": 1,
+   "missing_pages": []
+  },
+  {
+   "file": "stipend-detail-list_extracted.md",
+   "source_pdf": "stipend-detail-list.pdf",
+   "pages": 30,
+   "missing_pages": []
+  }
+ ],
+ "skipped_already_present": [
+  {
+   "file": "1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted.md",
+   "source_pdf": "1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726.pdf",
+   "pages": 2,
+   "missing_pages": [],
+   "ours": "Latest documents/1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted/1804_20260917124901-corrigendum-to-pwbd-guidelines-dated-270726_extracted.md",
+   "identical": true
+  },
+  {
+   "file": "AMR Module for Prescribers_extracted.md",
+   "source_pdf": "AMR Module for Prescribers.pdf",
+   "pages": 175,
+   "missing_pages": [],
+   "ours": "Latest documents/AMR Module for Prescribers_extracted/AMR Module for Prescribers_extracted.md",
+   "identical": true
+  },
+  {
+   "file": "Guidelines_for_MCh_Surgical_Gastroenterology_25th_March_2021_extracted.md",
+   "source_pdf": "Guidelines_for_MCh_Surgical_Gastroenterology_25th_March_2021.pdf",
+   "pages": 40,
+   "missing_pages": [],
+   "ours": "Guidelines for MCh Surgical Gastroenterology 25th  March 2021.md",
+   "identical": false
+  },
+  {
+   "file": "LOILOPRenewal_extracted.md",
+   "source_pdf": "LOILOPRenewal.pdf",
+   "pages": 41,
+   "missing_pages": [],
+   "ours": "LOILOPRenewal.md",
+   "identical": false
+  },
+  {
+   "file": "MCh_ped_Surgery_final_29_09_2021_extracted.md",
+   "source_pdf": "MCh_ped_Surgery_final_29_09_2021.pdf",
+   "pages": 30,
+   "missing_pages": [],
+   "ours": "MCh ped Surgery final 29-09-2021.md",
+   "identical": false
+  },
+  {
+   "file": "MergedGuidelines_Secycovering_extracted.md",
+   "source_pdf": "MergedGuidelines_Secycovering.pdf",
+   "pages": 42,
+   "missing_pages": [],
+   "ours": "MergedGuidelines_Secycovering.md",
+   "identical": false
+  },
+  {
+   "file": "Module-8-Online-learning-and-assessment-17-11-20-version-final-for-uploading-converted_extracted.md",
+   "source_pdf": "Module-8-Online-learning-and-assessment-17-11-20-version-final-for-uploading-converted.pdf",
+   "pages": 57,
+   "missing_pages": [],
+   "ours": "Module-8-Online-learning-and-assessment-17-11-20-version-final-for-uploading-converted.md",
+   "identical": false
+  },
+  {
+   "file": "NAP-AMR_extracted.md",
+   "source_pdf": "NAP-AMR.pdf",
+   "pages": 162,
+   "missing_pages": [],
+   "ours": "NAP- AMR.md",
+   "identical": false
+  },
+  {
+   "file": "final_Guidelines_MD_Laboratory_Medicine_extracted.md",
+   "source_pdf": "final_Guidelines_MD_Laboratory_Medicine.pdf",
+   "pages": 28,
+   "missing_pages": [],
+   "ours": "final Guidelines MD Laboratory Medicine.md",
+   "identical": false
+  }
+ ]
+}

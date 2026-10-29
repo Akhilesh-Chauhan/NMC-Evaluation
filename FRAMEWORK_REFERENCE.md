@@ -79,7 +79,8 @@ NMC Chatbot/
 │   ├── NMC BRD_v1.2_approved.docx   # THE BRD (BRD/NMC/CHATBOT/v1.2) every judge criterion traces to
 │   ├── NMC BoT Testing Sheet.xlsx   # NMC officials' expected answers and current-vs-previous list
 │   └── extracted-text/              # 843 corpus markdown files, four page-marker styles
-│       └── Latest documents/        # Apr–Sep 2026 batch, one subdirectory per document
+│       ├── Latest documents/        # Apr–Sep 2026 batch, one subdirectory per document
+│       └── Drop 2026-10-27/         # the developer's 27 Oct 2026 drop, flat, markdown only (DROP_MANIFEST.json lists it)
 │
 ├── dev inputs/                      # Raw developer drops (Langfuse exports), never edited
 ├── scripts/
@@ -171,7 +172,8 @@ English reference, captured with the English toggle). Scores for a tier-J row ar
 its English original (`derived_from`). From v3.8 (same day), **15 conversation turns (tier K)**:
 five chat windows of three turns where the user asks follow-ups instead of "Get detailed answer";
 each window is replayed whole, each turn scored on its own, with a separate follow-up-resolution
-score from turn 2 (BRD FR-LCF-002). Seat Calculator is excluded — tested separately.
+score from turn 2 (BRD FR-LCF-002). **v3.9 (29 Oct 2026)** folds in the developer's corpus drop of
+27 October 2026 — the July–October 2026 notices (AY 2027-28 invitation, advertising guidelines, faculty-eligibility notice, mercy attempt, eligibility-certificate windows, seat matrices, CPIO order) — across 62 source entries and the rows derived from them, by `scripts/ground_truth/update_for_drop_2026-10-27.py`. Seat Calculator is excluded — tested separately.
 
 ### Schema
 
