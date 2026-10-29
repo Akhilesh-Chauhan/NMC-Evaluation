@@ -120,7 +120,11 @@ A tier-K conversation is one chat window. The API keeps no session: the window's
 `messages` list, which the UI sends whole on every turn. The fetcher does the same — turn 1 alone,
 turn 2 with [q1, the bot's a1, q2], turn 3 with all five — in order, one window per worker, with no
 "Get detailed answer" call (the user is asking follow-ups instead). A window is reused from cache
-only when every turn of it is cached; asking for one turn (`--tc`) replays its whole window.
+only when every turn of it is cached; asking for one turn (`--tc`) replays its whole window. The
+thread is built the way the UI builds it (checked against the page bundle on 29 Oct 2026): it starts
+empty, the user text is trimmed, a streamed chunk that is literally `"None"` is dropped, and the
+assistant text is resent as the UI stores it — blank lines before a list line collapsed, spaces in
+link URLs as `%20` (`as_ui_thread_text`). The scored `answer` stays the raw streamed text.
 
 Response — one `data: {json}` per line:
 

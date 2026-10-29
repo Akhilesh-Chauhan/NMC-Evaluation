@@ -40,6 +40,7 @@ the UI's own `detail_question`, which the second call now uses verbatim.
 """
 
 import sys
+import re
 import json
 import time
 import random
@@ -86,8 +87,22 @@ def api_headers() -> dict:
 API_LANGUAGE = {"hi": "hi"}
 
 
+# What the UI stores as the assistant message - and resends in the thread - is not the raw stream:
+# blank lines before a line starting with a digit or hyphen are collapsed, and spaces inside markdown
+# link URLs become %20 (page bundle, 29 Oct 2026: ez(n.replace(/\r?\n(?:\s*\r?\n)+\s*(?=[\d-])/g,"\n"))).
+_UI_BLANKS_BEFORE_LIST = re.compile(r"\r?\n(?:\s*\r?\n)+\s*(?=[\d-])")
+_UI_LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+
+def as_ui_thread_text(answer: str) -> str:
+    """The assistant text exactly as the UI would carry it into the next call of the same window."""
+    t = _UI_BLANKS_BEFORE_LIST.sub("\n", answer)
+    return _UI_LINK.sub(lambda m: "[%s](%s)" % (m.group(1), re.sub(r"\s+", "%20", m.group(2))), t)
+
+
 def build_payload(question: str, history: list[dict] | None = None, language: str | None = None) -> dict:
     """Request body. `history` carries the brief turn when asking for the detailed answer."""
+    question = question.strip()   # the UI trims the input
     messages = list(history or []) + [{"role": "user", "content": question}]
     return {
         "query": question,
@@ -113,7 +128,7 @@ def parse_stream(resp) -> dict:
             continue
         n_events += 1
         etype, content = ev.get("type"), ev.get("content")
-        if etype == "content" and isinstance(content, str):
+        if etype == "content" and isinstance(content, str) and content != "None":   # the UI drops "None" chunks
             answer_parts.append(content)
         elif etype == "resources" and isinstance(content, list):
             resources = content
@@ -168,8 +183,8 @@ def ask(question: str, kind: str, language: str | None = None) -> dict:
         return {"kind": "brief", "brief": brief, "detailed": None, "language": language}
 
     history = [
-        {"role": "user", "content": question},
-        {"role": "assistant", "content": brief["answer"]},
+        {"role": "user", "content": question.strip()},
+        {"role": "assistant", "content": as_ui_thread_text(brief["answer"])},
     ]
     fu = brief.get("suggested_follow_up")
     detail_q = (fu.get("detail_question") if isinstance(fu, dict) else None) or DETAIL_PREFIX + question
@@ -315,8 +330,8 @@ def fetch(only_tc=None, reparse=False, workers=None, kind=None):
             raw = {"kind": "brief", "brief": resp, "detailed": None, "language": lang,
                    "conversation": g["conversation"], "turn": g.get("turn"), "history": list(history)}
             (raw_dir / f"{g['tc_no']}.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
-            history += [{"role": "user", "content": g["question"]},
-                        {"role": "assistant", "content": resp["answer"]}]
+            history += [{"role": "user", "content": g["question"].strip()},
+                        {"role": "assistant", "content": as_ui_thread_text(resp["answer"])}]
             out.append((g["tc_no"], raw, False))
         return out
 
