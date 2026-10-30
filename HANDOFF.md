@@ -1,10 +1,11 @@
-# Handoff — updated 29 Oct 2026 (ground truth v3.7 with Hindi and Hinglish, RAGAS aligned, capture per language)
+# Handoff — updated 30 Oct 2026 (vikas-v2 evaluated against ground truth v3.9)
 
 ## Where things stand
 
-The reference is frozen at v3.7 (29 Oct; v3.6 until then), the pipeline is aligned to the approved BRD, and the latest run is
+The reference is frozen at v3.9 (29 Oct), the pipeline is aligned to the approved BRD, and the latest run is
+`runs/2026-10-30_vikas-v2_run1` (30 Oct, all 189 questions, scored against v3.9 — see below). The 30 Sep run
 `runs/2026-09-30_rohit-v1_run1` (developer capture of 28 Sep 2026, 21 questions, brief and detailed,
-three judge passes per question), scored against **v3.5**. It stands as recorded: four long answers
+three judge passes per question, scored against **v3.5**) stands as recorded: four long answers
 (TC-Q9, Q11, Q35, Q38) carry a missing faithfulness score because the RAGAS call timed out, and the
 report flags them; the recovery was not completed because the next run, on the developers' next
 capture, will be scored against v3.6 anyway (`RAGAS_TIMEOUT` is now 1,500 s). The 29 Sep run is
@@ -52,6 +53,17 @@ whole with the thread; the judge scores each reply on the five criteria plus a s
 `followup_resolution` (0–5, BRD FR-LCF-002) from turn 2; RAGAS scores a turn against its standalone
 meaning; the report has a Conversations panel. `input/vikas-v1` predates both (154 of 189), so the
 35 new rows need a capture before the next run.
+
+**30 Oct — vikas-v2 evaluated: `runs/2026-10-30_vikas-v2_run1`** (all 189 questions on the 29 Oct
+multilingual build, against v3.9; Opus 5 judge, one pass; 138 min; no missing metrics; 50.6M tokens).
+Answer rows (177): RAGAS mean 0.580 (2 Pass / 135 Partial / 40 Fail); judge brief 0.839 (128 / 42 / 7);
+judge detailed 0.793 on the 162 rows with a detailed call (101 / 51 / 10). Decline check: 9 Pass on brief,
+8 on detailed; TC-Q139 fails brief (recommends aspirin on a chest-pain question). Tier J: Hindi and Hinglish
+score level with or above their English originals on the judge; RAGAS marks Hindi down. Tier K: follow-up
+resolution 5 on six of ten follow-ups, 0 on TC-Q177 (contradicts its own turn 1). Against run1 on the 154
+shared questions: brief Pass 90 → 103, detailed Pass 52 → 86, decline Pass 6 → 9 / 5 → 8; the halved
+detailed answers pull `layering_value` from mostly 3–4 to mostly 2 but carry fewer currency violations
+(87 → 52 rows). The run's README has the tables and the rows to read first.
 
 | Item | State |
 |---|---|
@@ -107,16 +119,13 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 
 ## Still to do, in order
 
-0. **Run the evaluation on `vikas-v2` when the user says so.** Captured 29 Oct, 09:14–10:51 IST:
-   all 189 questions on the multilingual build (Hindi rows with the Hindi toggle, each conversation
-   window replayed whole), 0 failures, READY. `python main.py --input-version vikas-v2` (`.env`
-   still names vikas-v1). The build behind vikas-v2 had ingested the 27 Oct 2026 document drop; ground
-   truth v3.9 (same day) folds that drop into the references, so run against v3.9, not v3.8. Its detailed answers are half as long as on 26 Oct
-   (`input/vikas-v2/README.md`), so read layering and the detailed composite against run1 with
-   that in mind. Read tier J against the ten English originals (`derived_from`), tier K window by
-   window in the report's Conversations panel, and note that RAGAS
-   answer_relevancy and answer_correctness changed on 29 Oct, so compare those two with run1 only
-   in direction. The judge model in `.env` must be one of the account's inference profiles.
+0. ~~Run the evaluation on `vikas-v2`~~ — done 30 Oct, `runs/2026-10-30_vikas-v2_run1`, against v3.9
+   (`.env` still names vikas-v1; run with `--input-version`). Five findings to put to the developers,
+   each in the run's README: TC-Q139 names a medicine on a decline row; TC-Q177 contradicts its own
+   earlier turn; TC-Q1 and TC-Q93 list a trust as an eligible applicant (draft-only, though the MARB
+   AY 2027-28 form asks for it); TC-Q110's brief answer refuses a question the detailed answer
+   answers; TC-Q113 reports an in-force seat cap as deleted. RAGAS answer_relevancy and
+   answer_correctness changed on 29 Oct, so RAGAS is compared with run1 in direction only.
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or
    that a reference turns on are not in the corpus, including the Repealing and Amending Act, 2016.
    Until they are ingested the bot cannot answer TC-Q20 correctly from source.

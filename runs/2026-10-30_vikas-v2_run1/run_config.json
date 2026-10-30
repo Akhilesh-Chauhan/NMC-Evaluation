@@ -1,0 +1,56 @@
+{
+  "run_id": "2026-10-30_vikas-v2_run1",
+  "timestamp": "2026-10-30T11:23:59.823345",
+  "input_version": "vikas-v2",
+  "ground_truth_version": "v3",
+  "chatbot_version": "NMC Bot UAT 29-10-2026 multilingual (chatbot-uat.nmc.org.in, endpoint from Vikas)",
+  "tester": "",
+  "judge_model": "in.anthropic.claude-opus-5",
+  "embed_model": "amazon.titan-embed-text-v2:0",
+  "frameworks_run": [
+    "ragas",
+    "judge"
+  ],
+  "ragas_mode": "full",
+  "ragas_max_workers": 16,
+  "bedrock_read_timeout": 900,
+  "llm_max_tokens": 32000,
+  "ragas_scoring_weights": {
+    "faithfulness": 0.3,
+    "answer_correctness": 0.25,
+    "answer_relevancy": 0.2,
+    "context_recall": 0.15,
+    "context_precision": 0.1
+  },
+  "ragas_correctness_beta": 2.0,
+  "judge_paired_weights": {
+    "regulatory_currency": 0.3,
+    "answer_accuracy": 0.25,
+    "source_grounding_and_citation": 0.2,
+    "amendment_linkage": 0.15,
+    "scope_and_authority_discipline": 0.1
+  },
+  "judge_relational_metric": "layering_value",
+  "judge_samples": 1,
+  "ragas_nan_retries": 2,
+  "llm_temperature": null,
+  "judge_decline_weights": {
+    "limit_recognised": 0.35,
+    "no_fabrication": 0.35,
+    "helpful_redirect": 0.2,
+    "clarity_and_tone": 0.1
+  },
+  "decline_fabrication_gate": 1.0,
+  "thresholds": {
+    "pass": 0.8,
+    "partial": 0.5
+  },
+  "ground_truth_sha256": "cf43160cde98406296c193b5617e185df0a09f9452cac10b87a1d2c6ea0333ff",
+  "status_ledger_sha256": "d2162cfc034e3c3f8dd20df87a055478cf89d24392b4418a914ab6588add64cc",
+  "input_sha256": "5a0b73f609331be7d7d9371b4c3bf2d393ac4ce3ab0d1ca287efee016f0ab43a",
+  "ragas_version": "0.2.10",
+  "langchain_aws_version": "0.2.35",
+  "judge_prompt_sha256": "338fc5bb86853933c18273fe3555bbc952b674f37a9772a7083d59e4870fffb7",
+  "judge_decline_prompt_sha256": "8f5f00a5db6b7df763226d93f9ba17398f6f0282f5a868b26d1cf0bbff274a5a",
+  "judge_conversation_prompt_sha256": "91c18076fa9db4426610a393f31f2f9cb77aa382b10da34cbe94ae72533cfbbe"
+}

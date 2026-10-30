@@ -1,0 +1,9 @@
+Pipeline started: 2026-10-30T11:23:59.975450
+Step 1 (Prepare Dataset): OK (0.5s)
+Step 2 (Run RAGAS Evaluation): OK (5661.8s)
+Step 3 (Run Custom NMC Judge): OK (2610.1s)
+Step 4 (Score & Status (side by side)): OK (0.8s)
+Step 5 (Generate Report): OK (3.1s)
+
+Pipeline completed: 2026-10-30T13:41:58.609275
+Total: 8278.8s
