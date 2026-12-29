@@ -1,0 +1,48 @@
+{
+  "entries": [
+    {
+      "step": "ragas",
+      "when": "2026-10-27T12:39:13",
+      "model": "global.anthropic.claude-opus-5-5",
+      "calls": 6244,
+      "input_tokens": 25111884,
+      "output_tokens": 7122538,
+      "total_tokens": 32234422,
+      "rows": 142,
+      "mode": "all rows"
+    },
+    {
+      "step": "judge",
+      "when": "2026-10-27T13:06:45",
+      "model": "global.anthropic.claude-opus-5-5",
+      "calls": 462,
+      "input_tokens": 18907263,
+      "output_tokens": 1927548,
+      "total_tokens": 20834811,
+      "rows": 154,
+      "samples": 3,
+      "mode": "all rows"
+    }
+  ],
+  "by_step": {
+    "ragas": {
+      "calls": 6244,
+      "input_tokens": 25111884,
+      "output_tokens": 7122538,
+      "total_tokens": 32234422
+    },
+    "judge": {
+      "calls": 462,
+      "input_tokens": 18907263,
+      "output_tokens": 1927548,
+      "total_tokens": 20834811
+    }
+  },
+  "total": {
+    "calls": 6706,
+    "input_tokens": 44019147,
+    "output_tokens": 9050086,
+    "total_tokens": 53069233
+  },
+  "not_counted": "Titan embedding calls (answer_relevancy, answer_correctness); the chatbot's own tokens (developers' Langfuse)"
+}
