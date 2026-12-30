@@ -1,14 +1,62 @@
 # Ground Truth v3 — Changelog
 
-v3 is the full evaluation set: **189 questions**, built on the documents the bot has actually
+v3 is the full evaluation set: **190 questions**, built on the documents the bot has actually
 ingested, current to the developer's drop of **27 October 2026** (v3.9). It carries v2.1's 44
 entries forward unchanged, adds 110 new ones across eight edge-case tiers, and from 29 October 2026
 20 Hindi and Hinglish variants of ten core questions (tier J, v3.7) and 15 conversation turns in
-five chat windows (tier K, v3.8).
+five chat windows (tier K, v3.8). From 30 December 2026 it adds TC-Q190, the question the NMC
+testing team marked Incorrect in its November 2026 sheet (v3.10).
 
 **v1 is frozen at v1.2** (32 questions, the manual-round reference) and **v2 at v2.1** (44 questions,
 the client-query set). Neither is edited in place, so a score movement can always be attributed to
 either the bot or the reference.
+
+---
+
+## v3.10 (2026-12-30) — TC-Q190 from the NMC testing team's November 2026 sheet, 189 → 190
+
+The NMC testing team sent a three-row sheet in November 2026, now kept as
+`input/source_sheets/NMC ChatBoT Testing Sheet - Nov 2026.csv`. Rows 1 and 2 are TC-Q1 and TC-Q7,
+both marked Partially correct, which matches the vikas-v2 judge (TC-Q1 Fail, TC-Q7 Partial Pass) and
+the errors it named. The remark on row 2, that an Essentiality Certificate was never a requirement for
+an increase of seats, is what TC-Q7's reference already says, so neither entry changes. Row 3 is a
+question the bot had suggested itself, marked Incorrect with the remark that old academic-year public
+notices were cited. The set had no entry on MARB's assessment process for an increase of seats.
+
+**TC-Q190** (tier A, `answer`) carries that question byte-identical to the sheet. The sheet gives it
+no serial number, so the entry has no `client_sl`. `scripts/ground_truth/add_nmc_testing_nov_2026.py`
+holds the entry as data and checks the question against the archived sheet. The core (744 words)
+gives the process in seven steps, citing the provision behind each:
+
+1. invitation and the two-part online application (Part B goes to the assessors);
+2. the conditions: earlier seats admitted, the Regulation 18 documents (no Essentiality Certificate),
+   no work in progress, existing faculty maintained and the additional faculty on AEBAS within 15 days;
+3. scrutiny: an incomplete application is not a valid scheme, and requests for information must be
+   answered within 15 days;
+4. the assessment: method chosen by MARB, a team of assessors, the 10 AM rule, assessment for the
+   seats applied for only;
+5. evaluation against the Chapter II criteria and section 29, with the section 28(3) opportunity to
+   rectify defects;
+6. the decision within six months and the Letter of Permission;
+7. the appeals under section 28(5)–(6) and Regulations 32–33.
+
+It then names the earlier-cycle documents as not current: the MARB Guidelines for AY 2024-25 (an
+Essentiality Certificate at step 1, the 150-seat ceiling and population ratio deleted on 23 April
+2026, the five-assessor one-day inspection, the three-month AEBAS screen, the show-cause and
+compliance-verification timetable) and the AY 2025-26 and AY 2026-27 invitations. The latest PG
+invitation (27 February 2026) is noted for postgraduate seats. The supporting detail (3,266 words)
+gives each instrument in full, including the AY 2027-28 document list, fees and guarantee, and what
+each earlier cycle prescribed.
+
+**Capture.** The vikas-v2 capture has no response for TC-Q190. `prepare_dataset.py` lists it as
+unanswered and scores the other 189, so vikas-v2 can still be scored against v3.10. The next
+capture picks it up, or `python scripts/tools/fetch_chatbot_responses.py --tc TC-Q190` fetches it
+alone.
+
+Totals: 190 entries, 87,899 → **88,643 scored words**, 1,983 → **2,032 citations**, 188 → **189
+cited corpus files** (the AY 2026-27 PG invitation is newly cited); longest core 799 words
+(unchanged). Validator PASS. Token audit: 2,690 hard tokens, none missing from the corpus, none
+flagged on TC-Q190. Frozen as v3.10.
 
 ---
 
