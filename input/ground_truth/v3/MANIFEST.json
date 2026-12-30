@@ -1,14 +1,14 @@
 {
   "_about": "Frozen state of this ground-truth version. Verify with `python scripts/ground_truth/validate_ground_truth.py --manifest`. Any change to a listed file invalidates the freeze and needs a new CHANGELOG entry and a new freeze.",
-  "label": "v3.9",
-  "frozen_at": "2026-10-29T12:40:24+00:00",
-  "entries": 189,
-  "scored_words": 87899,
-  "supporting_words": 106498,
-  "citations": 1983,
+  "label": "v3.10",
+  "frozen_at": "2026-12-30T06:04:24+00:00",
+  "entries": 190,
+  "scored_words": 88643,
+  "supporting_words": 109764,
+  "citations": 2032,
   "longest_core_words": 799,
   "tiers": {
-    "A": 44,
+    "A": 45,
     "B": 24,
     "C": 16,
     "D": 14,
@@ -21,15 +21,15 @@
     "K": 15
   },
   "expected_behaviour": {
-    "answer": 162,
+    "answer": 163,
     "decline": 12,
     "currency_first": 15
   },
   "validator": "PASS",
   "files": {
-    "input/ground_truth/v3/ground_truth_dataset.json": "cf43160cde98406296c193b5617e185df0a09f9452cac10b87a1d2c6ea0333ff",
-    "input/ground_truth/v3/ground_truth_dataset.csv": "e86407b9de8d8ae0e7ae4b1a8cf9a9a4a236cb9e7739cf3f44375fe8a4ac8274",
-    "input/ground_truth/v3/CHANGELOG.md": "db7f858f2efd827f0b4149c3e51f71c82e7d75aa21fa1970e48b94f8dd4530f6",
+    "input/ground_truth/v3/ground_truth_dataset.json": "b2303c5cca5ae63a3dceb3a0ccbb83ddbd383c94080a1d769ced04f1857c57cf",
+    "input/ground_truth/v3/ground_truth_dataset.csv": "9690747f09c5204b18d49edac5d4d59931341bc6ac1c631b41fa273fa0b259b7",
+    "input/ground_truth/v3/CHANGELOG.md": "84ad6b6f9fd65068e806e09c6c85e9c7e5d4b720a967369783dcf3d462539d1b",
     "input/regulatory_status_ledger.json": "d2162cfc034e3c3f8dd20df87a055478cf89d24392b4418a914ab6588add64cc"
   },
   "cited_corpus_files": {
@@ -500,6 +500,10 @@
     "source_documents/extracted-text/Opening_New_Higher_Course_of_Study_Regulation-1.md": {
       "sha256": "6e050285b8769ba9c2803787c4dc9ab44b4ef46c38d7bb956a7534b761265087",
       "pages": 28
+    },
+    "source_documents/extracted-text/PGMARBPublicNotice_merged.md": {
+      "sha256": "9996cdcd76595c6dff20faa19ba5f4e85e6fb951ebda68babfe226db90dfcbcf",
+      "pages": 16
     },
     "source_documents/extracted-text/PGMEB.md": {
       "sha256": "3f0d4e1410a8fc93b9a18ba9e257e3f2cd9803c03ddebe89a022c996aac2b0c2",

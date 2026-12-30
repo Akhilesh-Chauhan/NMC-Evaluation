@@ -1,8 +1,8 @@
-# Handoff — updated 30 Oct 2026 (vikas-v2 evaluated against ground truth v3.9)
+# Handoff — updated 30 Dec 2026 (ground truth v3.10: TC-Q190 from the NMC testing team's November sheet)
 
 ## Where things stand
 
-The reference is frozen at v3.9 (29 Oct), the pipeline is aligned to the approved BRD, and the latest run is
+The reference is frozen at v3.10 (30 Dec; v3.9 plus TC-Q190, see below), the pipeline is aligned to the approved BRD, and the latest run is
 `runs/2026-10-30_vikas-v2_run1` (30 Oct, all 189 questions, scored against v3.9 — see below). The 30 Sep run
 `runs/2026-09-30_rohit-v1_run1` (developer capture of 28 Sep 2026, 21 questions, brief and detailed,
 three judge passes per question, scored against **v3.5**) stands as recorded: four long answers
@@ -65,9 +65,20 @@ shared questions: brief Pass 90 → 103, detailed Pass 52 → 86, decline Pass 6
 detailed answers pull `layering_value` from mostly 3–4 to mostly 2 but carry fewer currency violations
 (87 → 52 rows). The run's README has the tables and the rows to read first.
 
+**30 Dec — NMC testing team's November 2026 sheet; ground truth v3.10.** The sheet
+(`input/source_sheets/NMC ChatBoT Testing Sheet - Nov 2026.csv`, three rows) marks TC-Q1 and TC-Q7
+Partially correct — the same verdicts and errors as the vikas-v2 judge (the trust in TC-Q1, the
+Essentiality Certificate for an increase in TC-Q7), and v3.9's references already say what the
+team says, so neither changes. Its third row, a question the bot suggested itself, is marked
+Incorrect for citing old academic-year notices; it is now **TC-Q190** (tier A): MARB's step-by-step
+assessment of a seat-increase application, from section 28 of the Act, the 2023 Regulations and the
+AY 2027-28 invitation, naming the AY 2024-25 Guidelines and the AY 2025-26 and 2026-27 invitations
+as earlier cycles. The team's remarks sit in the sheet's "Expected Response By Bot" column; its
+"Remarks by Testing Team" column is empty. vikas-v2 has no response for TC-Q190 (scored 189/190).
+
 | Item | State |
 |---|---|
-| Ground truth **v3.9** (current, frozen 29 Oct) | `input/ground_truth/v3/` — 189 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows), 87,899 scored words, 1,983 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 170 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
+| Ground truth **v3.10** (current, frozen 30 Dec) | `input/ground_truth/v3/` — 190 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows + TC-Q190), 88,643 scored words, 2,032 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 189 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
 | Ground truth v2 (frozen at v2.1) / v1 (frozen at v1.2) | untouched |
 | Status ledger | `input/regulatory_status_ledger.json` — 68 facts; the 1916 Act recorded as repealed (Act 23 of 2016); CBME Guidelines 2024 recorded as superseding the 2023 Guidelines |
 | Client-claims register | 75 entries; every entry typed; four April-2026 entries withdrawn with resolutions; TC-Q20 confirmed real |
@@ -126,6 +137,11 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
    AY 2027-28 form asks for it); TC-Q110's brief answer refuses a question the detailed answer
    answers; TC-Q113 reports an in-force seat cap as deleted. RAGAS answer_relevancy and
    answer_correctness changed on 29 Oct, so RAGAS is compared with run1 in direction only.
+0a. **Capture TC-Q190 with the next build** — the next full capture includes it, or
+   `python scripts/tools/fetch_chatbot_responses.py --tc TC-Q190` fetches it alone. First rebuild
+   `.venv`: it points at `/usr/bin/python3.10`, which the system no longer has (Python is now 3.14),
+   so the pipeline's dependencies are not importable. The ground-truth gates (validator, audit,
+   freeze) need only the standard library and run under the system `python3`.
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or
    that a reference turns on are not in the corpus, including the Repealing and Amending Act, 2016.
    Until they are ingested the bot cannot answer TC-Q20 correctly from source.
@@ -156,6 +172,7 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
 
 ## Security note (unresolved)
 
-`.env` holds live AWS credentials **and** the chatbot API key
-(`nHsMKNrppT7qZHFACW2mT2GPApd46ZBV8i37opNu`). `.gitignore` covers `.env`, but this directory is a
-copy that may be moved or shared. Worth rotating both.
+`.env` holds live AWS credentials **and** the chatbot API key. `.gitignore` covers `.env`, but this
+directory is a copy that may be moved or shared. Worth rotating both. **The chatbot API key itself
+was written into this file on 27 Oct and pushed to the public GitHub repository**; it was removed
+from the file on 30 Dec but remains in the git history, so it must be rotated.

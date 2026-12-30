@@ -30,6 +30,7 @@ tools in another, the ground-truth tooling and the shared library beside them. E
       add_language_variants.py     Hindi / Hinglish variants of existing entries (tier J): draft with a number check, then --promote
       add_conversations.py         the tier-K chat windows (turns as data in the script): --dry-run, then --promote
       update_for_drop_2026-10-27.py  v3.9: the edits the 27 Oct 2026 corpus drop required, as data; --dry-run, then --apply
+      add_nmc_testing_nov_2026.py  v3.10: TC-Q190 from the NMC testing team's November 2026 sheet, as data; --dry-run, then --apply
       validate_ground_truth.py     integrity gate: citations, pages, schema, CSV parity, register, ledger, --manifest
       audit_reference_tokens.py    every date, amount, clause and file number traced to a cited page
       freeze_ground_truth.py       validate, then write MANIFEST.json (hashes of the dataset and every cited corpus file)

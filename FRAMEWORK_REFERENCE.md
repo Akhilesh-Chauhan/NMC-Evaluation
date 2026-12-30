@@ -161,9 +161,9 @@ brief and detailed traces per question, builds contexts with the fetcher's own
 
 ## Ground truth
 
-`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **189
-questions** — the 32 approved NMC queries and 12 more from the officials' BoT testing sheet (tier
-A), 110 built to catch the failure mode manual testing actually found: the bot answering
+`input/ground_truth/v3/` is the current set and what `GROUND_TRUTH_VERSION` defaults to: **190
+questions** — the 32 approved NMC queries, 12 more from the officials' BoT testing sheet and, from
+v3.10, one from the NMC testing team's November 2026 sheet (tier A), 110 built to catch the failure mode manual testing actually found: the bot answering
 faithfully from an instrument that is no longer in force (tiers B–I, see the v3 CHANGELOG), and,
 from v3.7 (29 Oct 2026, the developers' multilingual release), **20 language variants of ten core
 questions (tier J)**: the same ten in Hindi (question and reference translated, same citations,
@@ -173,13 +173,13 @@ its English original (`derived_from`). From v3.8 (same day), **15 conversation t
 five chat windows of three turns where the user asks follow-ups instead of "Get detailed answer";
 each window is replayed whole, each turn scored on its own, with a separate follow-up-resolution
 score from turn 2 (BRD FR-LCF-002). **v3.9 (29 Oct 2026)** folds in the developer's corpus drop of
-27 October 2026 — the July–October 2026 notices (AY 2027-28 invitation, advertising guidelines, faculty-eligibility notice, mercy attempt, eligibility-certificate windows, seat matrices, CPIO order) — across 62 source entries and the rows derived from them, by `scripts/ground_truth/update_for_drop_2026-10-27.py`. Seat Calculator is excluded — tested separately.
+27 October 2026 — the July–October 2026 notices (AY 2027-28 invitation, advertising guidelines, faculty-eligibility notice, mercy attempt, eligibility-certificate windows, seat matrices, CPIO order) — across 62 source entries and the rows derived from them, by `scripts/ground_truth/update_for_drop_2026-10-27.py`. **v3.10 (30 Dec 2026)** adds TC-Q190, MARB's step-by-step assessment of a seat-increase application, the question the NMC testing team marked Incorrect in November 2026 for citing old academic-year notices (`scripts/ground_truth/add_nmc_testing_nov_2026.py`). Seat Calculator is excluded — tested separately.
 
 ### Schema
 
 | Field | Meaning |
 |---|---|
-| `tc_no` | `TC-Q1` … `TC-Q189` |
+| `tc_no` | `TC-Q1` … `TC-Q190` |
 | `tier` | `A` core … `I` temporal/currency, `J` language variants, `K` conversation turns (`config.GT_TIER_NAMES`) |
 | `conversation`, `turn` | tier K only: the chat window (`C1` …) and the turn's position in it; the fetcher replays a window in order with the whole thread, the capture row keeps that thread as `history` |
 | `question_standalone` | tier K, turns 2 and 3: what the follow-up means in context — RAGAS's `user_input` and the judge's "what the reply must answer"; `question` stays the follow-up as typed |
