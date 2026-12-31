@@ -65,6 +65,10 @@ def run_pipeline(frameworks=None, force=False, input_version=None, gt_version=No
     print(f"  Judge model:    {config.BEDROCK_JUDGE_MODEL_ID}")
     print(f"  Frameworks:     {', '.join(frameworks)}")
     print(f"  RAGAS mode:     {config.RAGAS_MODE}")
+    print(f"  RAGAS tiers:    " + (f"{', '.join(config.RAGAS_FULL_TIERS)}"
+                                   + (f" + {len(config.RAGAS_FULL_TC)} named questions" if config.RAGAS_FULL_TC else "")
+                                   + " on every metric, the rest on faithfulness only"
+                                   if config.RAGAS_FULL_TIERS else "every tier on every metric"))
     print("=" * 70)
 
     run_dir = config.get_run_dir(force_new=True)
@@ -166,6 +170,7 @@ def compare_runs(run_id_1, run_id_2):
     print("  " + "-" * 58)
 
     for score_col, status_col, label in (("ragas_score", "ragas_status", "RAGAS"),
+                                         ("faithfulness", None, "RAGAS FAITHFULNESS"),
                                          ("brief_score", "brief_status", "JUDGE - BRIEF"),
                                          ("detailed_score", "detailed_status", "JUDGE - DETAILED"),
                                          ("decline_brief_score", "decline_brief_status", "DECLINE CHECK - BRIEF"),
@@ -173,15 +178,21 @@ def compare_runs(run_id_1, run_id_2):
         if score_col not in df1.columns or score_col not in df2.columns:
             print(f"  {label}: not present in both runs, skipped")
             continue
-        # pass rate over the rows this measure scores ("Not applicable" decline rows are not in the answer measures)
-        pr = lambda d: ((d[status_col] == "Pass").sum() / max(1, d[score_col].notna().sum()) * 100
-                        if status_col in d else float("nan"))
-        m1, m2 = df1[score_col].mean(), df2[score_col].mean()
-        print(f"\n  {label}")
-        print(f"    Pass rate:  {pr(df1):5.1f}% -> {pr(df2):5.1f}%   ({pr(df2)-pr(df1):+.1f})")
+        # Like for like: only the questions both runs score. A run may score RAGAS on fewer tiers
+        # (config.RAGAS_FULL_TIERS), and "Not applicable" decline rows are not in the answer measures.
+        keep = ["tc_no", score_col] + ([status_col] if status_col else [])
+        merged = (df1.reindex(columns=keep).merge(df2.reindex(columns=keep), on="tc_no", suffixes=("_old", "_new"))
+                  .dropna(subset=[f"{score_col}_old", f"{score_col}_new"]))
+        if merged.empty:
+            print(f"\n  {label}: no question scored by both runs, skipped")
+            continue
+        passed = lambda s: (merged[f"{status_col}_{s}"] == "Pass") if status_col \
+            else (merged[f"{score_col}_{s}"] >= config.PASS_THRESHOLD)
+        pr1, pr2 = passed("old").mean() * 100, passed("new").mean() * 100
+        m1, m2 = merged[f"{score_col}_old"].mean(), merged[f"{score_col}_new"].mean()
+        print(f"\n  {label}  ({len(merged)} questions scored by both runs)")
+        print(f"    Pass rate:  {pr1:5.1f}% -> {pr2:5.1f}%   ({pr2-pr1:+.1f})")
         print(f"    Avg score:  {m1:5.3f} -> {m2:5.3f}   ({m2-m1:+.3f})")
-        merged = df1[["tc_no", score_col]].merge(
-            df2[["tc_no", score_col]], on="tc_no", suffixes=("_old", "_new"))
         merged["delta"] = merged[f"{score_col}_new"] - merged[f"{score_col}_old"]
         print(f"    Improved: {(merged['delta'] > 0.05).sum()}   "
               f"Regressed: {(merged['delta'] < -0.05).sum()}")

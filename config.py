@@ -31,6 +31,19 @@ TESTER_NAME = os.getenv("TESTER_NAME", "")
 # cells were terse citation pointers, against which the reference metrics collapse to ~0.
 RAGAS_MODE = os.getenv("RAGAS_MODE", "full")
 EVAL_FRAMEWORKS = [f.strip() for f in os.getenv("EVAL_FRAMEWORKS", "ragas,judge").split(",")]
+# Tiers RAGAS scores on every metric; the other answer rows get faithfulness alone and no RAGAS
+# composite (30 Dec 2026: the 2 Jan keys carry USD 450, and context_precision - one call per
+# retrieved chunk - is ~4 in 5 RAGAS calls). Empty, the default, scores every tier on every metric.
+RAGAS_FULL_TIERS = [t.strip().upper() for t in os.getenv("RAGAS_FULL_TIERS", "").split(",") if t.strip()]
+# Edge cases scored on every metric whatever their tier, when RAGAS_FULL_TIERS leaves the tier out:
+# where an edge case fails, faithfulness alone reads fine and only context recall shows retrieval
+# missed the current material (30 Oct 2026 run). The reported issues outside tier A (TC-Q93, Q110,
+# Q113, Q177; TC-Q139 is a decline and never goes to RAGAS), the other answers the judge failed
+# outside tier A that day (TC-Q57, Q76, Q78, Q105, Q161) and the weakest answer in tiers F, G and I
+# (TC-Q120, Q134, Q150). RAGAS_FULL_TC="" names none.
+RAGAS_FULL_TC = [t.strip().upper() for t in os.getenv(
+    "RAGAS_FULL_TC", "TC-Q57,TC-Q76,TC-Q78,TC-Q93,TC-Q105,TC-Q110,TC-Q113,TC-Q120,TC-Q134,TC-Q150,TC-Q161,TC-Q177"
+).split(",") if t.strip()]
 
 # A metric that comes back NaN is a failed judge call, not a score. Rows with any NaN metric are
 # re-run this many times (only those rows) before the run is accepted.
@@ -303,6 +316,8 @@ def save_run_config(run_dir: Path) -> None:
         "embed_model": BEDROCK_EMBED_MODEL_ID,
         "frameworks_run": EVAL_FRAMEWORKS,
         "ragas_mode": RAGAS_MODE,
+        "ragas_full_tiers": RAGAS_FULL_TIERS or "all",
+        "ragas_full_tc": RAGAS_FULL_TC if RAGAS_FULL_TIERS else [],   # moot when every tier is full
         "ragas_max_workers": RAGAS_MAX_WORKERS,
         "bedrock_read_timeout": BEDROCK_READ_TIMEOUT,
         "llm_max_tokens": LLM_MAX_TOKENS,

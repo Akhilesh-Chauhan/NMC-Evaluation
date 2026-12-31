@@ -21,6 +21,9 @@ Two rules carried from the ground truth:
     detailed statuses read "Not applicable", so no answer-check average ever includes a decline.
 A RAGAS metric that is NaN for any other reason (a judge call that failed even after the retry
 pass) is recorded in `ragas_missing_metrics`, so a renormalised composite is never silent.
+A row RAGAS scored on faithfulness alone (config.RAGAS_FULL_TIERS, 30 Dec 2026) gets no composite:
+its RAGAS status reads "Faithfulness only", and its faithfulness stands in for RAGAS in the
+disagreement check.
 """
 
 import sys
@@ -106,15 +109,30 @@ def _num(v):
     return None if pd.isna(v) else float(v)
 
 
+# RAGAS status of a row scored on faithfulness alone (config.RAGAS_FULL_TIERS): no composite exists.
+RAGAS_FAITH_ONLY = "Faithfulness only"
+
+
+def faith_only(row) -> bool:
+    return str(row.get("ragas_metrics") or "all") == "faithfulness"
+
+
+def ragas_side(row):
+    """The score RAGAS's verdict rests on: the composite, or faithfulness on a tier scored on it alone."""
+    return _num(row.get("faithfulness")) if faith_only(row) else _num(row.get("ragas_score"))
+
+
 def explain_divergence(row, answer_len=0, ref_len=0):
     """(group, cause, reason) when RAGAS and the judge disagree on the detailed answer, else empty.
     The reason is built only from this row's scores and the judge's own findings, so every
     statement in it can be traced back to a number in the report."""
-    rs, rst = row.get("ragas_score"), row.get("ragas_status")
+    rs = ragas_side(row)
+    rst = status_for(rs)
+    rlab = "RAGAS (faithfulness only on this question)" if faith_only(row) else "RAGAS"
     # RAGAS scored the detailed answer - or the only reply, when the capture holds one (a conversation turn)
     side = "detailed" if _num(row.get("detailed_score")) is not None else "brief"
     ds, dst = row.get(f"{side}_score"), row.get(f"{side}_status")
-    if _num(rs) is None or _num(ds) is None:
+    if rs is None or _num(ds) is None:
         return "", "", ""
     if dst == "Fail" and rst != "Fail":
         group = DIVERGE_JUDGE_FAILS
@@ -134,14 +152,15 @@ def explain_divergence(row, answer_len=0, ref_len=0):
             first = viol.split(" | ")[0].strip().rstrip(".")
             first = first if len(first) <= 220 else first[:217].rstrip() + "..."
             f = _num(row.get("faithfulness"))
-            backed = f"; {f:.0%} of its statements are backed by the passages retrieved" if f is not None else ""
+            backed = (f"; {f:.0%} of its statements are backed by the passages retrieved"
+                      if f is not None and not faith_only(row) else "")
             # why RAGAS misses this is said once per group in the report, not on every row
             return group, DIVERGENCE_CAUSES["law_not_in_force"], (
                 f"The judge failed it ({ds:.2f}) because it presents law that is not in force: {first}"
-                f"{'' if first.endswith('...') else '.'} RAGAS gave it {rs:.2f}{backed}.")
+                f"{'' if first.endswith('...') else '.'} {rlab} gave it {rs:.2f}{backed}.")
         low = sorted((v, m) for m, v in jsc.items() if v is not None)[:2]
         lows = " and ".join(f"{JUDGE_NAMES[m]} ({v:g}/5)" for v, m in low)
-        return group, DIVERGENCE_CAUSES["judge_criteria"], (f"The judge failed it ({ds:.2f}), lowest on {lows}. RAGAS gave it {rs:.2f}: it does not "
+        return group, DIVERGENCE_CAUSES["judge_criteria"], (f"The judge failed it ({ds:.2f}), lowest on {lows}. {rlab} gave it {rs:.2f}: it does not "
                        f"check the law itself. Read the judge's reasoning for this question.")
 
     k = int(_num(row.get("n_contexts")) or 0)
@@ -152,7 +171,7 @@ def explain_divergence(row, answer_len=0, ref_len=0):
             short.append((w * (1 - s), m, s))
     short.sort(reverse=True)
     if not short:
-        return group, "", f"RAGAS gave it {rs:.2f} and the judge {ds:.2f}; no single RAGAS metric is below {config.PARTIAL_THRESHOLD:g}."
+        return group, "", f"{rlab} gave it {rs:.2f} and the judge {ds:.2f}; no single RAGAS metric is below {config.PARTIAL_THRESHOLD:g}."
     ratio = answer_len / ref_len if ref_len else 0
     parts, keys = [], []
     for _, m, s in short[:2]:
@@ -174,7 +193,7 @@ def explain_divergence(row, answer_len=0, ref_len=0):
     meaning = RAGAS_SHORTFALL[keys[0]][1]
     if keys[0] == "answer_correctness" and ratio < 1.5:
         meaning = "The judge's accuracy score is the better guide to whether it is right."
-    reason = f"RAGAS gave it {rs:.2f} mainly because {'; and '.join(parts)}. {judge_side}. {meaning}"
+    reason = f"{rlab} gave it {rs:.2f} mainly because {'; and '.join(parts)}. {judge_side}. {meaning}"
     return group, DIVERGENCE_CAUSES[keys[0]], reason.replace("only 0% of", "none of")
 
 
@@ -234,10 +253,16 @@ def combine_scores(run_dir: Path = None) -> Path:
         rdf = pd.read_csv(ragas_path)
         metric_cols = [config.WEIGHT_COLUMN_MAP.get(k, k) for k in config.RAGAS_SCORING_WEIGHTS]
         present = [c for c in metric_cols if c in rdf.columns]
-        # Genuinely missing metrics (judge failures), recorded BEFORE the not-applicable masking.
+        # rows scored on faithfulness alone (config.RAGAS_FULL_TIERS); a run before 30 Dec 2026 has none
+        if "ragas_metrics" not in rdf.columns:
+            rdf["ragas_metrics"] = "all"
+        fo = rdf["ragas_metrics"].fillna("all").eq("faithfulness")
+        # Genuinely missing metrics (judge failures), recorded BEFORE the not-applicable masking;
+        # a metric the row's scope leaves out is not missing.
         rdf["ragas_missing_metrics"] = [
-            ", ".join(c for c in present if pd.isna(pd.to_numeric(r[c], errors="coerce")))
-            for _, r in rdf.iterrows()]
+            ", ".join(c for c in (["faithfulness"] if f else present)
+                      if c in rdf.columns and pd.isna(pd.to_numeric(r[c], errors="coerce")))
+            for f, (_, r) in zip(fo, rdf.iterrows())]
         # Decline rows have their own check; a run made before 26 Oct 2026 still holds RAGAS for them.
         dec = rdf["tc_no"].map(behaviour) == "decline"
         if dec.any():
@@ -249,9 +274,11 @@ def combine_scores(run_dir: Path = None) -> Path:
         score, avail = _weighted(rdf, config.RAGAS_SCORING_WEIGHTS, config.WEIGHT_COLUMN_MAP,
                                  1.0, "RAGAS (detailed answer)")
         if score is not None:
+            # no composite from faithfulness alone: it would not be the five-metric RAGAS score
+            score = score.mask(rdf["ragas_metrics"].fillna("all").eq("faithfulness"))
             rdf = rdf.assign(ragas_score=score)
             frames.append(rdf[["tc_no", "ragas_score"] + [c for c, _ in avail.values()]
-                              + ["ragas_missing_metrics"]])
+                              + ["ragas_missing_metrics", "ragas_metrics"]])
     else:
         print("  RAGAS: not run")
 
@@ -303,6 +330,8 @@ def combine_scores(run_dir: Path = None) -> Path:
                       ("detailed_score", "detailed_status")):
         merged[stat] = merged[key].map(status_for) if key in merged else "Not run"
         merged.loc[is_dec, stat] = "Not applicable"   # not "N/A": pandas reads that back as NaN
+    if "ragas_metrics" in merged:
+        merged.loc[merged["ragas_metrics"].eq("faithfulness") & ~is_dec, "ragas_status"] = RAGAS_FAITH_ONLY
     for kind in ("brief", "detailed"):
         key, stat, fab = f"decline_{kind}_score", f"decline_{kind}_status", f"no_fabrication_{kind}"
         if key not in merged:
@@ -339,9 +368,13 @@ def combine_scores(run_dir: Path = None) -> Path:
     merged["conversation"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("conversation") or "")
     merged["turn"] = merged["tc_no"].map(lambda t: meta.get(t, {}).get("turn"))
 
-    # RAGAS is scored on the detailed answer, so compare it against detailed_score.
+    # RAGAS is scored on the detailed answer - the only reply on a conversation turn - so compare it
+    # with that answer's judge score; on a faithfulness-only tier RAGAS's side is faithfulness.
     if "ragas_score" in merged and "detailed_score" in merged:
-        merged["divergence"] = (merged["detailed_score"] - merged["ragas_score"]).round(4)
+        judge_side = (merged["detailed_score"].fillna(merged["brief_score"]) if "brief_score" in merged
+                      else merged["detailed_score"])
+        rside = pd.Series([ragas_side(r) for _, r in merged.iterrows()], index=merged.index, dtype=float)
+        merged["divergence"] = (judge_side - rside).round(4)
         explained = [explain_divergence(r, len(meta.get(r["tc_no"], {}).get("answer") or ""),
                                         len(meta.get(r["tc_no"], {}).get("ground_truth") or ""))
                      for _, r in merged.iterrows()]
@@ -379,12 +412,17 @@ def combine_scores(run_dir: Path = None) -> Path:
     present = [(c, l) for c, l in labelled if c in merged.columns]
     if present:
         print(f"\n  {'':<16}" + "".join(f"{l:>16}" for _, l in present))
+        # each measure's own denominator: decline rows read "Not applicable", and a row RAGAS scored
+        # on faithfulness alone has no RAGAS composite
+        dens = [max(1, int(merged[c].isin(["Pass", "Partial Pass", "Fail", "Not run"]).sum())) for c, _ in present]
         for st in ("Pass", "Partial Pass", "Fail", "Not run"):
             counts = [int((merged[c] == st).sum()) for c, _ in present]
             if any(counts):
-                n_ans = max(1, int((~is_dec).sum()))   # decline rows read "Not applicable" here
-                cells = "".join(f"{c:>9} ({c/n_ans*100:>3.0f}%)" for c in counts)
+                cells = "".join(f"{c:>9} ({c/d*100:>3.0f}%)" for c, d in zip(counts, dens))
                 print(f"  {st:<16}{cells}")
+        n_fo = int((merged.get("ragas_status", pd.Series(dtype=str)) == RAGAS_FAITH_ONLY).sum())
+        if n_fo:
+            print(f"  RAGAS scored {n_fo} row(s) on faithfulness only (no composite)")
     for key, lbl in (("ragas_score", "RAGAS"), ("brief_score", "BRIEF"), ("detailed_score", "DETAILED")):
         if key in merged:
             s = merged[key].dropna()
@@ -440,7 +478,8 @@ def combine_scores(run_dir: Path = None) -> Path:
             if len(fl):
                 print(f"\n  RAGAS vs judge - {group}: {len(fl)} row(s)")
                 for _, r in fl.iterrows():
-                    print(f"    {r['tc_no']:<8} ragas {r['ragas_score']:.2f}  detailed {r['detailed_score']:.2f}  "
+                    js = r.get("brief_score") if pd.isna(r["detailed_score"]) else r["detailed_score"]
+                    print(f"    {r['tc_no']:<8} ragas {ragas_side(r):.2f}{'f' if faith_only(r) else ' '} judge {js:.2f}  "
                           f"{r['divergence_reason'][:90]}")
 
     print(f"\n  Saved: {out}")
