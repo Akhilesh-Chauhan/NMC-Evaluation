@@ -9,7 +9,9 @@ tools in another, the ground-truth tooling and the shared library beside them. E
     pipeline/            the steps main.py runs, in order - universal, never input-specific
       prepare_dataset.py    1  validate the capture against the canonical ground truth -> artifacts/prepared_dataset.json
       run_ragas.py          2  faithfulness, answer_relevancy, context_precision/recall, answer_correctness
-                               (--only-nan recovers timed-out rows; --only-tc re-scores named rows; both merge)
+                               (--only-nan recovers timed-out rows; --only-tc re-scores named rows; both merge;
+                               RAGAS_FULL_TIERS=A: every metric on tier A and the RAGAS_FULL_TC edge cases,
+                               faithfulness alone on the rest)
       run_judge.py          3  NMC regulatory judge - five criteria on the brief AND the detailed answer + layering
                                (--tc re-judges named rows and merges; --samples N = median of N passes)
       score_and_status.py   4  RAGAS / brief / detailed composites side by side, never blended; tier and behaviour columns
@@ -20,6 +22,7 @@ tools in another, the ground-truth tooling and the shared library beside them. E
       import_langfuse_traces.py    a developer's Langfuse export -> input/<version>/ (pairs brief/detailed per question)
       check_input_ready.py         the capture has every field Steps 1-5 read; flags rows whose metrics would be meaningless
       check_bedrock.py             judge model and embeddings reachable
+      check_ragas_scope.py         RAGAS_FULL_TIERS end to end on a copy of a past run, offline (no Bedrock call)
       check_new_documents.py       run on every corpus drop: visibility, pagination, stem collisions, completeness
       export_queries_xlsx.py       the question set as a workbook for the client
       fetch_missing_pdfs.py        pull cited PDFs missing from the corpus

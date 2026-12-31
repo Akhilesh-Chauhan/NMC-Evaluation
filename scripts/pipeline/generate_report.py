@@ -12,11 +12,13 @@ sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 
 import config
 from scripts.common import token_usage as TU
 from scripts.pipeline.score_and_status import (DIVERGENCE_GROUPS, DIVERGENCE_CAUSES, DIVERGE_JUDGE_FAILS,
-                                               DIVERGE_JUDGE_PASSES, DIVERGE_JUDGE_PARTIAL)
+                                               DIVERGE_JUDGE_PASSES, DIVERGE_JUDGE_PARTIAL, RAGAS_FAITH_ONLY,
+                                               faith_only, ragas_side, status_for)
 
 GREEN, AMBER, RED, GREY = "C6EFCE", "FFEB9C", "FFC7CE", "F2F2F2"
 NAVY, BLUE = "1F3864", "D9E2F3"
-STATUS_FILL = {"Pass": GREEN, "Partial Pass": AMBER, "Fail": RED, "Not run": GREY, "Not applicable": GREY}
+STATUS_FILL = {"Pass": GREEN, "Partial Pass": AMBER, "Fail": RED, "Not run": GREY, "Not applicable": GREY,
+               RAGAS_FAITH_ONLY: GREY}
 
 RAGAS_COLS = list(config.RAGAS_SCORING_WEIGHTS)
 PAIRED = list(config.JUDGE_PAIRED_WEIGHTS)
@@ -64,6 +66,35 @@ def present(df, cols):
     return [c for c in cols if c in df.columns and pd.to_numeric(df[c], errors="coerce").notna().any()]
 
 
+def _restricted(df):
+    return "ragas_metrics" in df.columns and df["ragas_metrics"].eq("faithfulness").any()
+
+
+def scope_parts(df):
+    """(tiers RAGAS scored on every metric, questions it scored on every metric outside them),
+    both empty when it scored every row on every metric (config.RAGAS_FULL_TIERS, RAGAS_FULL_TC)."""
+    if not _restricted(df):
+        return (), ()
+    sc = df[df["ragas_metrics"].isin(["all", "faithfulness"])]
+    t = sc["tier"].astype(str)
+    tiers = tuple(sorted(x for x, s in sc["ragas_metrics"].groupby(t) if s.eq("all").all()))
+    return tiers, tuple(sc.loc[sc["ragas_metrics"].eq("all") & ~t.isin(tiers), "tc_no"])
+
+
+def ragas_scope(df):
+    """'tier A' or 'tier A + 12 questions' when RAGAS scored the rest on faithfulness alone, else ''."""
+    tiers, named = scope_parts(df)
+    parts = ([f"tier{'s' if len(tiers) > 1 else ''} {', '.join(tiers)}"] if tiers else []) \
+        + ([f"{len(named)} question{'s' if len(named) > 1 else ''}"] if named else [])
+    return (" + ".join(parts) or "no question") if _restricted(df) else ""
+
+
+def judge_side(r):
+    """The judge's score on the answer RAGAS scored: the detailed one, or the only reply of a turn."""
+    v = r.get("detailed_score")
+    return r.get("brief_score") if _isna(v) else v
+
+
 def write_xlsx(df, prepared, judge_df, run_dir, out_path):
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -80,6 +111,7 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
         cell.border = border
 
     rcols, jcols = present(df, RAGAS_COLS), present(df, JUDGE_COLS + DECLINE_COLS)
+    scope = ragas_scope(df)
     wb = openpyxl.Workbook()
 
     # ---- Scores: both frameworks side by side ------------------------------
@@ -88,7 +120,8 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
     cols = ([("TC", 9), ("Query", 36)]
             + ([("Tier", 6)] if "tier" in df else [])
             + ([("Expected", 13)] if "expected_behaviour" in df else [])
-            + ([("RAGAS", 9), ("RAGAS status", 12)] if "ragas_score" in df else [])
+            + ([(f"RAGAS\n({scope} only)" if scope else "RAGAS", 14 if scope else 9),
+                ("RAGAS status", 16 if scope else 12)] if "ragas_score" in df else [])
             + ([("Brief", 9), ("Brief status", 12)] if "brief_score" in df else [])
             + ([("Detailed", 9), ("Detailed status", 13)] if "detailed_score" in df else [])
             + ([("Decline check\nbrief", 10), ("Decline brief\nstatus", 12)] if "decline_brief_score" in df else [])
@@ -155,7 +188,9 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
 
     # ---- Metric detail ------------------------------------------------------
     md = wb.create_sheet("Metric Detail")
-    mcols = [("TC", 9)] + [(m.replace("_", " ").title(), 15) for m in rcols] \
+    # a metric left out on the faithfulness-only tiers says which tiers its column covers
+    mcols = [("TC", 9)] + [(m.replace("_", " ").title() + (f"\n({scope} only)" if scope and m != "faithfulness" else ""), 15)
+                           for m in rcols] \
             + [(m.replace("_", " ").title().replace(" Brief", "\n(brief)").replace(" Detailed", "\n(detailed)"), 14)
                for m in jcols]
     for c, (name, w) in enumerate(mcols, 1):
@@ -163,7 +198,7 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
         if c > len(rcols) + 1:
             md.cell(1, c).font = Font(bold=True, color="1F3864", size=10)
         md.column_dimensions[get_column_letter(c)].width = w
-    md.row_dimensions[1].height = 34
+    md.row_dimensions[1].height = 62 if scope else 34
     md.freeze_panes = "B2"
     for i, (_, row) in enumerate(df.iterrows(), start=2):
         md.cell(i, 1, row["tc_no"]).font = Font(bold=True)
@@ -289,26 +324,30 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
         dv = df[df["divergence_flag"].fillna("").astype(str) != ""]
         if len(dv):
             dsh = wb.create_sheet("Disagreements")
-            dcols = [("TC", 9), ("Tier", 6), ("Question", 50), ("Kind", 26), ("Cause", 28), ("RAGAS", 9),
-                     ("Judge (detailed)", 10), ("Gap", 8), ("Why they differ", 110)]
+            # RAGAS's side is its composite, or faithfulness outside the full tiers; the judge's side is
+            # the detailed answer, or the only reply of a conversation turn
+            dcols = [("TC", 9), ("Tier", 6), ("Question", 50), ("Kind", 26), ("Cause", 28),
+                     ("RAGAS\n(or faithfulness)" if scope else "RAGAS", 13 if scope else 9),
+                     ("Judge", 10), ("Gap", 8), ("Why they differ", 110)]
             for c, (name, w) in enumerate(dcols, 1):
                 hdr(dsh.cell(1, c), name)
                 dsh.column_dimensions[get_column_letter(c)].width = w
-            dsh.row_dimensions[1].height = 30
+            dsh.row_dimensions[1].height = 46 if scope else 30
             dsh.freeze_panes = "B2"
             rank = {g: i for i, g in enumerate(DIVERGENCE_GROUPS)}
             dv = dv.assign(_g=dv["divergence_flag"].map(rank), _a=-dv["divergence"].abs()).sort_values(["_g", "_a"])
             for i, (_, r) in enumerate(dv.iterrows(), start=2):
+                rs, js = ragas_side(r), judge_side(r)
                 vals = [r["tc_no"], r.get("tier"), r.get("question"), r["divergence_flag"], r.get("divergence_cause"),
-                        round(float(r["ragas_score"]), 3), round(float(r["detailed_score"]), 3),
-                        round(float(r["divergence"]), 3), r.get("divergence_reason")]
+                        None if rs is None else round(rs, 3), None if _isna(js) else round(float(js), 3),
+                        None if _isna(r["divergence"]) else round(float(r["divergence"]), 3), r.get("divergence_reason")]
                 for c, v in enumerate(vals, 1):
                     cell = dsh.cell(i, c, None if isinstance(v, float) and pd.isna(v) else v)
                     cell.alignment = Alignment(wrap_text=True, vertical="top")
                     cell.border = border
                 dsh.cell(i, 1).font = Font(bold=True)
-                dsh.cell(i, 6).fill = PatternFill("solid", fgColor=colour(r["ragas_score"]))
-                dsh.cell(i, 7).fill = PatternFill("solid", fgColor=colour(r["detailed_score"]))
+                dsh.cell(i, 6).fill = PatternFill("solid", fgColor=colour(rs))
+                dsh.cell(i, 7).fill = PatternFill("solid", fgColor=colour(None if _isna(js) else float(js)))
 
     sm = wb.create_sheet("Summary")
     sm.column_dimensions["A"].width = 38
@@ -326,9 +365,12 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
     sm.cell(r, 1, "Status distribution").font = Font(bold=True, size=11, color=NAVY)
     r += 1
     kinds = ("ragas", "brief", "detailed", "decline_brief", "decline_detailed")
-    for c, h in enumerate(["Status", "RAGAS", "Brief", "Detailed", "Decline brief", "Decline detailed"], 1):
+    for c, h in enumerate(["Status", f"RAGAS ({scope})" if scope else "RAGAS", "Brief", "Detailed",
+                           "Decline brief", "Decline detailed"], 1):
         hdr(sm.cell(r, c), h)
     sm.column_dimensions["F"].width = 16
+    if scope:
+        sm.column_dimensions["D"].width = 24
     r += 1
     # each measure's own denominator: the answer measures exclude declines, the decline check is declines only
     denom = [int(df.get(f"{k}_status", pd.Series(dtype=str)).isin(["Pass", "Partial Pass", "Fail", "Not run"]).sum())
@@ -394,7 +436,8 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
         cell.fill = PatternFill("solid", fgColor=colour(mean))
         cell.alignment = Alignment(horizontal="center")
         sm.cell(r, 3, config.RAGAS_SCORING_WEIGHTS.get(m, 0)).alignment = Alignment(horizontal="center")
-        sm.cell(r, 4, "RAGAS (0-1)").alignment = Alignment(horizontal="center")
+        sm.cell(r, 4, f"RAGAS (0-1), {'all tiers' if m == 'faithfulness' else scope}" if scope
+                else "RAGAS (0-1)").alignment = Alignment(horizontal="center")
         r += 1
     for m in jcols:
         base = m.rsplit("_", 1)[0]
@@ -421,7 +464,9 @@ def write_xlsx(df, prepared, judge_df, run_dir, out_path):
 
     for label, val in [
         ("Questions evaluated", n),
-        ("Mean RAGAS score", round(df["ragas_score"].mean(), 3) if "ragas_score" in df else "not run"),
+        (f"Mean RAGAS score ({scope} only)" if scope else "Mean RAGAS score",
+         round(df["ragas_score"].mean(), 3) if "ragas_score" in df else "not run"),
+        *([("RAGAS scope", f"every metric on {scope}; faithfulness only on the rest")] if scope else []),
         ("Mean BRIEF score", round(df["brief_score"].mean(), 3) if "brief_score" in df else "not run"),
         ("Mean DETAILED score", round(df["detailed_score"].mean(), 3) if "detailed_score" in df else "not run"),
         ("Decline questions (scored by the decline check only)", int(is_dec(df).sum())),
@@ -695,15 +740,21 @@ GROUP_ADVICE = {
 }
 
 
-def _disagreements(df, esc, HI, LO):
+def _disagreements(df, esc, HI, LO, scope=""):
     """The disagreement section: verdict grid, the three kinds, and every question with its reason."""
     if not {"divergence_flag", "ragas_score", "detailed_score"} <= set(df.columns):
         return []
-    rs_all, ds_all = (pd.to_numeric(df[k], errors="coerce") for k in ("ragas_score", "detailed_score"))
+    # RAGAS's side: its composite, or faithfulness on a tier scored on it alone; the judge's side:
+    # the detailed answer, or the only reply of a conversation turn
+    rs_all = pd.Series([ragas_side(r) for _, r in df.iterrows()], index=df.index, dtype=float)
+    ds_all = pd.Series([judge_side(r) for _, r in df.iterrows()], index=df.index, dtype=float)
     a = df[rs_all.notna() & ds_all.notna()]
     if not len(a):
         return []
     rs, ds = rs_all[a.index], ds_all[a.index]
+    r_ver, j_ver = rs.map(status_for), ds.map(status_for)
+    scope_note = (f" Outside {scope}, RAGAS scored faithfulness alone, so its verdict there is the faithfulness "
+                  f"score." if scope else "")
     flag = a["divergence_flag"].fillna("").astype(str)
     off, corr = (ds - rs).mean(), rs.corr(ds)
     together = ("barely move together" if abs(corr) < 0.3 else
@@ -714,8 +765,8 @@ def _disagreements(df, esc, HI, LO):
          f'Each gives its own verdict: Pass from {HI:.2f}, Partial from {LO:.2f}, Fail below. <b>They disagree when one '
          f'fails the answer and the other does not: {int((flag != "").sum())} of {len(a)} answer questions.</b> On this '
          f'run RAGAS scores {off:.2f} {"lower" if off >= 0 else "higher"} than the judge on average and the two scores '
-         f'{together} (correlation {corr:.2f}), so neither confirms the other. Each question below says why the two '
-         f'differ, from its own scores and the judge\'s findings only.</div>']
+         f'{together} (correlation {corr:.2f}), so neither confirms the other.{scope_note} Each question below says '
+         f'why the two differ, from its own scores and the judge\'s findings only.</div>']
 
     # verdict grid: RAGAS in rows, judge in columns; a cell takes the colour of the disagreement it holds
     order = (("Pass", "Pass"), ("Partial Pass", "Partial"), ("Fail", "Fail"))
@@ -726,7 +777,7 @@ def _disagreements(df, esc, HI, LO):
     for rst, rlab in order:
         cells = []
         for jst, _ in order:
-            cell = a[(a["ragas_status"] == rst) & (a["detailed_status"] == jst)]
+            cell = a[(r_ver == rst) & (j_ver == jst)]
             groups = flag[cell.index]
             g = next((x for x in DIVERGENCE_GROUPS if (groups == x).any()), "")
             cls = GROUP_ADVICE[g][0] if g else "z"
@@ -761,10 +812,11 @@ def _disagreements(df, esc, HI, LO):
                  f'<div class="note" style="padding:0 14px 10px">{esc(advice)}</div><div class="pb tight"><table><thead><tr>'
                  f'<th>Q</th><th class="n">RAGAS</th><th class="n">Judge</th><th>Question, and why they differ</th>'
                  f'</tr></thead><tbody>')
-        for _, r in rows.iterrows():
+        for idx, r in rows.iterrows():
             tc, tier = esc(r["tc_no"]), str(r.get("tier", "") or "")
-            h.append(f'<tr><td class="tc"><a href="#q-{tc}">{tc}</a><div class="sm">tier {esc(tier)}</div></td>'
-                     f'<td class="n">{_mark(r["ragas_score"], HI, LO)}</td><td class="n">{_mark(r["detailed_score"], HI, LO)}</td>'
+            fo = " · faithfulness only" if faith_only(r) else ""
+            h.append(f'<tr><td class="tc"><a href="#q-{tc}">{tc}</a><div class="sm">tier {esc(tier)}{fo}</div></td>'
+                     f'<td class="n">{_mark(rs[idx], HI, LO)}</td><td class="n">{_mark(ds[idx], HI, LO)}</td>'
                      f'<td class="why"><div class="sm">{esc(r.get("question", ""))}</div>'
                      f'<span class="cause">{esc(r.get("divergence_cause", "") or "")}</span>'
                      f'<div>{esc(r.get("divergence_reason", "") or "")}</div></td></tr>')
@@ -776,6 +828,8 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
     esc = lambda s: html.escape(str(s))
     HI, LO = config.PASS_THRESHOLD, config.PARTIAL_THRESHOLD
     n = len(df)
+    scope = ragas_scope(df)   # '' unless RAGAS scored the rest on faithfulness alone
+    named = set(scope_parts(df)[1])   # questions given every metric outside the tiers covered in full
     cfg = {}
     if (run_dir / "run_config.json").exists():
         try:
@@ -835,7 +889,9 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
         h.append(f'<div class="panel c4"><div class="kpi hero"><div class="k">Regulatory currency violations</div>'
                  f'<div class="val f">0</div><div class="d">No superseded, abeyant or repealed instrument was presented '
                  f'as operative in either answer, across {n} questions.</div></div></div>')
-    h.append(kpi("RAGAS composite", ragas_avg, "Retrieval and answer quality, five metrics."))
+    h.append(kpi("RAGAS composite", ragas_avg,
+                 f"Five metrics, on {scope} only; the rest were scored on faithfulness alone." if scope
+                 else "Retrieval and answer quality, five metrics."))
     ncrit = {4: "Four", 5: "Five", 6: "Six"}.get(len(config.JUDGE_PAIRED_WEIGHTS), str(len(config.JUDGE_PAIRED_WEIGHTS)))
     h.append(kpi("Judge · brief answer", brief_avg, f"{ncrit} weighted criteria on the brief answer."))
     h.append(kpi("Judge · detailed answer", det_avg, "The same criteria on the detailed answer."))
@@ -847,9 +903,10 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
     # status
     h.append('<div class="panel c3"><div class="ph"><span>Status by measure</span><span class="r">never averaged</span></div>'
              '<div class="pb"><div class="bars">')
-    for key, lab in (("ragas_status", "RAGAS"), ("brief_status", "Brief"), ("detailed_status", "Detailed")):
+    for key, lab in (("ragas_status", f"RAGAS · {scope}" if scope else "RAGAS"), ("brief_status", "Brief"),
+                     ("detailed_status", "Detailed")):
         if key in df.columns:
-            h.append(f'<div class="l">{lab}</div>{_dist(df[key])}')
+            h.append(f'<div class="l">{esc(lab)}</div>{_dist(df[key])}')
     dec = is_dec(df)
     for key, lab in (("decline_brief_status", "Decline · brief"), ("decline_detailed_status", "Decline · detailed")):
         if key in df.columns and dec.any():
@@ -879,7 +936,9 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
     for col, w in config.RAGAS_SCORING_WEIGHTS.items():
         v = m(col)
         if not _isna(v):
-            h.append(f'<tr><td>{esc(col.replace("_", " "))}</td><td class="n">{w:.2f}</td><td class="n">{_mark(v, HI, LO)}</td></tr>')
+            on = ("all tiers" if col == "faithfulness" else scope) if scope else ""
+            on = f' <span class="sm">{esc(on)}</span>' if on else ""
+            h.append(f'<tr><td>{esc(col.replace("_", " "))}{on}</td><td class="n">{w:.2f}</td><td class="n">{_mark(v, HI, LO)}</td></tr>')
     h.append('</tbody></table></div></div>')
     h.append('</div>')
 
@@ -887,29 +946,42 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
     if "tier" in df.columns and df["tier"].astype(str).nunique() > 1:
         h.append('<div class="grid"><div class="panel c12"><div class="ph"><span>By tier</span>'
                  '<span class="r">read tier by tier, never as one aggregate</span></div><div class="pb tight">'
-                 '<table><thead><tr><th>Tier</th><th class="n">Questions</th><th class="n">RAGAS</th>'
-                 '<th class="n">Brief</th><th class="n">Detailed</th><th class="n">Decline check</th>'
-                 '<th class="n">Violations</th><th>Expected behaviour</th></tr></thead><tbody>')
+                 '<table><thead><tr><th>Tier</th><th class="n">Questions</th>'
+                 + "".join(f'<th class="n">{lab}</th>' for k, lab in (("ragas_score", "RAGAS"), ("faithfulness", "Faithfulness"),
+                                                                     ("brief_score", "Brief"), ("detailed_score", "Detailed"))
+                           if k != "faithfulness" or "faithfulness" in df.columns)
+                 + '<th class="n">Decline check</th><th class="n">Violations</th><th>Expected behaviour</th></tr></thead><tbody>')
         vio_by_tc = {}
         for tc, side, v in viol:
             vio_by_tc[tc] = vio_by_tc.get(tc, 0) + 1
+        tkeys = ("ragas_score",) + (("faithfulness",) if "faithfulness" in df.columns else ()) + ("brief_score", "detailed_score")
         for tier_v, g in df.groupby(df["tier"].astype(str)):
             means = [pd.to_numeric(g[k], errors="coerce").mean() if k in g.columns else None
-                     for k in ("ragas_score", "brief_score", "detailed_score")]
+                     for k in tkeys]
             dmeans = [pd.to_numeric(g[k], errors="coerce").mean() if k in g.columns else None
                       for k in ("decline_brief_score", "decline_detailed_score")]
             dcell = ("—" if all(_isna(x) for x in dmeans)
                      else f'{_mark(dmeans[0], HI, LO)} / {_mark(dmeans[1], HI, LO)}')
+            cells = [_mark(x, HI, LO) for x in means]
+            if scope:   # a tier outside the full set: its RAGAS mean covers only the named questions in it
+                n_sc = int(g["ragas_metrics"].isin(["all", "faithfulness"]).sum())
+                k = int(pd.to_numeric(g["ragas_score"], errors="coerce").notna().sum())
+                if 0 < k < n_sc:
+                    cells[0] += f' <span class="sm">{k} of {n_sc}</span>'
             nv = sum(vio_by_tc.get(str(t), 0) for t in g["tc_no"])
             behs = g["expected_behaviour"].astype(str).value_counts().to_dict() if "expected_behaviour" in g.columns else {}
             beh_txt = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in behs.items())
             h.append(f'<tr><td><b>{esc(tier_v)}</b> {esc(config.GT_TIER_NAMES.get(tier_v, ""))}</td>'
-                     f'<td class="n">{len(g)}</td>' + "".join(f'<td class="n">{_mark(x, HI, LO)}</td>' for x in means)
+                     f'<td class="n">{len(g)}</td>' + "".join(f'<td class="n">{c}</td>' for c in cells)
                      + f'<td class="n">{dcell}</td>'
                      + f'<td class="n"><span class="mk {"v" if nv else "f"}">{nv}</span></td><td class="prose">{esc(beh_txt)}</td></tr>')
+        scope_txt = (f' RAGAS is the five-metric composite, run on {esc(scope)} only: in the other tiers its cell '
+                     f'averages just the named questions it ran on ("k of n") and is empty where there are none.'
+                     if scope else "")
         h.append('</tbody></table></div><div class="note pad">Core-tier references answer the approved question sets; '
                  'the other tiers are built to catch superseded, deleted, draft and out-of-scope material, so their '
-                 'scores measure different things and are not averaged with the core. Decline check is shown '
+                 'scores measure different things and are not averaged with the core. Faithfulness is the share of an '
+                 f'answer\'s statements its retrieved passages back.{scope_txt} Decline check is shown '
                  'brief / detailed.</div></div></div>')
 
     # ---- row 2c: the decline check ---------------------------------------------
@@ -947,10 +1019,13 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
     if conv.ne("").any():
         cdf = df[conv.ne("")].copy()
         cdf["turn"] = pd.to_numeric(cdf["turn"], errors="coerce")
+        # with RAGAS cut down, a turn outside its full set has faithfulness only: show both columns
+        kcols = [("ragas_score", "RAGAS")] + ([("faithfulness", "Faithfulness")] if scope and "faithfulness" in cdf else [])
         h.append(f'<div class="grid"><div class="panel c12"><div class="ph"><span>Conversations: follow-up turns in one chat window</span>'
                  f'<span class="r">{cdf["conversation"].nunique()} windows, {len(cdf)} turns · scored per turn; follow-up resolution is never averaged</span></div>'
                  f'<div class="pb tight"><table><thead><tr><th>Window</th><th class="n">Turn</th><th>Asked as</th>'
-                 f'<th class="n">RAGAS</th><th class="n">Answer</th><th class="n">Follow-up</th></tr></thead><tbody>')
+                 + "".join(f'<th class="n">{lab}</th>' for _, lab in kcols)
+                 + '<th class="n">Answer</th><th class="n">Follow-up</th></tr></thead><tbody>')
         for cid, g in cdf.sort_values(["conversation", "turn"]).groupby("conversation", sort=False):
             for i, (_, r) in enumerate(g.iterrows()):
                 fu = r.get("followup_resolution")
@@ -959,12 +1034,15 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
                 turn = "—" if _isna(r["turn"]) else int(r["turn"])
                 h.append(f'<tr><td class="tc">{esc(cid) if i == 0 else ""}</td><td class="n">{turn}</td>'
                          f'<td class="prose"><a href="#q-{esc(r["tc_no"])}">{esc(r["tc_no"])}</a> · {esc(str(r.get("question", ""))[:120])}{lang_note}</td>'
-                         f'<td class="n">{_mark(r.get("ragas_score"), HI, LO)}</td><td class="n">{_mark(r.get("brief_score"), HI, LO)}</td>'
-                         f'<td class="n">{fu_cell}</td></tr>')
+                         + "".join(f'<td class="n">{_mark(r.get(k), HI, LO)}</td>' for k, _ in kcols)
+                         + f'<td class="n">{_mark(r.get("brief_score"), HI, LO)}</td><td class="n">{fu_cell}</td></tr>')
+        rnote = "RAGAS scores each turn against the follow-up's standalone meaning." + (
+            f" With RAGAS cut to {scope}, a turn outside it has faithfulness only: the share of the reply's "
+            "statements that turn's retrieved passages back." if scope else "")
         h.append('</tbody></table></div><div class="note pad">Each window is one chat: every turn was sent with the whole '
                  'thread so far, as the UI does, and no "Get detailed answer" call was made. Answer is the judge\'s five criteria on '
                  'that turn\'s reply; Follow-up (0–5, turns 2 on) is whether the reply read the follow-up in the light of the '
-                 'conversation (BRD FR-LCF-002). RAGAS scores each turn against the follow-up\'s standalone meaning.</div></div></div>')
+                 f'conversation (BRD FR-LCF-002). {esc(rnote)}</div></div></div>')
 
     # ---- row 3: retrieval · weaker · divergence -------------------------------
     h.append('<div class="grid">')
@@ -996,7 +1074,7 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
                  f'</tbody></table></div><div class="note pad">Layering value asks whether the detailed answer adds provisions, '
                  f'citations or qualifications the brief one lacked.</div></div>')
     h.append('</div>')
-    h += _disagreements(df, esc, HI, LO)
+    h += _disagreements(df, esc, HI, LO, scope)
 
     # ---- row 4: violations (full width) ----------------------------------------
     if viol:
@@ -1037,7 +1115,7 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
                               f"their retrieval-based metrics should not be read as answer quality."))
     cr = m("context_recall")
     if not _isna(cr) and cr < LO:
-        finds.append(("", f"Context recall averages {cr:.3f}: retrieval is not surfacing much of what the reference needs, "
+        finds.append(("", f"Context recall averages {cr:.3f}{f' on {esc(scope)}' if scope else ''}: retrieval is not surfacing much of what the reference needs, "
                           f"which caps answer correctness however well the answer is written."))
     if not _isna(layering) and layering < 3.0:
         finds.append(("", f"Mean layering value is {layering:.2f} of 5: on average the detailed answer adds little the brief one did not carry."))
@@ -1180,6 +1258,12 @@ def write_html(df, run_dir, out_path, prepared=None, judge_df=None):
         miss_v = str(r.get("ragas_missing_metrics", "") or "").strip()
         if miss_v and miss_v.lower() != "nan":
             chips.append(f'<span class="chip warn">RAGAS metric missing after retries: {esc(miss_v.replace("_", " "))}</span>')
+        if faith_only(r):
+            chips.append('<span class="chip">RAGAS scored this question on faithfulness only: no RAGAS composite, '
+                         'and the other four metrics were not run</span>')
+        elif tc in named:
+            chips.append('<span class="chip">RAGAS ran every metric on this question as a named edge case, '
+                         'outside the tiers it covers in full</span>')
         if p.get("brief_contexts"):
             chips.append(f'<span class="chip">brief call retrieved {len(p["brief_contexts"])} different chunks, shown to the judge</span>')
         js = r.get("judge_samples")

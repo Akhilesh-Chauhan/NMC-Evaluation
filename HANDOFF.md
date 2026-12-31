@@ -2,7 +2,8 @@
 
 ## Where things stand
 
-The reference is frozen at v3.10 (30 Dec; v3.9 plus TC-Q190, see below), the pipeline is aligned to the approved BRD, and the latest run is
+The reference is frozen at v3.10 (30 Dec; v3.9 plus TC-Q190, see below), the pipeline is aligned to the approved BRD, the latest
+capture is `input/vikas-v3` (30 Dec, all 190 questions; not to be evaluated — TC-Q7 and TC-Q190 went back to Vikas, and the whole set is refetched once the fixes are in, see below), and the latest run is
 `runs/2026-10-30_vikas-v2_run1` (30 Oct, all 189 questions, scored against v3.9 — see below). The 30 Sep run
 `runs/2026-09-30_rohit-v1_run1` (developer capture of 28 Sep 2026, 21 questions, brief and detailed,
 three judge passes per question, scored against **v3.5**) stands as recorded: four long answers
@@ -76,6 +77,35 @@ AY 2027-28 invitation, naming the AY 2024-25 Guidelines and the AY 2025-26 and 2
 as earlier cycles. The team's remarks sit in the sheet's "Expected Response By Bot" column; its
 "Remarks by Testing Team" column is empty. vikas-v2 has no response for TC-Q190 (scored 189/190).
 
+**30 Dec — `vikas-v3` captured** (`input/vikas-v3`, all 190 questions on the build Vikas updated for
+the client's issues; 11:58–13:07 IST, 3 workers, 0 failures; readiness check READY). Not to be
+evaluated: TC-Q7 and TC-Q190 went back to Vikas the same day, and the whole set is to be refetched
+on the fixed build (Still to do, 0a); this capture stays as the record of the 30 Dec build.
+Against vikas-v2 the brief and
+detailed answers are now the same length (median ratio 0.89 → 1.00; the detailed answer is shorter
+on 80 rows) and retrieval returns fewer chunks (median 39 → 28). On the reported issues the text has
+changed on TC-Q139 (no aspirin), TC-Q1 (no trust among the eligible entities), TC-Q113, TC-Q110 and
+TC-Q177 (both now answer), but TC-Q7 still lists an Essentiality Certificate for an increase and
+TC-Q190 still cites the AY 2024-25 MARB Guidelines — both NMC remarks of November. The capture's
+README has the figures and the first-look table.
+
+**30 Dec — new AWS keys; RAGAS cut to fit their budget.** DevOps issued keys valid until 2 Jan 2027,
+6 PM IST, with USD 450 for the whole period and Claude Opus 5 only (the `in.anthropic.claude-opus-5`
+the 30 Oct run used, so scores stay comparable). The 30 Oct run's own token count prices at about
+$477 at Bedrock's rate for the `in.` profile ($5.50 / $27.50 per million tokens, 10% over list per
+third-party summaries of AWS's price list; AWS's own page not checked), RAGAS $409 of it, and a run
+on vikas-v3's smaller retrieval at about $370–390. So `RAGAS_FULL_TIERS=A` now runs every RAGAS
+metric on tier A and on 12 named edge cases, and faithfulness alone on the rest; with the judge on
+all 190 that is about $180–220 a run (estimated), room for two. On the 30 Oct data, faithfulness is
+the RAGAS signal the judge does not give outside tier A (answers whose statements the retrieved
+passages do not back). What faithfulness alone misses is the retrieval diagnosis: on the six answers
+outside tier A the judge failed, faithfulness was high (0.57–0.89) and context recall mostly low
+(0.11–0.50) — retrieval missed the current material and the bot reproduced what it found. So the 12
+(`RAGAS_FULL_TC`, listed in `config.py`) are those six (TC-Q57, Q76, Q78, Q93, Q105, Q161), the
+other reported issues outside tier A (TC-Q110, Q113, Q177) and the weakest answer in tiers F, G and
+I (TC-Q120, Q134, Q150). The report labels every RAGAS figure with what it covers ("tier A + 12
+questions"); `scripts/tools/check_ragas_scope.py` checks the change offline on a copy of the 30 Oct run.
+
 | Item | State |
 |---|---|
 | Ground truth **v3.10** (current, frozen 30 Dec) | `input/ground_truth/v3/` — 190 entries (154 + tier J: 10 Hindi, 10 Hinglish + tier K: 15 conversation turns in 5 windows + TC-Q190), 88,643 scored words, 2,032 citations, longest core 799 words, references current to the developer's 27 Oct 2026 drop, `MANIFEST.json` hashes the dataset, changelog, ledger and all 189 cited corpus files (the register and build plan were lost on 27 Oct; the manifest no longer lists them) |
@@ -137,11 +167,34 @@ we could not find in the corpus (an MSR-2020 window for colleges permitted betwe
    AY 2027-28 form asks for it); TC-Q110's brief answer refuses a question the detailed answer
    answers; TC-Q113 reports an in-force seat cap as deleted. RAGAS answer_relevancy and
    answer_correctness changed on 29 Oct, so RAGAS is compared with run1 in direction only.
-0a. **Capture TC-Q190 with the next build** — the next full capture includes it, or
-   `python scripts/tools/fetch_chatbot_responses.py --tc TC-Q190` fetches it alone. First rebuild
-   `.venv`: it points at `/usr/bin/python3.10`, which the system no longer has (Python is now 3.14),
-   so the pipeline's dependencies are not importable. The ground-truth gates (validator, audit,
-   freeze) need only the standard library and run under the system `python3`.
+0a. **When Vikas says TC-Q7 and TC-Q190 are fixed, refetch all 190 questions into `input/vikas-v4`.**
+   Not into `vikas-v3`: the fetcher reuses every answer already in a folder's `raw/`, so a re-run
+   there would rebuild the 30 Dec answers without asking the bot anything. Name the new build in
+   `CHATBOT_VERSION` (`.env`'s still names the 26 Oct build) and ask the two fixed rows first:
+   `INPUT_VERSION=vikas-v4 CHATBOT_VERSION="NMC Bot UAT <date>, fixes for TC-Q7 and TC-Q190 (chatbot-uat.nmc.org.in)" .venv/bin/python scripts/tools/fetch_chatbot_responses.py --tc TC-Q7 TC-Q190`.
+   If TC-Q7 no longer lists an Essentiality Certificate for an increase and TC-Q190 no longer
+   cites the AY 2024-25 MARB Guidelines, run the same command with `--workers 3` in place of
+   `--tc ...` (about 70 minutes; it reuses those two answers), then
+   `.venv/bin/python scripts/tools/check_input_ready.py --input-version vikas-v4`. If either is
+   unchanged, tell Vikas before spending the 70 minutes, and delete `input/vikas-v4/raw/` before
+   the next try.
+0b. **Evaluate `vikas-v4` with the new AWS keys (valid until 2 Jan 2027, 6 PM IST; USD 450 for the whole period).**
+   They went into `.env` on 30 Dec, with the region moved to ap-south-1. `check_bedrock.py` first
+   failed on permissions (an explicit deny for Opus 5 in the organisation's service control policy,
+   and no IAM grant for the Titan model); DevOps fixed both, and **on 31 Dec it passes**: Opus 5
+   (`in.anthropic.claude-opus-5`) replies and Titan returns 1,024-dimension embeddings. Listing
+   inference profiles is still refused, which the run does not need. Re-run the check just before
+   the evaluation. Then run with RAGAS cut to tier A and the 12 named edge cases (faithfulness on the
+   rest), and the capture's build label so the report names the right build:
+   `RAGAS_FULL_TIERS=A CHATBOT_VERSION="<the label used for the fetch>" .venv/bin/python main.py --input-version vikas-v4`.
+   Without `RAGAS_FULL_TIERS=A` a run costs about $380 and two do not fit. At about $180–220 a run
+   (an estimate) the budget holds `vikas-v4` and one more. `vikas-v3` is not to be evaluated
+   (decided 30 Dec: its build is superseded, so the run would be wasted); the second run is kept in
+   reserve for a fix to whatever `vikas-v4`'s evaluation finds. A fetch plus an evaluation take about
+   three hours, so the reserve run has to start by about 3 PM IST on 2 Jan. Read `vikas-v4`'s spend
+   in its `artifacts/token_usage.json` before starting it.
+   `.venv` was rebuilt on 30 Dec on uv's managed Python 3.10.20 with the same package versions as
+   before (the old one pointed at the system's removed Python 3.10).
 1. **Send `CORPUS_GAPS.md` to the developers.** Four instruments the officials name as current or
    that a reference turns on are not in the corpus, including the Repealing and Amending Act, 2016.
    Until they are ingested the bot cannot answer TC-Q20 correctly from source.

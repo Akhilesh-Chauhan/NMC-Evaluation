@@ -355,6 +355,30 @@ Three rules make the composite honest:
   `question_standalone` ("When was the NExT examination deferred?"), not the turn as typed ("When
   was it deferred?"), and the response is that turn's single reply.
 
+### Faithfulness only outside chosen tiers (30 Dec 2026)
+
+`RAGAS_FULL_TIERS=A` runs all five metrics on tier A and on the questions `RAGAS_FULL_TC` names,
+and faithfulness alone on every other answer row; empty, the default, scores every tier on every
+metric. It exists for a short budget:
+`context_precision` makes one call per retrieved chunk, about four in five RAGAS calls, while
+faithfulness makes two per question. `ragas_results.csv` records each row's scope in
+`ragas_metrics`, and a re-run (`--only-tc`, `--only-nan`) keeps it. A faithfulness-only row:
+
+- has **no composite** — its RAGAS status reads "Faithfulness only", since a one-metric composite
+  would not be the RAGAS score — and the four metrics it skips are not counted as missing;
+- keeps its place in the **disagreement check**, with faithfulness standing in for the composite,
+  so an answer the judge passes but its retrieved passages do not back is still flagged.
+
+Faithfulness alone gives up the retrieval diagnosis: on the 30 Oct run, the answers the judge
+failed outside tier A had high faithfulness and mostly low context recall — retrieval missed the
+current material, and the bot faithfully reproduced what it found. So `RAGAS_FULL_TC` defaults to
+12 edge cases (listed in `config.py`): those answers, the other reported issues outside tier A and
+the weakest answer in tiers F, G and I that day. The report labels every RAGAS figure with what it
+covers ("tier A + 12 questions"), a tier's RAGAS cell outside the full set says how many questions
+its mean covers ("2 of 15"), and `main.py --compare` compares only the questions both runs score
+(with a faithfulness line, the one RAGAS metric on every row). `scripts/tools/check_ragas_scope.py`
+checks the whole path offline (stubbed RAGAS, then the scorer and report on a copy of a past run).
+
 ### Aligned to this chatbot (29 Oct 2026)
 
 Run1 of vikas-v1 showed RAGAS and the judge disagreeing on 61 of 142 answers, and the report's
